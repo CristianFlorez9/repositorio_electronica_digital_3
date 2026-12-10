@@ -1,0 +1,484 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sisyphus: Sisyphus — firmware</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sisyphus<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Balanceador de bola 3-RRS con panel resistivo - RP2040</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Sisyphus — firmware </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="md__r_e_a_d_m_e"></a></p>
+<p>Balanceador de bola sobre plataforma 3-RRS con <b>panel táctil resistivo de 4 hilos</b> (8", 183 × 141 mm), &lt;strong&gt;servos MG996R en un driver PCA9685&lt;/strong&gt; y &lt;strong&gt;Raspberry Pi Pico (RP2040)&lt;/strong&gt;,
+en C sobre el Pico SDK 2.3.1.
+Equipo Lobos — Electrónica Digital 3, 2026-2.
+
+La mecánica y la cinemática se basan en el &lt;em&gt;Ball-Balancing-Robot&lt;/em&gt; de I-M Robotics Lab
+(cámara + Raspberry Pi + PCA9685). Aquí la cámara se reemplaza por el panel resistivo y el
+control corre en la Pico: el panel se lee con el ADC por DMA, el PID y la cinemática inversa
+se ejecutan en una interrupción a 100 Hz y los ángulos de los servos se envían al PCA9685
+por I2C con DMA. Los comandos y la telemetría van por el USB de la Pico (puerto serial).
+
+&lt;img src="test/simulacion_lazo.png" alt="Simulación en lazo cerrado"/&gt;
+
+&lt;em&gt;Simulación en el PC con el mismo código de control que corre en la Pico
+(&lt;tt&gt;test/test_lazo.c&lt;/tt&gt;): escalón de 5 cm, empujón diagonal, retiro y regreso de la bola,
+círculo de 30 mm y recalibración del origen.&lt;/em&gt;
+
+&lt;hr&gt;
+
+@section autotoc_md2 1. Estructura
+
+@icode 
+Sisyphus/
+├── main.c                 arranque y lazo principal (WFI, watchdog, telemetría, comandos)
+├── CMakeLists.txt         opción SISYPHUS_PANEL = ADC (por defecto) | XPT2046
+├── Doxyfile               documentación:  doxygen Doxyfile
+├── app/                   lógica (los módulos marcados con * no tocan el hardware)
+│   ├── config_control.h * parámetros fijos y valores de calibración por defecto
+│   ├── calibracion.c/.h * calibración en RAM: valores por defecto, CRC, validación
+│   ├── sisyphus.c/.h    * núcleo de un período: medida -&gt; filtro -&gt; PID -&gt; cinemática
+│   ├── pid.c/.h         * PID discreto con derivada filtrada y anti-windup
+│   ├── filtro.c/.h      * pasa-bajas y rechazo de saltos imposibles
+│   ├── cinematica.c/.h  * cinemática inversa 3-RRS
+│   ├── maquina_estados  * INIT / RUN / PAUSE / MANUAL
+│   ├── telemetria.c/.h    líneas CSV o Serial Plotter, sin printf
+│   ├── comandos.c/.h      intérprete de comandos del puerto serial
+│   └── tarea_control.c/.h encadenamiento timer -&gt; panel -&gt; control -&gt; servos
+├── drivers/
+│   ├── pines.c/.h         asignación de GPIO, pines de prueba y LED de la placa
+│   ├── panel_adc.c        panel directo a la Pico: SIO + ADC + FIFO + DMA
+│   ├── panel_xpt2046.c    alternativa: digitalizador XPT2046 por SPI + DMA
+│   ├── servos_pca9685.c/.h servos por el PCA9685: I2C con DMA, rampa, saturación
+│   ├── serial_usb.c/.h    puerto serial por el USB de la Pico (CDC)
+│   ├── temporizador.c/.h  alarmas 0 y 1 del timer por registros
+│   └── memoria_flash.c/.h guarda la calibración en el último sector de la flash
+└── test/                  pruebas en el PC (gcc), sin la Pico
+    ├── test_pid.c  test_filtro.c  test_cinematica.c  test_calibracion.c
+    ├── test_lazo.c        simulación en lazo cerrado con el núcleo real
+    └── graficar_lazo.py   gráfica de la simulación o de la telemetría real
+@endicode 
+
+&lt;hr&gt;
+
+@section autotoc_md4 2. Conexiones
+
+&lt;img src="test/esquema_conexiones.png" alt="Esquema de conexiones"/&gt;
+
+&lt;table class="markdownTable"&gt;
+  &lt;tr class="markdownTableHead"&gt;    &lt;th class="markdownTableHeadNone"&gt; Pico  </p>
+<p>Pin  </p>
+<p>Conectar a  </p>
+<p>Notas  </p>
+<p>GP26 (ADC0)  </p>
+<p>31  </p>
+<p><b>X+</b> del panel  </p>
+<p>GP27 (ADC1)  </p>
+<p>32  </p>
+<p><b>Y+</b> del panel  </p>
+<p>GP21  </p>
+<p>27  </p>
+<p><b>X−</b> del panel  </p>
+<p>GP22  </p>
+<p>29  </p>
+<p><b>Y−</b> del panel  </p>
+<p>GP4 (I2C0 SDA)  </p>
+<p>6  </p>
+<p><b>SDA</b> del PCA9685  </p>
+<p>GP5 (I2C0 SCL)  </p>
+<p>7  </p>
+<p><b>SCL</b> del PCA9685  </p>
+<p>3V3 OUT  </p>
+<p>36  </p>
+<p><b>VCC</b> del PCA9685  </p>
+<p>lógica del módulo: <b>3,3 V, nunca 5 V</b>  </p>
+<p>GND  </p>
+<p>38  </p>
+<p><b>GND</b> del PCA9685 y GND del DC/DC  </p>
+<p><b>tierra común</b>  </p>
+<p>micro-USB  </p>
+<p>—  </p>
+<p>PC  </p>
+<p>alimenta la Pico; comandos y telemetría  </p>
+<p>GP16  </p>
+<p>21  </p>
+<p>osciloscopio: <b>ciclo de control</b>  </p>
+<p>opcional (PA-01, RNF-03)  </p>
+<p>GP17  </p>
+<p>22  </p>
+<p>osciloscopio: <b>adquisición del panel</b>  </p>
+<p>opcional  </p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">PCA9685  </th><th class="markdownTableHeadNone">Conectar a  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Bornera <b>V+</b> y <b>GND</b>  </td><td class="markdownTableBodyNone">salida del DC/DC (6 V)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Canal <b>0</b>  </td><td class="markdownTableBodyNone">servo <b>S1</b> (sobre el eje +X)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Canal <b>1</b>  </td><td class="markdownTableBodyNone">servo <b>S2</b> (a 120°, antihorario visto desde arriba)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Canal <b>2</b>  </td><td class="markdownTableBodyNone">servo <b>S3</b> (a 240°)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">OE  </td><td class="markdownTableBodyNone">sin conectar (el módulo lo deja en bajo: salidas activas)  </td></tr>
+</table>
+<p>En cada canal, el cable café o negro del servo va a la fila GND, el rojo a V+ y el naranja a la fila PWM. Los puentes de dirección A0–A5 se dejan sin soldar (dirección 0x40).</p>
+<p><b>VCC del PCA9685 a 3,3 V.</b> El módulo trae resistencias pull-up en SDA y SCL conectadas a su VCC. Con VCC a 5 V, esas líneas llevarían 5 V a GP4 y GP5, y las entradas de la Pico no toleran 5 V. Con VCC a 3,3 V el bus queda a 3,3 V y los pulsos de los servos salen a 3,3 V, que el MG996R acepta.</p>
+<p><b>Identificar los hilos del panel.</b> El conector plano tiene 4 pistas. Con el multímetro en ohmios, sin tocar el panel: los dos extremos de una misma capa marcan unos cientos de ohmios (ese par es X+/X− o Y+/Y−); entre capas distintas, circuito abierto. La capa con los electrodos en los lados <b>izquierdo y derecho</b> es la X. Qué extremo es "+" no importa: si un eje queda al revés se corrige con el comando <span class="tt">ejes</span> (sección 4).</p>
+<p><b>Alimentación de los MG996R.</b> Los servos se alimentan por la bornera V+ del PCA9685 desde el convertidor DC/DC (6 V, límite de corriente de 5 A, fusible de 5 A en la entrada), <b>nunca</b> desde la Pico. Cada MG996R consume 0,5–0,9 A en movimiento y hasta 2,5 A bloqueado (hoja de datos, a 6 V). Poner 470–1000 µF entre V+ y GND en la bornera del PCA9685 (muchos módulos traen el espacio para ese condensador) (RNORM-01). Antes de conectar los servos, medir la salida del convertidor con el multímetro. La Pico se alimenta por su USB: su entrada VSYS admite como máximo 5,5 V.</p>
+<p><b>La bola.</b> Un panel resistivo necesita presión para cerrar el contacto: use una <b>bola de acero</b> (25–40 mm). Una de ping-pong o de vidrio liviana no se detecta. El valor de contacto se ve en <span class="tt">tel crudo</span> (columna <span class="tt">zb_menos_za</span>) y el umbral se ajusta con el comando <span class="tt">umbral</span>.</p>
+<p><b>Variante XPT2046.</b> Si usan un digitalizador XPT2046 en lugar de la conexión directa: SCK GP10, DIN GP11, DOUT GP12, CS GP13, VCC 3,3 V; el panel va al XPT2046. Compilar con <span class="tt">-DSISYPHUS_PANEL=XPT2046</span>.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+3. Compilar y cargar</h1>
+<p><b>VS Code</b> con la extensión <em>Raspberry Pi Pico</em>: <span class="tt">Import Pico Project</span> sobre esta carpeta, luego <span class="tt">Compile Project</span>. Se genera <span class="tt">build/Sisyphus.uf2</span>.</p>
+<p><b>Línea de órdenes:</b></p>
+<div class="fragment"><div class="line">export PICO_SDK_PATH=~/.pico-sdk/sdk/2.3.1</div>
+<div class="line">cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release        # añadir -DSISYPHUS_PANEL=XPT2046 si aplica</div>
+<div class="line">cmake --build build</div>
+</div><!-- fragment --><p>La primera vez: mantener <b>BOOTSEL</b> al conectar el USB y arrastrar <span class="tt">Sisyphus.uf2</span> a la unidad <span class="tt">RPI-RP2</span>. Después, con el firmware corriendo, el comando <span class="tt">bootsel</span> reinicia la Pico en modo de carga (aparece la unidad <span class="tt">RPI-RP2</span>) sin tocar el botón; también sirve la extensión de VS Code o <span class="tt">picotool load -f</span>. El reinicio por "1200 baudios" de Arduino está desactivado a propósito: Arduino IDE recuerda esa velocidad por puerto y dejaba la Pico entrando a BOOTSEL cada vez que se abría el monitor.</p>
+<p><b>Puerto serial.</b> Con el firmware corriendo, la Pico aparece en el PC como un puerto serial (en Windows, "Dispositivo serie USB" en un puerto COM; en Linux, <span class="tt">/dev/ttyACM0</span>). Se abre con PuTTY o con el Monitor Serie de Arduino IDE, con fin de línea "Nueva línea" o "Ambos NL y
+CR". La velocidad no importa (es USB), y no hace falta activar DTR: el Monitor Serie de Arduino funciona tal cual. Al abrir el terminal, la Pico saluda, dice qué calibración cargó e informa si el PCA9685 no responde.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+4. Puesta en marcha (en este orden)</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+4.0 Pruebas de hardware (antes de calibrar)</h2>
+<p>Los servos arrancan <b>apagados</b> (<span class="tt">#Motores OFF</span>): el PCA9685 no envía pulsos y los brazos quedan sueltos. Así se puede revisar todo sin que nada se mueva.</p>
+<ol type="1">
+<li><b>Bus I2C.</b> <span class="tt">i2c</span>. Primero informa el nivel de SDA y SCL en reposo (ambos deben ser 1; un 0 indica la línea a GND: cable corrido de pin, fila de protoboard compartida o chip dañado) y luego las direcciones que responden. Debe aparecer <span class="tt">0x40</span> y <span class="tt">#PCA9685 configurado y respondiendo</span>. Con <span class="tt">estado</span> dos veces, <span class="tt">err_servos</span> no debe aumentar.</li>
+<li><b>Servos, despacio.</b> <span class="tt">vel 10</span> (10°/s), sostener la plataforma y <span class="tt">motores on</span>: los tres van a su neutro (90°). <b>El primer pulso es un salto</b>: el servo no informa su posición, así que la rampa solo aplica a partir de ahí. Luego <span class="tt">servo 1 95</span>, <span class="tt">servo 1 85</span>, y lo mismo con 2 y 3, en pasos pequeños. <span class="tt">motores off</span> los suelta en cualquier momento.</li>
+<li><b>Rango seguro de cada servo</b> (límite de seguridad, no define el neutro). Con <span class="tt">motores on</span> y la plataforma sostenida: <span class="tt">rango 1 +</span> mueve el servo 1 a 5°/s hacia ángulos mayores. Cuando el brazo (o la varilla) <b>toque</b> algo, escribir cualquier cosa (p. ej. <span class="tt">t</span>) y Enter: el servo se detiene, el límite queda 4° antes de ese punto y el servo se retira a él. Luego <span class="tt">rango 1 -</span> para el otro lado, y lo mismo con los servos 2 y 3. Si no toca nada, el barrido se detiene solo en el límite de RF-03 (45° o 135°, 1,0–2,0 ms). <span class="tt">rango</span> muestra los tres rangos; <span class="tt">rango N MIN MAX</span> los fija a mano. Al terminar, <span class="tt">pausa</span> y <span class="tt">guardar</span>. Desde entonces todo ángulo que se envíe a un servo (control, <span class="tt">inc</span>, <span class="tt">servo</span>, <span class="tt">neutro</span>) se recorta a su rango; <span class="tt">estado</span> cuenta los recortes.</li>
+<li><b>Panel.</b> <span class="tt">tel crudo</span>: sin tocar, <span class="tt">contacto 0</span>; al presionar con el dedo o la bola, <span class="tt">contacto 1</span> y <span class="tt">x</span>, <span class="tt">y</span> cambian al moverse. <span class="tt">tel off</span> para terminar.</li>
+</ol>
+<p>Toda la calibración se hace <b>por comandos del puerto serial, sin recompilar</b>. Cada comando cambia el valor en RAM con efecto inmediato; al terminar, <span class="tt">guardar</span> lo escribe en la flash de la Pico y desde entonces se carga solo al encender. <span class="tt">estado</span> muestra todos los valores vigentes y <span class="tt">fabrica</span> vuelve a los de <span class="tt"><a class="el" href="config__control_8h.html" title="Parámetros de control, seguridad, geometría y calibración, reunidos en un solo archivo.">config_control.h</a></span>. <span class="tt">guardar</span> no funciona en modo RUN (detiene el control unos 100 ms mientras se escribe la flash): primero <span class="tt">pausa</span>.</p>
+<p>Abrir el terminal serial en el puerto de la Pico (sección 3) y escribir <span class="tt">estado</span> para ver la calibración vigente.</p>
+<ol type="1">
+<li><b>Servos sin brazos.</b> Cargar el firmware sin los brazos puestos y enviar <span class="tt">motores on</span>: los tres servos van a 90°. Montar los brazos de modo que en esa posición la plataforma quede lo más horizontal posible (el estriado avanza a saltos; el resto se ajusta en el paso 2).</li>
+<li><b>Nivelación fina.</b> Enviar <span class="tt">inc 0 0</span> (modo MANUAL, plataforma "plana"). Luego <span class="tt">neutro 1 92</span>, <span class="tt">neutro 2 88</span>, <span class="tt">neutro 3 90</span>… hasta que un nivel de burbuja (o el inclinómetro del celular) sobre el panel marque 0° en ambas direcciones. Cada <span class="tt">neutro</span> mueve el servo al instante.</li>
+<li><b>Sentido de los servos.</b> <span class="tt">inc 5 0</span>: el lado del servo S1 (eje +X) debe <b>subir</b>. Si baja, <span class="tt">signo +1</span> (los tres) y repetir. Si solo un servo va al revés: <span class="tt">signo 2 -1</span>. Luego <span class="tt">inc 0 5</span> debe subir el lado entre S1 y S2 (+Y).</li>
+<li><b>Escala.</b> Con <span class="tt">inc 5 0</span> el inclinómetro debe marcar unos 5°; repetir con <span class="tt">inc 0 5</span>. Si marca bastante menos o más, revisar el oscilador (paso 5) y la geometría (paso 6).</li>
+<li><b>Oscilador del PCA9685 (opcional, con osciloscopio).</b> Su oscilador interno no es exacto, así que los pulsos pueden salir un poco más largos o más cortos. <span class="tt">servo 1 90</span> pide 1,500 ms en el canal 0: medir el ancho real en la fila PWM del canal 0. Si mide <span class="tt">t</span> ms, el valor nuevo es osc_actual × 1,5 / t, donde osc_actual es el que muestra <span class="tt">estado</span> (<span class="tt">osc_khz</span>, en kHz). Por ejemplo, con 25000 kHz y 1,440 ms medidos: <span class="tt">osc 26041667</span>. Sin osciloscopio se puede omitir: el neutro del paso 2 compensa casi todo el error.</li>
+<li><b>Geometría.</b> Medir con regla, en mm, y enviar <span class="tt">geo LP L1 L2 LB H</span>: radio de la plataforma a las rótulas, largo de la varilla, largo del brazo del servo (eje a rótula del codo), radio de la base a los ejes de los servos y altura del centro de la plataforma. Responde la inclinación máxima alcanzable; si la geometría es imposible, la rechaza y conserva la anterior.</li>
+<li><b>Panel: contacto.</b> <span class="tt">pausa</span>, <span class="tt">tel crudo</span> y apoyar la bola. Sin bola <span class="tt">zb_menos_za ≈ 4095</span> y <span class="tt">contacto = 0</span>; con la bola debe bajar claramente y dar <span class="tt">contacto = 1</span>. Si no se detecta, <span class="tt">umbral</span> con un valor entre ambas lecturas (p. ej. <span class="tt">umbral 3600</span>).</li>
+<li><b>Panel: límites.</b> <span class="tt">lim</span>, recorrer con la bola (o un lápiz) <b>todo el borde</b> del área activa y <span class="tt">lim fin</span>. Medir con regla el área activa y enviar <span class="tt">area ANCHO ALTO</span>.</li>
+<li><b>Panel: ejes.</b> <span class="tt">tel csv</span> y poner la bola hacia el servo S1: <span class="tt">x_mm</span> debe ser <b>positivo</b> y <span class="tt">y_mm</span> ≈ 0. Hacia +Y (entre S1 y S2): <span class="tt">y_mm</span> positivo. Corregir con <span class="tt">ejes INTERCAMBIAR INVERTIR_X INVERTIR_Y</span> (p. ej. <span class="tt">ejes 0 1 0</span> invierte X) y, si el panel quedó girado, <span class="tt">rot GRADOS</span>.</li>
+<li><b>Guardar.</b> <span class="tt">tel off</span>, <span class="tt">pausa</span>, <span class="tt">guardar</span>. Desconectar y volver a conectar: al abrir el terminal debe decir <span class="tt">#Calibracion cargada de la flash</span>, y <span class="tt">estado</span> debe mostrar los valores.</li>
+<li><b>Primer balanceo.</b> Bola en el centro y <span class="tt">cal</span>. Sintonizar en vivo (sección 7) con <span class="tt">tel plot</span> y, con la plataforma en pausa, <span class="tt">guardar</span> de nuevo.</li>
+</ol>
+<blockquote class="doxtable">
+<p>Si en el paso 11 la bola <b>se acelera hacia el borde</b> en vez de volver, hay un signo invertido: revisar los pasos 3 y 9 antes de tocar las ganancias. </p>
+</blockquote>
+<p>Cuando la calibración esté lista, conviene copiar los valores de <span class="tt">estado</span> también en <span class="tt"><a class="el" href="config__control_8h.html" title="Parámetros de control, seguridad, geometría y calibración, reunidos en un solo archivo.">config_control.h</a></span>: así quedan en el repositorio y se recuperan con <span class="tt">fabrica</span> aunque se cambie de Pico.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
+5. Operación</h1>
+<p>Todo se maneja con comandos del puerto serial.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Modo  </th><th class="markdownTableHeadNone">Plataforma  </th><th class="markdownTableHeadNone">LED de la Pico  </th><th class="markdownTableHeadNone">Se entra con  </th><th class="markdownTableHeadNone">Se sale con  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">INIT  </td><td class="markdownTableBodyNone">plana  </td><td class="markdownTableBodyNone">1 destello por segundo  </td><td class="markdownTableBodyNone">arranque, <span class="tt">init</span>  </td><td class="markdownTableBodyNone"><span class="tt">cal</span> o <span class="tt">run</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">RUN  </td><td class="markdownTableBodyNone">PID activo  </td><td class="markdownTableBodyNone">encendido  </td><td class="markdownTableBodyNone"><span class="tt">cal</span>, <span class="tt">run</span>, o la bola vuelve 300 ms  </td><td class="markdownTableBodyNone"><span class="tt">pausa</span>, o sin bola 500 ms  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">PAUSE  </td><td class="markdownTableBodyNone">plana, integral congelado  </td><td class="markdownTableBodyNone">parpadeo rápido  </td><td class="markdownTableBodyNone"><span class="tt">pausa</span>, o sin bola 500 ms  </td><td class="markdownTableBodyNone"><span class="tt">run</span>, o la bola vuelve (si fue por falta de bola)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">MANUAL  </td><td class="markdownTableBodyNone">inclinación o servo fijados por comando  </td><td class="markdownTableBodyNone">2 destellos por segundo  </td><td class="markdownTableBodyNone"><span class="tt">inc</span>, <span class="tt">servo</span>  </td><td class="markdownTableBodyNone"><span class="tt">pausa</span>, <span class="tt">run</span>  </td></tr>
+</table>
+<ul>
+<li><b><span class="tt">cal</span></b>: el origen pasa a ser la posición actual de la bola (RF-04). En INIT además arranca el control. Sin bola en INIT, el origen es el centro del panel y el sistema espera la bola.</li>
+<li><b>Retiro de la bola</b>: a los 500 ms la plataforma vuelve a plano (RF-05); al devolverla y dejarla 300 ms, el control se reanuda solo. Una pausa pedida con <span class="tt">pausa</span> no se reanuda sola: hace falta <span class="tt">run</span>.</li>
+<li><b>Watchdog de 100 ms</b>: si la cadena de interrupciones se detiene, la Pico se reinicia y lo informa al abrir el terminal (<span class="tt">#AVISO: reinicio causado por el watchdog</span>). Mientras tanto el PCA9685 mantiene los últimos pulsos, y al arrancar los servos vuelven al neutro.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+6. Comandos del puerto serial</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Comando  </th><th class="markdownTableHeadNone">Efecto  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">ayuda</span> / <span class="tt">?</span>  </td><td class="markdownTableBodyNone">lista de comandos  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">estado</span>  </td><td class="markdownTableBodyNone">toda la calibración vigente, modo, origen, inclinación máxima y contadores  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">run</span> / <span class="tt">pausa</span> / <span class="tt">init</span>  </td><td class="markdownTableBodyNone">cambiar de modo  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">cal</span>  </td><td class="markdownTableBodyNone">origen = posición de la bola; en INIT, además arranca  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">centro</span>  </td><td class="markdownTableBodyNone">origen = centro del panel  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">kp V</span> · <span class="tt">ki V</span> · <span class="tt">kd V</span> · <span class="tt">pid KP KI KD</span>  </td><td class="markdownTableBodyNone">ganancias (ambos ejes), en caliente  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">alfa V</span>  </td><td class="markdownTableBodyNone">filtro de posición (1 = sin filtro)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">ref X Y</span>  </td><td class="markdownTableBodyNone">referencia en mm respecto al origen  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">circulo R T</span>  </td><td class="markdownTableBodyNone">seguir un círculo de R mm en T s (<span class="tt">circulo 0</span> para)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">inc TX TY</span>  </td><td class="markdownTableBodyNone">MANUAL: inclinación fija en grados  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">servo N G</span>  </td><td class="markdownTableBodyNone">MANUAL: servo N (1–3) al ángulo absoluto G  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">tel csv</span> · <span class="tt">plot</span> · <span class="tt">pid</span> · <span class="tt">crudo</span> · <span class="tt">off</span>  </td><td class="markdownTableBodyNone">telemetría cada 50 ms; arranca en <span class="tt">off</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">neutro N G</span>  </td><td class="markdownTableBodyNone">ángulo del servo N (1–3) con la plataforma plana  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">signo ±1</span> · <span class="tt">signo N ±1</span>  </td><td class="markdownTableBodyNone">sentido de montaje de los tres servos o de uno  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">osc HZ</span>  </td><td class="markdownTableBodyNone">oscilador real del PCA9685 (nominal 25000000)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">lim</span> / <span class="tt">lim fin</span>  </td><td class="markdownTableBodyNone">capturar los límites crudos del panel  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">umbral N</span>  </td><td class="markdownTableBodyNone">umbral de contacto del panel  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">ejes I X Y</span>  </td><td class="markdownTableBodyNone">intercambiar ejes, invertir X, invertir Y (0 o 1)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">rot G</span>  </td><td class="markdownTableBodyNone">giro fino del panel (−45 a 45°)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">area ANCHO ALTO</span>  </td><td class="markdownTableBodyNone">área activa del panel (mm)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">geo LP L1 L2 LB H</span>  </td><td class="markdownTableBodyNone">geometría de la plataforma (mm)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">motores on</span> · <span class="tt">motores off</span>  </td><td class="markdownTableBodyNone">activar los servos (van al neutro) o soltarlos; arranca en <span class="tt">off</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">vel V</span>  </td><td class="markdownTableBodyNone">velocidad máxima de los servos en °/s (1–600; vuelve a 300 al reiniciar)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">rango</span> · <span class="tt">rango N +</span> · <span class="tt">rango N -</span> · <span class="tt">rango N MIN MAX</span>  </td><td class="markdownTableBodyNone">ver, medir por barrido (5°/s hasta que se avisa el tope) o fijar el rango seguro de cada servo  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">i2c</span>  </td><td class="markdownTableBodyNone">nivel de SDA/SCL en reposo y direcciones que responden en el bus  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">bootsel</span>  </td><td class="markdownTableBodyNone">reiniciar en modo de carga (unidad <span class="tt">RPI-RP2</span>) sin pulsar el botón  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">guardar</span>  </td><td class="markdownTableBodyNone">escribir la calibración en la flash (no en RUN)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">fabrica</span>  </td><td class="markdownTableBodyNone">volver a los valores de <span class="tt"><a class="el" href="config__control_8h.html" title="Parámetros de control, seguridad, geometría y calibración, reunidos en un solo archivo.">config_control.h</a></span> (luego <span class="tt">guardar</span> para fijarlos)  </td></tr>
+</table>
+<p>Las respuestas empiezan con <span class="tt">#</span> para poder filtrarlas del CSV. Los comandos de calibración responden <span class="tt">(sin guardar)</span> para recordar que falta <span class="tt">guardar</span>.</p>
+<p>La telemetría arranca apagada porque el mismo puerto lleva los comandos y una línea cada 50 ms taparía lo que se escribe. Para registrar una prueba: <span class="tt">tel csv</span>, guardar la salida del terminal en un archivo (en PuTTY: Session &gt; Logging) y al terminar <span class="tt">tel off</span>.</p>
+<p><b>Telemetría <span class="tt">csv</span></b> (RF-06): <span class="tt">t_ms, modo, causa, valida, x_mm, y_mm, ref_x, ref_y, ex, ey,
+ux_deg, uy_deg, s1_deg, s2_deg, s3_deg, t_ctrl_us, t_panel_us, desbordes</span>. <span class="tt">t_ctrl_us</span> es el máximo del ciclo de control en la ventana de 50 ms (RNF-03). Con <span class="tt">tel plot</span> la salida sirve directo en el <em>Serial Plotter</em> de Arduino IDE 2. Un registro guardado se grafica con <span class="tt">python3 <a class="el" href="graficar__lazo_8py.html">test/graficar_lazo.py</a> registro.csv fig.png --real</span>.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
+7. Sintonía</h1>
+<p>Las ganancias iniciales salen de la simulación (<span class="tt"><a class="el" href="test__lazo_8c.html" title="Simulación en lazo cerrado con el núcleo de control real (app/sisyphus.c).">test/test_lazo.c</a></span>) con un modelo de bola maciza (a = 5/7·g·sen θ ≈ 122 mm/s² por grado), servos con 40 ms de retardo y 0,5° de desnivel. Con ellas el escalón de 5 cm se asienta a ±5 mm en 0,9 s y el error estacionario es de 0,6 mm <b>en simulación</b>. En la plataforma real:</p>
+<ol type="1">
+<li><span class="tt">ki 0</span> y <span class="tt">kd 0</span>; subir <span class="tt">kp</span> hasta que la bola oscile alrededor del centro.</li>
+<li>Subir <span class="tt">kd</span> hasta que la oscilación se amortigüe. Si los servos "zumban", bajar <span class="tt">kd</span> o subir <span class="tt"><a class="el" href="config__control_8h.html#a5ff8d9af6f77849295208524307e38b2">PID_TAU_D_S</a></span>.</li>
+<li>Subir <span class="tt">ki</span> poco a poco hasta que el error estacionario desaparezca.</li>
+<li><span class="tt">tel pid</span> muestra los aportes P, I y D por separado.</li>
+</ol>
+<p>Unidades: Kp en °/mm, Ki en °/(mm·s), Kd en °/(mm/s).</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
+8. Arquitectura en tiempo real</h1>
+<div class="fragment"><div class="line">t = 0 ms     TIMER_IRQ_0 ─┬─ reprograma la alarma (objetivo += 10 000 µs, sin deriva)</div>
+<div class="line">                          └─ panel: fase X (SIO), ALARM1 en +100 µs        GP17 ↑</div>
+<div class="line">+0,10 ms     TIMER_IRQ_1 ─── ADC continuo; DMA lleva 16 muestras de la FIFO</div>
+<div class="line">+0,13 ms     DMA_IRQ_0   ─── promedio X; fase Y (SIO), ALARM1 en +100 µs</div>
+<div class="line">+0,26 ms     DMA_IRQ_0   ─── promedio Y; fase Z (SIO), ALARM1 en +100 µs</div>
+<div class="line">+0,40 ms     DMA_IRQ_0   ─── Za, Zb (round-robin); pines en alta Z;        GP17 ↓</div>
+<div class="line">                             irq_set_pending(IRQ de usuario)</div>
+<div class="line">             IRQ usuario ─── filtro, máquina de estados, PID, cinemática,  GP16 ↑↓</div>
+<div class="line">                             trama I2C de 13 bytes al PCA9685 por DMA</div>
+<div class="line">+≈1,7 ms     bus I2C     ─── la trama termina de salir (100 kHz); el PCA9685 aplica los</div>
+<div class="line">                             tres pulsos a la vez al recibir el STOP</div>
+<div class="line">main         WFI ─── watchdog, comandos del USB, telemetría cada 5 ciclos, LED</div>
+</div><!-- fragment --><table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Tema del curso  </th><th class="markdownTableHeadNone">Dónde se usa  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Interrupciones, NVIC y prioridades  </td><td class="markdownTableBodyNone">niveles asignados para que el USB nunca retrase el control (<span class="tt"><a class="el" href="tarea__control_8h.html" title="Encadenamiento en tiempo real: temporizador -&gt; panel -&gt; ciclo de control -&gt; servos.">tarea_control.h</a></span>); ISR de hardware en RAM con <span class="tt">__not_in_flash_func</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">IRQ por software (26–31)  </td><td class="markdownTableBodyNone">el ciclo de control corre en una IRQ de usuario disparada desde la DMA  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Polling + interrupciones  </td><td class="markdownTableBodyNone">el lazo principal duerme con WFI y consulta el puerto serial; el control corre en interrupciones  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Timer y alarmas  </td><td class="markdownTableBodyNone">ALARM0 periódica en tiempo absoluto, ALARM1 de asentamiento; conteo de desbordes  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">ADC  </td><td class="markdownTableBodyNone">500 kS/s, FIFO con DREQ, round-robin para la presión, descarte de muestras iniciales  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">DMA  </td><td class="markdownTableBodyNone">ADC→memoria, memoria→I2C (trama al PCA9685) y, en la variante XPT2046, SPI TX/RX arrancados con <span class="tt">MULTI_CHAN_TRIGGER</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">I2C  </td><td class="markdownTableBodyNone">PCA9685 a 100 kHz (a 400 kHz no respondía con el cableado de protoboard): configuración al arrancar y en operación una trama por DMA en <span class="tt">IC_DATA_CMD</span> con STOP en el último byte; detección de NACK con <span class="tt">TX_ABRT</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">PWM  </td><td class="markdownTableBodyNone">lo genera el PCA9685 (12 bits, ≈ 4,9 µs por paso a 50 Hz), con corrección de su oscilador (<span class="tt">osc</span>)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">SIO  </td><td class="markdownTableBodyNone">conmutación del panel con <span class="tt">GPIO_OE_SET/CLR</span> y <span class="tt">GPIO_OUT_SET/CLR</span> (un ciclo, atómico)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">USB  </td><td class="markdownTableBodyNone">clase CDC (puerto serial) con la pila del SDK; su tarea de fondo tiene menos prioridad que el control  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Watchdog  </td><td class="markdownTableBodyNone">100 ms, alimentado solo si el ciclo de control avanza  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Concurrencia  </td><td class="markdownTableBodyNone">cola sin bloqueo productor/consumidor con barreras; copia del estado con IRQ deshabilitadas  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
+9. Verificación</h1>
+<p><b>Pruebas en el PC</b> (sin la Pico):</p>
+<div class="fragment"><div class="line">cmake -S test -B build-test &amp;&amp; cmake --build build-test</div>
+<div class="line">ctest --test-dir build-test --output-on-failure</div>
+<div class="line">./build-test/test_lazo csv &amp;&amp; python3 test/graficar_lazo.py lazo.csv simulacion_lazo.png</div>
+</div><!-- fragment --><table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Prueba  </th><th class="markdownTableHeadNone">Qué comprueba  </th><th class="markdownTableHeadNone">Resultado  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">test_pid</span>  </td><td class="markdownTableBodyNone">P, saturación, integral, banda, anti-windup, derivada sin golpe, filtro de D, congelar  </td><td class="markdownTableBodyNone">16/16  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">test_filtro</span>  </td><td class="markdownTableBodyNone">convergencia, rechazo de saltos, salto persistente, reducción de ruido (0,577 teórico)  </td><td class="markdownTableBodyNone">9/9  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">test_cinematica</span>  </td><td class="markdownTableBodyNone">cierre geométrico en 373 inclinaciones (&lt; 1e-5 mm), pendiente del plano, sentido, igualdad con el Python original  </td><td class="markdownTableBodyNone">386/386  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">test_lazo</span>  </td><td class="markdownTableBodyNone">RNF-01, RNF-02, RF-04 (<span class="tt">cal</span>), RF-05, reanudación, círculo, <span class="tt">pausa</span> y <span class="tt">run</span>  </td><td class="markdownTableBodyNone">18/18  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">test_calibracion</span>  </td><td class="markdownTableBodyNone">registro de la flash (borrada, CRC alterado, otra versión, valores absurdos) y efecto real de <span class="tt">neutro</span>, <span class="tt">signo</span>, <span class="tt">osc</span>, <span class="tt">ejes</span>, <span class="tt">rot</span>, <span class="tt">umbral</span>, <span class="tt">area</span>, <span class="tt">geo</span>, <span class="tt">lim</span>, <span class="tt">fabrica</span>  </td><td class="markdownTableBodyNone">30/30  </td></tr>
+</table>
+<p>Resultados de <span class="tt">test_lazo</span>: escalón de 50 mm asentado a ±5 mm en <b>0,86 s</b>; error en régimen <b>0,55 mm</b>; PAUSE a los <b>500 ms</b> de retirar la bola y plataforma plana a los 550 ms; reanudación a los <b>300 ms</b>; círculo de 30 mm con error RMS de <b>1,6 mm</b>. Con servos el doble de lentos y el doble de ruido sigue cumpliendo (asentamiento ≈ 0,7 s).</p>
+<p><b>Firmware:</b> compila sin advertencias con <span class="tt">-Wall -Wextra -Wconversion -Wdouble-promotion</span> en ambas variantes; todas las ISR de hardware quedan en RAM (dirección <span class="tt">0x2000…</span>). La única escritura I2C con espera está en <span class="tt"><a class="el" href="servos__pca9685_8c.html#a1a220b98872454f35de3a428b87edbc0" title="Configura el I2C y el PCA9685 y deja cada servo en su ángulo inicial.">servos_iniciar</a></span> (al arrancar); en cada ciclo el control solo entrega la trama a la DMA.</p>
+<p><b>En la plataforma (pruebas de aceptación del informe):</b></p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">PA  </th><th class="markdownTableHeadNone">Medición  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">PA-01  </td><td class="markdownTableBodyNone">GP16 en el osciloscopio: 100,0 Hz y ancho en alto &lt; 2 ms. GP17 muestra la adquisición del panel justo antes  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">RF-03  </td><td class="markdownTableBodyNone">filas PWM de los canales 0–2 del PCA9685: período de 20 ms, ancho entre 1,0 y 2,0 ms (saturado por <span class="tt">SERVO_PULSO_MIN/MAX_US</span>)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">RNF-01/02  </td><td class="markdownTableBodyNone"><span class="tt">tel csv</span> guardado en archivo y graficado con <span class="tt"><a class="el" href="graficar__lazo_8py.html">graficar_lazo.py</a> --real</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">RF-05  </td><td class="markdownTableBodyNone">retirar la bola con <span class="tt">tel csv</span>: el modo pasa a 2 a los 500 ms  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">RF-04  </td><td class="markdownTableBodyNone"><span class="tt">cal</span> con la bola fuera del centro: el origen cambia (<span class="tt">estado</span>)  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
+10. Estado en el montaje real (9 de diciembre de 2026)</h1>
+<p>El sistema <b>balancea la bola en la plataforma real</b>. Las pruebas de aceptación, con datos, gráficas, veredictos e incidencias, están en <span class="tt">pruebas/RESULTADOS.md</span>: cumplen RNF-01, RNF-02, RNF-03, RF-04 y RF-05; PA-01 y la medición directa de RF-03 quedan sin medir por falta de osciloscopio.</p>
+<p>Calibración final (guardada en la flash; respaldo en <span class="tt">calibracion_funciona_2026-12-09.txt</span>): neutros 91,1 / 97,8 / 96,0°, rango 57,6 / 55,7 / 51,2° a 135°, panel x 339–3734 e y 577–3625, umbral 3850, <span class="tt">ejes 1 1 1</span>, área 160 × 120 mm, kp 0,13, ki 0,08, kd 0,04.</p>
+<p>Lecciones del montaje que cambian el procedimiento de la sección 4:</p>
+<ul>
+<li><b>Brazos:</b> con los tres servos en el mismo ángulo, los tres brazos deben quedar al mismo ángulo. Si un <span class="tt">rango</span> toca mucho antes que los otros (≈ 14° = un diente), ese brazo está corrido un diente.</li>
+<li><b>Neutros con la bola, no con nivel:</b> balancear con <span class="tt">cal</span>, leer el integral (<span class="tt">tel pid</span>), poner la plataforma en esa inclinación con <span class="tt">inc IX IY</span>, leer los ángulos con <span class="tt">estado</span> y usarlos como <span class="tt">neutro</span>. Así el integral queda cerca de 0.</li>
+<li><b>Empezar limpio:</b> <span class="tt">init</span> y luego <span class="tt">cal</span>. Un <span class="tt">cal</span> con el control en marcha mueve el origen pero conserva el integral acumulado.</li>
+<li><b>Bordes del panel:</b> capturarlos con la bola (<span class="tt">lim</span>, recorrer el borde, <span class="tt">lim fin</span>); con el dedo la presión casi nunca alcanza.</li>
+<li><b>I2C:</b> si <span class="tt">i2c</span> informa SCL o SDA en 0, algo retiene la línea; si las dos están en 1 con pull-up externa y aun así no responde, ver la incidencia I-01.</li>
+</ul>
+<p>Pendiente: actualizar el informe (RF-01 cámara → panel por ADC; RF-04 pulsador → comando <span class="tt">cal</span>; RF-06 USB-UART → USB de la Pico) y, como mejora, el filtro de saltos de la observación 3 de <span class="tt">pruebas/RESULTADOS.md</span>. </p>
+</div></div><!-- PageDoc -->
+<a href="doxygen_crawl.html"></a>
+</div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

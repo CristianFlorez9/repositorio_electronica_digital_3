@@ -1,0 +1,22 @@
+var searchData=
+[
+  ['i_0',['i',['../structpid__ctrl__t.html#a4800413b02e9ce08a0ac739c0746e948',1,'pid_ctrl_t']]],
+  ['i2c_5fpca_1',['I2C_PCA',['../servos__pca9685_8c.html#a1775115c39d6317f6cbb3b88ce6aa353',1,'servos_pca9685.c']]],
+  ['i_5fmax_2',['i_max',['../structpid__ctrl__t.html#a9b09656995641a0a4ce1fa4ace9f785b',1,'pid_ctrl_t']]],
+  ['imprimir_5frango_3',['imprimir_rango',['../comandos_8c.html#a8049d2bb035bf9e793c42f5e687bb37c',1,'comandos.c']]],
+  ['inclinacion_5fmax_5fdeg_4',['INCLINACION_MAX_DEG',['../config__control_8h.html#a0715f73e9cefb302bbea833290075d21',1,'config_control.h']]],
+  ['informar_5fbarrido_5',['informar_barrido',['../comandos_8c.html#a6ebac59632e98be7a0f59702bf891bf4',1,'comandos.c']]],
+  ['iniciado_6',['iniciado',['../structfiltro__t.html#a206807dfeda1cec307c8df21c7f62f59',1,'filtro_t']]],
+  ['inicio_5fperiodo_7',['inicio_periodo',['../tarea__control_8c.html#a645bef3d14d73544f54f8cf30d18b60f',1,'tarea_control.c']]],
+  ['integral_8',['integral',['../structpid__ctrl__t.html#aa3d7c73dbe6937c523d915e016c18fc6',1,'pid_ctrl_t']]],
+  ['intercambiar_5fxy_9',['intercambiar_xy',['../structcalibracion__t.html#a6a9f81aa100530c7c10257b9c0771ae8',1,'calibracion_t']]],
+  ['invalidas_5freinicio_10',['INVALIDAS_REINICIO',['../sisyphus_8c.html#ad68e78746315d542680727c335e7f58a',1,'sisyphus.c']]],
+  ['invertir_5fx_11',['invertir_x',['../structcalibracion__t.html#ad0f17d97708d06e443d3aed0bd82bcdc',1,'calibracion_t']]],
+  ['invertir_5fy_12',['invertir_y',['../structcalibracion__t.html#af11afbe915e25d11ff4a9b398a92215f',1,'calibracion_t']]],
+  ['isr_5fcontrol_13',['isr_control',['../tarea__control_8c.html#af9ae55d8227fae9a40d384f72a1dc62e',1,'tarea_control.c']]],
+  ['isr_5fdma_14',['isr_dma',['../panel__adc_8c.html#ae8a23c069d0762c41213d6f57d6a24c7',1,'isr_dma(void):&#160;panel_adc.c'],['../panel__xpt2046_8c.html#ae8a23c069d0762c41213d6f57d6a24c7',1,'isr_dma(void):&#160;panel_xpt2046.c']]],
+  ['isr_5fperiodo_15',['isr_periodo',['../temporizador_8c.html#ac7a7082dc6bc44b08f555e5c684cf36e',1,'temporizador.c']]],
+  ['isr_5fretardo_16',['isr_retardo',['../temporizador_8c.html#aefc6c890b9c037dcced0332c7f8047fc',1,'temporizador.c']]],
+  ['ix_17',['ix',['../structsisyphus__estado__t.html#a0afd77b7010d4b857aa6994513531837',1,'sisyphus_estado_t']]],
+  ['iy_18',['iy',['../structsisyphus__estado__t.html#a670070168df337b2b16dc505b9bb7f5c',1,'sisyphus_estado_t']]]
+];

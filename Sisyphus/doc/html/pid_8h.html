@@ -1,0 +1,334 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sisyphus: Referencia del archivo app/pid.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sisyphus<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Balanceador de bola 3-RRS con panel resistivo - RP2040</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('pid_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo pid.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Controlador PID discreto genérico, usado una vez por eje (X e Y).  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &lt;stdbool.h&gt;</code><br />
+</div>
+<p><a href="pid_8h_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Estructuras de datos</h2></td></tr>
+<tr class="memitem:pid_5Fctrl_5Ft" id="r_pid_5Fctrl_5Ft"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structpid__ctrl__t.html">pid_ctrl_t</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:a73972ad560a2880ee236e77dd2caeb9f" id="r_a73972ad560a2880ee236e77dd2caeb9f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a73972ad560a2880ee236e77dd2caeb9f">pid_iniciar</a> (<a class="el" href="structpid__ctrl__t.html">pid_ctrl_t</a> *c, float kp, float ki, float kd, float tau_d, float ts, float u_max, float i_max, float banda_i)</td></tr>
+<tr class="memitem:abc082cd1a2bccac5d5cf6af024dda401" id="r_abc082cd1a2bccac5d5cf6af024dda401"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abc082cd1a2bccac5d5cf6af024dda401">pid_ganancias</a> (<a class="el" href="structpid__ctrl__t.html">pid_ctrl_t</a> *c, float kp, float ki, float kd)</td></tr>
+<tr class="memitem:acecd1947725ab0cee53d551b5753a4e5" id="r_acecd1947725ab0cee53d551b5753a4e5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acecd1947725ab0cee53d551b5753a4e5">pid_reiniciar</a> (<a class="el" href="structpid__ctrl__t.html">pid_ctrl_t</a> *c)</td></tr>
+<tr class="memitem:a8db30adbda73789759f9b9a72393e8eb" id="r_a8db30adbda73789759f9b9a72393e8eb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8db30adbda73789759f9b9a72393e8eb">pid_congelar</a> (<a class="el" href="structpid__ctrl__t.html">pid_ctrl_t</a> *c)</td></tr>
+<tr class="memdesc:a8db30adbda73789759f9b9a72393e8eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Olvida la derivada y la salida, pero conserva el integral.  <br /></td></tr>
+<tr class="memitem:a909d57e803a02f59b74c8e902b87c3b5" id="r_a909d57e803a02f59b74c8e902b87c3b5"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a909d57e803a02f59b74c8e902b87c3b5">pid_actualizar</a> (<a class="el" href="structpid__ctrl__t.html">pid_ctrl_t</a> *c, float referencia, float vel_referencia, float medida)</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Controlador PID discreto genérico, usado una vez por eje (X e Y). </p>
+<ul>
+<li>Mantiene el estado de cada instancia (ganancias, integral, derivada filtrada, límites).</li>
+<li>Calcula la salida con el período de muestreo fijo Ts que impone el temporizador.</li>
+<li>Derivada sobre la medida menos la velocidad conocida de la referencia: cambiar la referencia a saltos o recalibrar el origen no produce un golpe en la salida ("derivative kick"), y una referencia en movimiento (círculo) sí se sigue sin retraso.</li>
+<li>Derivada filtrada con un pasa-bajas de primer orden (constante tau_d), porque el panel resistivo es ruidoso y derivar ruido lo amplifica.</li>
+<li>Anti-windup triple: integración condicional (no se integra si la salida está saturada y el error la empujaría más), banda de integración (solo se integra con |e| &lt; banda: en un escalón grande el integral no se carga durante la aproximación y no hay sobrepaso por esa causa) y límite absoluto del término integral.</li>
+<li>pid_congelar (modo PAUSE): conserva el acumulador integral, que compensa el desnivel de la plataforma, y olvida la derivada; pid_reiniciar lo borra todo (INIT, MANUAL).</li>
+<li>Si la medida no es válida, basta con no llamar a pid_actualizar: el estado no cambia.</li>
+<li>Independiente del hardware: se prueba en el computador (<a class="el" href="test__pid_8c.html" title="Pruebas del PID discreto (app/pid.c) en el computador.">test/test_pid.c</a>).</li>
+</ul>
+<p>Convención de signos: error = medida − referencia. Con ganancias positivas, una bola en +X produce una inclinación positiva, que levanta el lado +X y la devuelve al centro. </p>
+
+<p class="definition">Definición en el archivo <a class="el" href="pid_8h_source.html">pid.h</a>.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="a909d57e803a02f59b74c8e902b87c3b5" name="a909d57e803a02f59b74c8e902b87c3b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a909d57e803a02f59b74c8e902b87c3b5">&#9670;&#160;</a></span>pid_actualizar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float pid_actualizar </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structpid__ctrl__t.html">pid_ctrl_t</a> *</td>          <td class="paramname"><span class="paramname"><em>c</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>referencia</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>vel_referencia</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>medida</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="pid_8c_source.html#l00058">58</a> del archivo <a class="el" href="pid_8c_source.html">pid.c</a>.</p>
+
+</div>
+</div>
+<a id="a8db30adbda73789759f9b9a72393e8eb" name="a8db30adbda73789759f9b9a72393e8eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8db30adbda73789759f9b9a72393e8eb">&#9670;&#160;</a></span>pid_congelar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void pid_congelar </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structpid__ctrl__t.html">pid_ctrl_t</a> *</td>          <td class="paramname"><span class="paramname"><em>c</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Olvida la derivada y la salida, pero conserva el integral. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="pid_8c_source.html#l00049">49</a> del archivo <a class="el" href="pid_8c_source.html">pid.c</a>.</p>
+
+</div>
+</div>
+<a id="abc082cd1a2bccac5d5cf6af024dda401" name="abc082cd1a2bccac5d5cf6af024dda401"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc082cd1a2bccac5d5cf6af024dda401">&#9670;&#160;</a></span>pid_ganancias()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void pid_ganancias </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structpid__ctrl__t.html">pid_ctrl_t</a> *</td>          <td class="paramname"><span class="paramname"><em>c</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>kp</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>ki</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>kd</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="pid_8c_source.html#l00035">35</a> del archivo <a class="el" href="pid_8c_source.html">pid.c</a>.</p>
+
+</div>
+</div>
+<a id="a73972ad560a2880ee236e77dd2caeb9f" name="a73972ad560a2880ee236e77dd2caeb9f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73972ad560a2880ee236e77dd2caeb9f">&#9670;&#160;</a></span>pid_iniciar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void pid_iniciar </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structpid__ctrl__t.html">pid_ctrl_t</a> *</td>          <td class="paramname"><span class="paramname"><em>c</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>kp</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>ki</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>kd</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>tau_d</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>ts</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>u_max</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>i_max</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>banda_i</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="pid_8c_source.html#l00023">23</a> del archivo <a class="el" href="pid_8c_source.html">pid.c</a>.</p>
+
+</div>
+</div>
+<a id="acecd1947725ab0cee53d551b5753a4e5" name="acecd1947725ab0cee53d551b5753a4e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acecd1947725ab0cee53d551b5753a4e5">&#9670;&#160;</a></span>pid_reiniciar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void pid_reiniciar </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structpid__ctrl__t.html">pid_ctrl_t</a> *</td>          <td class="paramname"><span class="paramname"><em>c</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="pid_8c_source.html#l00042">42</a> del archivo <a class="el" href="pid_8c_source.html">pid.c</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_d422163b96683743ed3963d4aac17747.html">app</a></li><li class="navelem"><a href="pid_8h.html">pid.h</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

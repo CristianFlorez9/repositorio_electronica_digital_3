@@ -1,0 +1,403 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sisyphus: Archivo de código fuente drivers/panel_adc.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sisyphus<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Balanceador de bola 3-RRS con panel resistivo - RP2040</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('panel__adc_8c_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">panel_adc.c</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="panel__adc_8c.html">Ir a la documentación de este archivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="preprocessor">#include &quot;<a class="code" href="panel_8h.html">panel.h</a>&quot;</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="preprocessor">#include &quot;<a class="code" href="pines_8h.html">pines.h</a>&quot;</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="preprocessor">#include &quot;<a class="code" href="temporizador_8h.html">temporizador.h</a>&quot;</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="preprocessor">#include &quot;<a class="code" href="config__control_8h.html">config_control.h</a>&quot;</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="preprocessor">#include &quot;hardware/adc.h&quot;</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="preprocessor">#include &quot;hardware/dma.h&quot;</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="preprocessor">#include &quot;hardware/gpio.h&quot;</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="preprocessor">#include &quot;hardware/irq.h&quot;</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="preprocessor">#include &quot;hardware/sync.h&quot;</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="preprocessor">#include &quot;hardware/structs/sio.h&quot;</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="panel__adc_8c.html#a35a1d71a4e008ffec629aa53ee350ef9">   49</a></span><span class="preprocessor">#define RAFAGA            16u   </span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="panel__adc_8c.html#ac336927f125e4c764927d21eb3513f12">   50</a></span><span class="preprocessor">#define DESCARTE           2u   </span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="panel__adc_8c.html#ab21b9f76767a1515fa1371ba18ce9053">   51</a></span><span class="preprocessor">#define ASENTAMIENTO_US  100u   </span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="panel__adc_8c.html#a869f592b002da791595a118771d444bb">   53</a></span><span class="preprocessor">#define M_XP (1u &lt;&lt; PIN_PANEL_XP)</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="panel__adc_8c.html#af4696b382face9c28d7f85f68955f409">   54</a></span><span class="preprocessor">#define M_YP (1u &lt;&lt; PIN_PANEL_YP)</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="panel__adc_8c.html#a796221e5b1ac6b3bdef8a06674b2430e">   55</a></span><span class="preprocessor">#define M_XM (1u &lt;&lt; PIN_PANEL_XM)</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="panel__adc_8c.html#a6b3f4c26713ff1228f4eff28858239de">   56</a></span><span class="preprocessor">#define M_YM (1u &lt;&lt; PIN_PANEL_YM)</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="panel__adc_8c.html#a6861b91733cfe5e4507209c7d94188b6">   57</a></span><span class="preprocessor">#define M_TODOS (M_XP | M_YP | M_XM | M_YM)</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="panel__adc_8c.html#af3336fd2b78ef9710b2aa3383469991fa107d16e9e82459af913314e999d1d95d">   59</a></span><span class="keyword">typedef</span> <span class="keyword">enum</span> { <a class="code hl_enumvalue" href="panel__adc_8c.html#af3336fd2b78ef9710b2aa3383469991faef03d4d17c5156abef0d39085d362e17">FASE_X</a> = 0, <a class="code hl_enumvalue" href="panel__adc_8c.html#af3336fd2b78ef9710b2aa3383469991fa09ef8c2e2b19db506204706253b1d14a">FASE_Y</a>, <a class="code hl_enumvalue" href="panel__adc_8c.html#af3336fd2b78ef9710b2aa3383469991fafdc36f7e7cec9ce237d410999644af17">FASE_Z</a>, <a class="code hl_enumvalue" href="panel__adc_8c.html#af3336fd2b78ef9710b2aa3383469991fa107d16e9e82459af913314e999d1d95d">FASE_LIBRE</a> } <a class="code hl_enumeration" href="panel__adc_8c.html#af3336fd2b78ef9710b2aa3383469991f">fase_t</a>;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="panel__adc_8c.html#a0f546373fa7fee1f7d1f076a47b8bbef">   61</a></span><span class="keyword">static</span> uint16_t          <a class="code hl_variable" href="panel__adc_8c.html#a0f546373fa7fee1f7d1f076a47b8bbef">s_buf</a>[<a class="code hl_define" href="panel__adc_8c.html#a35a1d71a4e008ffec629aa53ee350ef9">RAFAGA</a>];</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="panel__adc_8c.html#ace69b1a0dedf8b61b24572b3824f0c29">   62</a></span><span class="keyword">static</span> <span class="keywordtype">int</span>               <a class="code hl_variable" href="panel__adc_8c.html#ace69b1a0dedf8b61b24572b3824f0c29">s_dma</a>;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="panel__adc_8c.html#a11bca5abb05759389779d7f1d7f4d245">   63</a></span><span class="keyword">static</span> <span class="keyword">volatile</span> <a class="code hl_enumeration" href="panel__adc_8c.html#af3336fd2b78ef9710b2aa3383469991f">fase_t</a>   <a class="code hl_variable" href="panel__adc_8c.html#a11bca5abb05759389779d7f1d7f4d245">s_fase</a> = <a class="code hl_enumvalue" href="panel__adc_8c.html#af3336fd2b78ef9710b2aa3383469991fa107d16e9e82459af913314e999d1d95d">FASE_LIBRE</a>;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="panel__adc_8c.html#a58af393c29b010d36058f232d2906ac9">   64</a></span><span class="keyword">static</span> <a class="code hl_struct" href="structpanel__muestra__t.html">panel_muestra_t</a>   <a class="code hl_variable" href="panel__adc_8c.html#a58af393c29b010d36058f232d2906ac9">s_parcial</a>;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="panel__adc_8c.html#a55c51402a71b12e29ab188a08ad315f4">   65</a></span><span class="keyword">static</span> <a class="code hl_struct" href="structpanel__muestra__t.html">panel_muestra_t</a>   <a class="code hl_variable" href="panel__adc_8c.html#a55c51402a71b12e29ab188a08ad315f4">s_ultima</a>;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="panel__adc_8c.html#a4684f03d4e465904fb2f89d0e523844f">   66</a></span><span class="keyword">static</span> <a class="code hl_typedef" href="panel_8h.html#acee698957b88ef138f2df951a1e9e1d4">panel_fin_cb_t</a>    <a class="code hl_variable" href="panel__adc_8c.html#a4684f03d4e465904fb2f89d0e523844f">s_al_terminar</a>;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="panel__adc_8c.html#a73f263ce7a4d562f8ab3547d38460ddb">   67</a></span><span class="keyword">static</span> uint32_t          <a class="code hl_variable" href="panel__adc_8c.html#a73f263ce7a4d562f8ab3547d38460ddb">s_t0</a>;</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="panel__adc_8c.html#a24abe4329c0b064631b764597e639593">   68</a></span><span class="keyword">static</span> <span class="keyword">volatile</span> uint32_t <a class="code hl_variable" href="panel__adc_8c.html#a24abe4329c0b064631b764597e639593">s_duracion_us</a>;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="panel__adc_8c.html#a39fa594fdd4160de4a6e98ab7dbe7262">   69</a></span><span class="keyword">static</span> <span class="keyword">volatile</span> uint32_t <a class="code hl_variable" href="panel__adc_8c.html#a39fa594fdd4160de4a6e98ab7dbe7262">s_errores</a>;</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="panel__adc_8c.html#ad52f4280560d4fd8479a0c5814e2ebfb">   70</a></span><span class="keyword">static</span> <span class="keyword">volatile</span> uint16_t <a class="code hl_variable" href="panel__adc_8c.html#ad52f4280560d4fd8479a0c5814e2ebfb">s_umbral</a> = <a class="code hl_define" href="config__control_8h.html#afb8b1a910399c2aebfe466b2004987da">PANEL_Z_UMBRAL</a>;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><span class="comment">/* ----------------------------------------------------------------------------------- */</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span><span class="comment">/* Conmutación de pines por SIO: primero se sueltan las salidas que pasan a entrada,     */</span></div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span><span class="comment">/* luego se fijan los niveles y al final se habilitan las salidas.                        */</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span><span class="comment">/* ----------------------------------------------------------------------------------- */</span></div>
+<div class="foldopen" id="foldopen00076" data-start="{" data-end="}">
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="panel__adc_8c.html#ab971ea9c754b374bfd89d56b1bef5a15">   76</a></span><span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="panel__adc_8c.html#ab971ea9c754b374bfd89d56b1bef5a15">excitar</a>(uint32_t alto, uint32_t bajo)</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>{</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    sio_hw-&gt;gpio_oe_clr = <a class="code hl_define" href="panel__adc_8c.html#a6861b91733cfe5e4507209c7d94188b6">M_TODOS</a> &amp; ~(alto | bajo);</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    sio_hw-&gt;gpio_set    = alto;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    sio_hw-&gt;gpio_clr    = bajo;</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    sio_hw-&gt;gpio_oe_set = alto | bajo;</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>}</div>
+</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
+<div class="foldopen" id="foldopen00084" data-start="{" data-end="}">
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="panel__adc_8c.html#ad997299c5486edce0b81430b9960a8fd">   84</a></span><span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="panel__adc_8c.html#ad997299c5486edce0b81430b9960a8fd">soltar_todo</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>{</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    sio_hw-&gt;gpio_oe_clr = <a class="code hl_define" href="panel__adc_8c.html#a6861b91733cfe5e4507209c7d94188b6">M_TODOS</a>;</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    sio_hw-&gt;gpio_clr    = <a class="code hl_define" href="panel__adc_8c.html#a6861b91733cfe5e4507209c7d94188b6">M_TODOS</a>;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>}</div>
+</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span> </div>
+<div class="foldopen" id="foldopen00090" data-start="{" data-end="}">
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="panel__adc_8c.html#a4338a6b3b85065e8504164347801458a">   90</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> __not_in_flash_func(<a class="code hl_function" href="panel__adc_8c.html#a4338a6b3b85065e8504164347801458a">configurar_fase</a>)(<a class="code hl_enumeration" href="panel__adc_8c.html#af3336fd2b78ef9710b2aa3383469991f">fase_t</a> f)</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>{</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keywordflow">switch</span> (f) {</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="panel__adc_8c.html#af3336fd2b78ef9710b2aa3383469991faef03d4d17c5156abef0d39085d362e17">FASE_X</a>: <a class="code hl_function" href="panel__adc_8c.html#ab971ea9c754b374bfd89d56b1bef5a15">excitar</a>(<a class="code hl_define" href="panel__adc_8c.html#a869f592b002da791595a118771d444bb">M_XP</a>, <a class="code hl_define" href="panel__adc_8c.html#a796221e5b1ac6b3bdef8a06674b2430e">M_XM</a>); adc_select_input(<a class="code hl_define" href="pines_8h.html#a2901c241b6dee5b883cb643f5d35e9d5">ADC_CANAL_YP</a>); <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="panel__adc_8c.html#af3336fd2b78ef9710b2aa3383469991fa09ef8c2e2b19db506204706253b1d14a">FASE_Y</a>: <a class="code hl_function" href="panel__adc_8c.html#ab971ea9c754b374bfd89d56b1bef5a15">excitar</a>(<a class="code hl_define" href="panel__adc_8c.html#af4696b382face9c28d7f85f68955f409">M_YP</a>, <a class="code hl_define" href="panel__adc_8c.html#a6b3f4c26713ff1228f4eff28858239de">M_YM</a>); adc_select_input(<a class="code hl_define" href="pines_8h.html#aac1e0f66576867aba61135f4762cdfdb">ADC_CANAL_XP</a>); <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="panel__adc_8c.html#af3336fd2b78ef9710b2aa3383469991fafdc36f7e7cec9ce237d410999644af17">FASE_Z</a>: <a class="code hl_function" href="panel__adc_8c.html#ab971ea9c754b374bfd89d56b1bef5a15">excitar</a>(<a class="code hl_define" href="panel__adc_8c.html#a6b3f4c26713ff1228f4eff28858239de">M_YM</a>, <a class="code hl_define" href="panel__adc_8c.html#a796221e5b1ac6b3bdef8a06674b2430e">M_XM</a>); adc_select_input(<a class="code hl_define" href="pines_8h.html#aac1e0f66576867aba61135f4762cdfdb">ADC_CANAL_XP</a>); <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <span class="keywordflow">default</span>: <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    }</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>}</div>
+</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span></div>
+<div class="foldopen" id="foldopen00101" data-start="{" data-end="}">
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno"><a class="line" href="panel__adc_8c.html#a29cb9bae24ef4e0bc060fe308472fbec">  101</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> __not_in_flash_func(<a class="code hl_function" href="panel__adc_8c.html#a29cb9bae24ef4e0bc060fe308472fbec">arrancar_rafaga</a>)(void)</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>{</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="panel__adc_8c.html#a11bca5abb05759389779d7f1d7f4d245">s_fase</a> == <a class="code hl_enumvalue" href="panel__adc_8c.html#af3336fd2b78ef9710b2aa3383469991fafdc36f7e7cec9ce237d410999644af17">FASE_Z</a>) {</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        <span class="comment">/* Round-robin: X+ (canal 0) y Y+ (canal 1) alternados, empezando por X+. */</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        adc_set_round_robin((1u &lt;&lt; <a class="code hl_define" href="pines_8h.html#aac1e0f66576867aba61135f4762cdfdb">ADC_CANAL_XP</a>) | (1u &lt;&lt; <a class="code hl_define" href="pines_8h.html#a2901c241b6dee5b883cb643f5d35e9d5">ADC_CANAL_YP</a>));</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    }</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    dma_channel_set_write_addr((uint)<a class="code hl_variable" href="panel__adc_8c.html#ace69b1a0dedf8b61b24572b3824f0c29">s_dma</a>, <a class="code hl_variable" href="panel__adc_8c.html#a0f546373fa7fee1f7d1f076a47b8bbef">s_buf</a>, <span class="keyword">false</span>);</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    dma_channel_set_trans_count((uint)<a class="code hl_variable" href="panel__adc_8c.html#ace69b1a0dedf8b61b24572b3824f0c29">s_dma</a>, <a class="code hl_define" href="panel__adc_8c.html#a35a1d71a4e008ffec629aa53ee350ef9">RAFAGA</a>, <span class="keyword">true</span>);   <span class="comment">/* arma y dispara */</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    adc_run(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>}</div>
+</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span></div>
+<div class="foldopen" id="foldopen00113" data-start="{" data-end="}">
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno"><a class="line" href="panel__adc_8c.html#a188db29c95eea265dff2e318ded1015f">  113</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> __not_in_flash_func(<a class="code hl_function" href="panel__adc_8c.html#a188db29c95eea265dff2e318ded1015f">resumir</a>)(<span class="keywordtype">unsigned</span> ini, <span class="keywordtype">unsigned</span> paso,</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>                                          uint16_t *prom, uint16_t *disp)</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>{</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    uint32_t suma = 0u, n = 0u;</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    uint16_t mn = 0xFFFFu, mx = 0u;</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> i = ini; i &lt; <a class="code hl_define" href="panel__adc_8c.html#a35a1d71a4e008ffec629aa53ee350ef9">RAFAGA</a>; i += paso) {</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        <span class="keyword">const</span> uint16_t v = <a class="code hl_variable" href="panel__adc_8c.html#a0f546373fa7fee1f7d1f076a47b8bbef">s_buf</a>[i];</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        suma += v;</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        n++;</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        <span class="keywordflow">if</span> (v &lt; mn) mn = v;</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        <span class="keywordflow">if</span> (v &gt; mx) mx = v;</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    }</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    *prom = (uint16_t)((suma + n / 2u) / n);</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    *disp = (uint16_t)(mx - mn);</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>}</div>
+</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span></div>
+<div class="foldopen" id="foldopen00130" data-start="{" data-end="}">
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno"><a class="line" href="panel__adc_8c.html#ae8a23c069d0762c41213d6f57d6a24c7">  130</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> __not_in_flash_func(<a class="code hl_function" href="panel__adc_8c.html#ae8a23c069d0762c41213d6f57d6a24c7">isr_dma</a>)(void)</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>{</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    dma_hw-&gt;ints0 = 1u &lt;&lt; (uint)<a class="code hl_variable" href="panel__adc_8c.html#ace69b1a0dedf8b61b24572b3824f0c29">s_dma</a>;     <span class="comment">/* reconocer */</span></div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span> </div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    adc_run(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    adc_fifo_drain();                       <span class="comment">/* espera la conversión en curso (≤ 2 µs) */</span></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    adc_set_round_robin(0u);</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span> </div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    uint16_t disp;</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    <span class="keywordflow">switch</span> (<a class="code hl_variable" href="panel__adc_8c.html#a11bca5abb05759389779d7f1d7f4d245">s_fase</a>) {</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="panel__adc_8c.html#af3336fd2b78ef9710b2aa3383469991faef03d4d17c5156abef0d39085d362e17">FASE_X</a>:</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>        <a class="code hl_function" href="panel__adc_8c.html#a188db29c95eea265dff2e318ded1015f">resumir</a>(<a class="code hl_define" href="panel__adc_8c.html#ac336927f125e4c764927d21eb3513f12">DESCARTE</a>, 1u, &amp;<a class="code hl_variable" href="panel__adc_8c.html#a58af393c29b010d36058f232d2906ac9">s_parcial</a>.<a class="code hl_variable" href="structpanel__muestra__t.html#ae02f9f68485662d62580a7cd25a09417">x</a>, &amp;<a class="code hl_variable" href="panel__adc_8c.html#a58af393c29b010d36058f232d2906ac9">s_parcial</a>.<a class="code hl_variable" href="structpanel__muestra__t.html#ae7e238efc0ee745b87cb5cb5e649d097">disp_x</a>);</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>        <a class="code hl_variable" href="panel__adc_8c.html#a11bca5abb05759389779d7f1d7f4d245">s_fase</a> = <a class="code hl_enumvalue" href="panel__adc_8c.html#af3336fd2b78ef9710b2aa3383469991fa09ef8c2e2b19db506204706253b1d14a">FASE_Y</a>;</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="panel__adc_8c.html#af3336fd2b78ef9710b2aa3383469991fa09ef8c2e2b19db506204706253b1d14a">FASE_Y</a>:</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>        <a class="code hl_function" href="panel__adc_8c.html#a188db29c95eea265dff2e318ded1015f">resumir</a>(<a class="code hl_define" href="panel__adc_8c.html#ac336927f125e4c764927d21eb3513f12">DESCARTE</a>, 1u, &amp;<a class="code hl_variable" href="panel__adc_8c.html#a58af393c29b010d36058f232d2906ac9">s_parcial</a>.<a class="code hl_variable" href="structpanel__muestra__t.html#a455a174a3e5827c7be7bfafe125ea59b">y</a>, &amp;<a class="code hl_variable" href="panel__adc_8c.html#a58af393c29b010d36058f232d2906ac9">s_parcial</a>.<a class="code hl_variable" href="structpanel__muestra__t.html#a1dc3f9aad641bffb7289cfc23117919d">disp_y</a>);</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>        <a class="code hl_variable" href="panel__adc_8c.html#a11bca5abb05759389779d7f1d7f4d245">s_fase</a> = <a class="code hl_enumvalue" href="panel__adc_8c.html#af3336fd2b78ef9710b2aa3383469991fafdc36f7e7cec9ce237d410999644af17">FASE_Z</a>;</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="panel__adc_8c.html#af3336fd2b78ef9710b2aa3383469991fafdc36f7e7cec9ce237d410999644af17">FASE_Z</a>:</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>        <a class="code hl_function" href="panel__adc_8c.html#a188db29c95eea265dff2e318ded1015f">resumir</a>(2u * <a class="code hl_define" href="panel__adc_8c.html#ac336927f125e4c764927d21eb3513f12">DESCARTE</a>,      2u, &amp;<a class="code hl_variable" href="panel__adc_8c.html#a58af393c29b010d36058f232d2906ac9">s_parcial</a>.<a class="code hl_variable" href="structpanel__muestra__t.html#aaf092f09e04724ea595cd6dc2e00de0a">za</a>, &amp;disp);   <span class="comment">/* índices pares: X+ */</span></div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>        <a class="code hl_function" href="panel__adc_8c.html#a188db29c95eea265dff2e318ded1015f">resumir</a>(2u * <a class="code hl_define" href="panel__adc_8c.html#ac336927f125e4c764927d21eb3513f12">DESCARTE</a> + 1u, 2u, &amp;<a class="code hl_variable" href="panel__adc_8c.html#a58af393c29b010d36058f232d2906ac9">s_parcial</a>.<a class="code hl_variable" href="structpanel__muestra__t.html#a8ee55c38539f5438c98b8f8278573834">zb</a>, &amp;disp);   <span class="comment">/* impares: Y+ */</span></div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        <a class="code hl_variable" href="panel__adc_8c.html#a11bca5abb05759389779d7f1d7f4d245">s_fase</a> = <a class="code hl_enumvalue" href="panel__adc_8c.html#af3336fd2b78ef9710b2aa3383469991fa107d16e9e82459af913314e999d1d95d">FASE_LIBRE</a>;</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    <span class="keywordflow">default</span>:</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>        <a class="code hl_variable" href="panel__adc_8c.html#a39fa594fdd4160de4a6e98ab7dbe7262">s_errores</a>++;</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>        <a class="code hl_variable" href="panel__adc_8c.html#a11bca5abb05759389779d7f1d7f4d245">s_fase</a> = <a class="code hl_enumvalue" href="panel__adc_8c.html#af3336fd2b78ef9710b2aa3383469991fa107d16e9e82459af913314e999d1d95d">FASE_LIBRE</a>;</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    }</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span> </div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="panel__adc_8c.html#a11bca5abb05759389779d7f1d7f4d245">s_fase</a> != <a class="code hl_enumvalue" href="panel__adc_8c.html#af3336fd2b78ef9710b2aa3383469991fa107d16e9e82459af913314e999d1d95d">FASE_LIBRE</a>) {</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>        <a class="code hl_function" href="panel__adc_8c.html#a4338a6b3b85065e8504164347801458a">configurar_fase</a>(<a class="code hl_variable" href="panel__adc_8c.html#a11bca5abb05759389779d7f1d7f4d245">s_fase</a>);</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>        <a class="code hl_function" href="temporizador_8c.html#a700ef3baf139032df6ae6d45e2e74bd6">temporizador_retardo</a>(<a class="code hl_define" href="panel__adc_8c.html#ab21b9f76767a1515fa1371ba18ce9053">ASENTAMIENTO_US</a>, <a class="code hl_function" href="panel__adc_8c.html#a29cb9bae24ef4e0bc060fe308472fbec">arrancar_rafaga</a>);</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    }</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span> </div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    <span class="comment">/* Fin de la medida. */</span></div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    <a class="code hl_function" href="panel__adc_8c.html#ad997299c5486edce0b81430b9960a8fd">soltar_todo</a>();</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    <span class="keyword">const</span> int32_t dz = (int32_t)<a class="code hl_variable" href="panel__adc_8c.html#a58af393c29b010d36058f232d2906ac9">s_parcial</a>.<a class="code hl_variable" href="structpanel__muestra__t.html#a8ee55c38539f5438c98b8f8278573834">zb</a> - (int32_t)<a class="code hl_variable" href="panel__adc_8c.html#a58af393c29b010d36058f232d2906ac9">s_parcial</a>.<a class="code hl_variable" href="structpanel__muestra__t.html#aaf092f09e04724ea595cd6dc2e00de0a">za</a>;</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    <a class="code hl_variable" href="panel__adc_8c.html#a58af393c29b010d36058f232d2906ac9">s_parcial</a>.<a class="code hl_variable" href="structpanel__muestra__t.html#abe5570c6b218bb68c1d3556c00e7923e">contacto</a> = (dz &gt;= 0) &amp;&amp; (dz &lt; (int32_t)<a class="code hl_variable" href="panel__adc_8c.html#ad52f4280560d4fd8479a0c5814e2ebfb">s_umbral</a>);</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    <a class="code hl_variable" href="panel__adc_8c.html#a55c51402a71b12e29ab188a08ad315f4">s_ultima</a> = <a class="code hl_variable" href="panel__adc_8c.html#a58af393c29b010d36058f232d2906ac9">s_parcial</a>;</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    <a class="code hl_variable" href="panel__adc_8c.html#a24abe4329c0b064631b764597e639593">s_duracion_us</a> = temporizador_ahora_us() - <a class="code hl_variable" href="panel__adc_8c.html#a73f263ce7a4d562f8ab3547d38460ddb">s_t0</a>;</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>    gpio_put(<a class="code hl_define" href="pines_8h.html#a86721035d7e1e1347704d9ab689b5424">PIN_TEST_PANEL</a>, 0);</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    <a class="code hl_variable" href="panel__adc_8c.html#a4684f03d4e465904fb2f89d0e523844f">s_al_terminar</a>();</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>}</div>
+</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span> </div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span><span class="comment">/* ----------------------------------------------------------------------------------- */</span></div>
+<div class="foldopen" id="foldopen00180" data-start="{" data-end="}">
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno"><a class="line" href="panel_8h.html#ad4bf2b8080a218035ac2e90ab9fc2650">  180</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="panel_8h.html#ad4bf2b8080a218035ac2e90ab9fc2650">panel_iniciar</a>(<a class="code hl_typedef" href="panel_8h.html#acee698957b88ef138f2df951a1e9e1d4">panel_fin_cb_t</a> al_terminar)</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>{</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    <a class="code hl_variable" href="panel__adc_8c.html#a4684f03d4e465904fb2f89d0e523844f">s_al_terminar</a> = al_terminar;</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span> </div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    <span class="comment">/* Los 4 hilos como GPIO por SIO, en alta Z y sin resistencias internas. */</span></div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>    gpio_init_mask(<a class="code hl_define" href="panel__adc_8c.html#a6861b91733cfe5e4507209c7d94188b6">M_TODOS</a>);</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    <a class="code hl_function" href="panel__adc_8c.html#ad997299c5486edce0b81430b9960a8fd">soltar_todo</a>();</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>    <span class="keyword">const</span> uint pines[4] = { <a class="code hl_define" href="pines_8h.html#a5db7054c556cfa5c4b102c615cf6b84f">PIN_PANEL_XP</a>, <a class="code hl_define" href="pines_8h.html#a1d234f83ad8f76d55e3f6e5ecd2479e9">PIN_PANEL_YP</a>, <a class="code hl_define" href="pines_8h.html#a593e1e2af31a0aa9a2c0b277fd70d1dc">PIN_PANEL_XM</a>, <a class="code hl_define" href="pines_8h.html#a90d1b4d9ded3b8ea74f143390d3b4c65">PIN_PANEL_YM</a> };</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> i = 0; i &lt; 4u; i++) {</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>        gpio_disable_pulls(pines[i]);</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>        gpio_set_drive_strength(pines[i], GPIO_DRIVE_STRENGTH_12MA);</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>    }</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>    <span class="comment">/* X+ y Y+ también son entradas analógicas: se apaga su entrada digital. */</span></div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    gpio_set_input_enabled(<a class="code hl_define" href="pines_8h.html#a5db7054c556cfa5c4b102c615cf6b84f">PIN_PANEL_XP</a>, <span class="keyword">false</span>);</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    gpio_set_input_enabled(<a class="code hl_define" href="pines_8h.html#a1d234f83ad8f76d55e3f6e5ecd2479e9">PIN_PANEL_YP</a>, <span class="keyword">false</span>);</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span> </div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    adc_init();</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    adc_set_clkdiv(0.0f);                       <span class="comment">/* 500 kS/s */</span></div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>    adc_fifo_setup(<span class="keyword">true</span>,   <span class="comment">/* FIFO habilitada */</span></div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>                   <span class="keyword">true</span>,   <span class="comment">/* DREQ hacia la DMA */</span></div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>                   1,      <span class="comment">/* DREQ con 1 muestra */</span></div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>                   <span class="keyword">false</span>,  <span class="comment">/* sin bit de error en la FIFO */</span></div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>                   <span class="keyword">false</span>); <span class="comment">/* muestras de 12 bits en 16 bits */</span></div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span> </div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    <a class="code hl_variable" href="panel__adc_8c.html#ace69b1a0dedf8b61b24572b3824f0c29">s_dma</a> = dma_claim_unused_channel(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    dma_channel_config c = dma_channel_get_default_config((uint)<a class="code hl_variable" href="panel__adc_8c.html#ace69b1a0dedf8b61b24572b3824f0c29">s_dma</a>);</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>    channel_config_set_transfer_data_size(&amp;c, DMA_SIZE_16);</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>    channel_config_set_read_increment(&amp;c, <span class="keyword">false</span>);    <span class="comment">/* siempre ADC FIFO */</span></div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>    channel_config_set_write_increment(&amp;c, <span class="keyword">true</span>);    <span class="comment">/* recorre s_buf */</span></div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>    channel_config_set_dreq(&amp;c, DREQ_ADC);</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    dma_channel_configure((uint)<a class="code hl_variable" href="panel__adc_8c.html#ace69b1a0dedf8b61b24572b3824f0c29">s_dma</a>, &amp;c, <a class="code hl_variable" href="panel__adc_8c.html#a0f546373fa7fee1f7d1f076a47b8bbef">s_buf</a>, &amp;adc_hw-&gt;fifo, <a class="code hl_define" href="panel__adc_8c.html#a35a1d71a4e008ffec629aa53ee350ef9">RAFAGA</a>, <span class="keyword">false</span>);</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span> </div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>    dma_channel_set_irq0_enabled((uint)<a class="code hl_variable" href="panel__adc_8c.html#ace69b1a0dedf8b61b24572b3824f0c29">s_dma</a>, <span class="keyword">true</span>);</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>    irq_set_exclusive_handler(DMA_IRQ_0, <a class="code hl_function" href="panel__adc_8c.html#ae8a23c069d0762c41213d6f57d6a24c7">isr_dma</a>);</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>    irq_set_priority(DMA_IRQ_0, 0x40);</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>    irq_set_enabled(DMA_IRQ_0, <span class="keyword">true</span>);</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span> </div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>    <a class="code hl_variable" href="panel__adc_8c.html#a11bca5abb05759389779d7f1d7f4d245">s_fase</a> = <a class="code hl_enumvalue" href="panel__adc_8c.html#af3336fd2b78ef9710b2aa3383469991fa107d16e9e82459af913314e999d1d95d">FASE_LIBRE</a>;</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>}</div>
+</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span></div>
+<div class="foldopen" id="foldopen00224" data-start="{" data-end="}">
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno"><a class="line" href="panel_8h.html#a1d8c7bfc0a8570ca112915cf92d66798">  224</a></span><span class="keywordtype">void</span> __not_in_flash_func(<a class="code hl_function" href="panel_8h.html#a1d8c7bfc0a8570ca112915cf92d66798">panel_iniciar_lectura</a>)(void)</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>{</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="panel__adc_8c.html#a11bca5abb05759389779d7f1d7f4d245">s_fase</a> != <a class="code hl_enumvalue" href="panel__adc_8c.html#af3336fd2b78ef9710b2aa3383469991fa107d16e9e82459af913314e999d1d95d">FASE_LIBRE</a>) {</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>        <a class="code hl_variable" href="panel__adc_8c.html#a39fa594fdd4160de4a6e98ab7dbe7262">s_errores</a>++;          <span class="comment">/* la medida anterior no terminó: no se pisa */</span></div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>    }</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>    gpio_put(<a class="code hl_define" href="pines_8h.html#a86721035d7e1e1347704d9ab689b5424">PIN_TEST_PANEL</a>, 1);</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>    <a class="code hl_variable" href="panel__adc_8c.html#a73f263ce7a4d562f8ab3547d38460ddb">s_t0</a> = temporizador_ahora_us();</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    <a class="code hl_variable" href="panel__adc_8c.html#a11bca5abb05759389779d7f1d7f4d245">s_fase</a> = <a class="code hl_enumvalue" href="panel__adc_8c.html#af3336fd2b78ef9710b2aa3383469991faef03d4d17c5156abef0d39085d362e17">FASE_X</a>;</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>    <a class="code hl_function" href="panel__adc_8c.html#a4338a6b3b85065e8504164347801458a">configurar_fase</a>(<a class="code hl_enumvalue" href="panel__adc_8c.html#af3336fd2b78ef9710b2aa3383469991faef03d4d17c5156abef0d39085d362e17">FASE_X</a>);</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    <a class="code hl_function" href="temporizador_8c.html#a700ef3baf139032df6ae6d45e2e74bd6">temporizador_retardo</a>(<a class="code hl_define" href="panel__adc_8c.html#ab21b9f76767a1515fa1371ba18ce9053">ASENTAMIENTO_US</a>, <a class="code hl_function" href="panel__adc_8c.html#a29cb9bae24ef4e0bc060fe308472fbec">arrancar_rafaga</a>);</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>}</div>
+</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span></div>
+<div class="foldopen" id="foldopen00238" data-start="{" data-end="}">
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno"><a class="line" href="panel_8h.html#aff07cf2aff964303033b23fecad23662">  238</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="panel_8h.html#aff07cf2aff964303033b23fecad23662">panel_ultima_muestra</a>(<a class="code hl_struct" href="structpanel__muestra__t.html">panel_muestra_t</a> *m)</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>{</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>    <span class="keyword">const</span> uint32_t est = save_and_disable_interrupts();</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    *m = <a class="code hl_variable" href="panel__adc_8c.html#a55c51402a71b12e29ab188a08ad315f4">s_ultima</a>;</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>    restore_interrupts(est);</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>}</div>
+</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span></div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno"><a class="line" href="panel_8h.html#a8d8ce24d7d40d3d595d7ca9f773bab38">  246</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="panel_8h.html#a8d8ce24d7d40d3d595d7ca9f773bab38">panel_fijar_umbral</a>(uint16_t umbral) { <a class="code hl_variable" href="panel__adc_8c.html#ad52f4280560d4fd8479a0c5814e2ebfb">s_umbral</a> = umbral; }</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span> </div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno"><a class="line" href="panel_8h.html#a1b8cad77223c331c2d64a498ce705166">  248</a></span>uint32_t <a class="code hl_function" href="panel_8h.html#a1b8cad77223c331c2d64a498ce705166">panel_duracion_us</a>(<span class="keywordtype">void</span>) { <span class="keywordflow">return</span> <a class="code hl_variable" href="panel__adc_8c.html#a24abe4329c0b064631b764597e639593">s_duracion_us</a>; }</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno"><a class="line" href="panel_8h.html#ae3cfd157af4ced3593e3074910ecb166">  249</a></span>uint32_t <a class="code hl_function" href="panel_8h.html#ae3cfd157af4ced3593e3074910ecb166">panel_errores</a>(<span class="keywordtype">void</span>)     { <span class="keywordflow">return</span> <a class="code hl_variable" href="panel__adc_8c.html#a39fa594fdd4160de4a6e98ab7dbe7262">s_errores</a>; }</div>
+<div class="ttc" id="aconfig__control_8h_html"><div class="ttname"><a href="config__control_8h.html">config_control.h</a></div><div class="ttdoc">Parámetros de control, seguridad, geometría y calibración, reunidos en un solo archivo.</div></div>
+<div class="ttc" id="aconfig__control_8h_html_afb8b1a910399c2aebfe466b2004987da"><div class="ttname"><a href="config__control_8h.html#afb8b1a910399c2aebfe466b2004987da">PANEL_Z_UMBRAL</a></div><div class="ttdeci">#define PANEL_Z_UMBRAL</div><div class="ttdef"><b>Definición</b> <a href="config__control_8h_source.html#l00103">config_control.h:103</a></div></div>
+<div class="ttc" id="apanel_8h_html"><div class="ttname"><a href="panel_8h.html">panel.h</a></div><div class="ttdoc">Lectura de la posición de la bola en el panel resistivo de 4 hilos (183 × 141 mm).</div></div>
+<div class="ttc" id="apanel_8h_html_a1b8cad77223c331c2d64a498ce705166"><div class="ttname"><a href="panel_8h.html#a1b8cad77223c331c2d64a498ce705166">panel_duracion_us</a></div><div class="ttdeci">uint32_t panel_duracion_us(void)</div><div class="ttdef"><b>Definición</b> <a href="#l00248">panel_adc.c:248</a></div></div>
+<div class="ttc" id="apanel_8h_html_a1d8c7bfc0a8570ca112915cf92d66798"><div class="ttname"><a href="panel_8h.html#a1d8c7bfc0a8570ca112915cf92d66798">panel_iniciar_lectura</a></div><div class="ttdeci">void panel_iniciar_lectura(void)</div><div class="ttdoc">Empieza una medida (X, Y, Z). Se llama desde la ISR del temporizador, así que la conmutación de pines...</div><div class="ttdef"><b>Definición</b> <a href="#l00224">panel_adc.c:224</a></div></div>
+<div class="ttc" id="apanel_8h_html_a8d8ce24d7d40d3d595d7ca9f773bab38"><div class="ttname"><a href="panel_8h.html#a8d8ce24d7d40d3d595d7ca9f773bab38">panel_fijar_umbral</a></div><div class="ttdeci">void panel_fijar_umbral(uint16_t umbral)</div><div class="ttdoc">Contacto si Zb − Za &lt; umbral (sin contacto vale ≈ 4095).</div><div class="ttdef"><b>Definición</b> <a href="#l00246">panel_adc.c:246</a></div></div>
+<div class="ttc" id="apanel_8h_html_acee698957b88ef138f2df951a1e9e1d4"><div class="ttname"><a href="panel_8h.html#acee698957b88ef138f2df951a1e9e1d4">panel_fin_cb_t</a></div><div class="ttdeci">void(*) panel_fin_cb_t(void)</div><div class="ttdef"><b>Definición</b> <a href="panel_8h_source.html#l00038">panel.h:38</a></div></div>
+<div class="ttc" id="apanel_8h_html_ad4bf2b8080a218035ac2e90ab9fc2650"><div class="ttname"><a href="panel_8h.html#ad4bf2b8080a218035ac2e90ab9fc2650">panel_iniciar</a></div><div class="ttdeci">void panel_iniciar(panel_fin_cb_t al_terminar)</div><div class="ttdoc">Configura pines, ADC, FIFO, DMA e interrupción.</div><div class="ttdef"><b>Definición</b> <a href="#l00180">panel_adc.c:180</a></div></div>
+<div class="ttc" id="apanel_8h_html_ae3cfd157af4ced3593e3074910ecb166"><div class="ttname"><a href="panel_8h.html#ae3cfd157af4ced3593e3074910ecb166">panel_errores</a></div><div class="ttdeci">uint32_t panel_errores(void)</div><div class="ttdef"><b>Definición</b> <a href="#l00249">panel_adc.c:249</a></div></div>
+<div class="ttc" id="apanel_8h_html_aff07cf2aff964303033b23fecad23662"><div class="ttname"><a href="panel_8h.html#aff07cf2aff964303033b23fecad23662">panel_ultima_muestra</a></div><div class="ttdeci">void panel_ultima_muestra(panel_muestra_t *m)</div><div class="ttdoc">Copia la última medida completa (con interrupciones deshabilitadas un instante).</div><div class="ttdef"><b>Definición</b> <a href="#l00238">panel_adc.c:238</a></div></div>
+<div class="ttc" id="apanel__adc_8c_html_a0f546373fa7fee1f7d1f076a47b8bbef"><div class="ttname"><a href="panel__adc_8c.html#a0f546373fa7fee1f7d1f076a47b8bbef">s_buf</a></div><div class="ttdeci">static uint16_t s_buf[RAFAGA]</div><div class="ttdef"><b>Definición</b> <a href="#l00061">panel_adc.c:61</a></div></div>
+<div class="ttc" id="apanel__adc_8c_html_a11bca5abb05759389779d7f1d7f4d245"><div class="ttname"><a href="panel__adc_8c.html#a11bca5abb05759389779d7f1d7f4d245">s_fase</a></div><div class="ttdeci">static volatile fase_t s_fase</div><div class="ttdef"><b>Definición</b> <a href="#l00063">panel_adc.c:63</a></div></div>
+<div class="ttc" id="apanel__adc_8c_html_a188db29c95eea265dff2e318ded1015f"><div class="ttname"><a href="panel__adc_8c.html#a188db29c95eea265dff2e318ded1015f">resumir</a></div><div class="ttdeci">static void __not_in_flash_func resumir(unsigned ini, unsigned paso, uint16_t *prom, uint16_t *disp)</div><div class="ttdef"><b>Definición</b> <a href="#l00113">panel_adc.c:113</a></div></div>
+<div class="ttc" id="apanel__adc_8c_html_a24abe4329c0b064631b764597e639593"><div class="ttname"><a href="panel__adc_8c.html#a24abe4329c0b064631b764597e639593">s_duracion_us</a></div><div class="ttdeci">static volatile uint32_t s_duracion_us</div><div class="ttdef"><b>Definición</b> <a href="#l00068">panel_adc.c:68</a></div></div>
+<div class="ttc" id="apanel__adc_8c_html_a29cb9bae24ef4e0bc060fe308472fbec"><div class="ttname"><a href="panel__adc_8c.html#a29cb9bae24ef4e0bc060fe308472fbec">arrancar_rafaga</a></div><div class="ttdeci">static void __not_in_flash_func arrancar_rafaga(void)</div><div class="ttdef"><b>Definición</b> <a href="#l00101">panel_adc.c:101</a></div></div>
+<div class="ttc" id="apanel__adc_8c_html_a35a1d71a4e008ffec629aa53ee350ef9"><div class="ttname"><a href="panel__adc_8c.html#a35a1d71a4e008ffec629aa53ee350ef9">RAFAGA</a></div><div class="ttdeci">#define RAFAGA</div><div class="ttdef"><b>Definición</b> <a href="#l00049">panel_adc.c:49</a></div></div>
+<div class="ttc" id="apanel__adc_8c_html_a39fa594fdd4160de4a6e98ab7dbe7262"><div class="ttname"><a href="panel__adc_8c.html#a39fa594fdd4160de4a6e98ab7dbe7262">s_errores</a></div><div class="ttdeci">static volatile uint32_t s_errores</div><div class="ttdef"><b>Definición</b> <a href="#l00069">panel_adc.c:69</a></div></div>
+<div class="ttc" id="apanel__adc_8c_html_a4338a6b3b85065e8504164347801458a"><div class="ttname"><a href="panel__adc_8c.html#a4338a6b3b85065e8504164347801458a">configurar_fase</a></div><div class="ttdeci">static void __not_in_flash_func configurar_fase(fase_t f)</div><div class="ttdef"><b>Definición</b> <a href="#l00090">panel_adc.c:90</a></div></div>
+<div class="ttc" id="apanel__adc_8c_html_a4684f03d4e465904fb2f89d0e523844f"><div class="ttname"><a href="panel__adc_8c.html#a4684f03d4e465904fb2f89d0e523844f">s_al_terminar</a></div><div class="ttdeci">static panel_fin_cb_t s_al_terminar</div><div class="ttdef"><b>Definición</b> <a href="#l00066">panel_adc.c:66</a></div></div>
+<div class="ttc" id="apanel__adc_8c_html_a55c51402a71b12e29ab188a08ad315f4"><div class="ttname"><a href="panel__adc_8c.html#a55c51402a71b12e29ab188a08ad315f4">s_ultima</a></div><div class="ttdeci">static panel_muestra_t s_ultima</div><div class="ttdef"><b>Definición</b> <a href="#l00065">panel_adc.c:65</a></div></div>
+<div class="ttc" id="apanel__adc_8c_html_a58af393c29b010d36058f232d2906ac9"><div class="ttname"><a href="panel__adc_8c.html#a58af393c29b010d36058f232d2906ac9">s_parcial</a></div><div class="ttdeci">static panel_muestra_t s_parcial</div><div class="ttdef"><b>Definición</b> <a href="#l00064">panel_adc.c:64</a></div></div>
+<div class="ttc" id="apanel__adc_8c_html_a6861b91733cfe5e4507209c7d94188b6"><div class="ttname"><a href="panel__adc_8c.html#a6861b91733cfe5e4507209c7d94188b6">M_TODOS</a></div><div class="ttdeci">#define M_TODOS</div><div class="ttdef"><b>Definición</b> <a href="#l00057">panel_adc.c:57</a></div></div>
+<div class="ttc" id="apanel__adc_8c_html_a6b3f4c26713ff1228f4eff28858239de"><div class="ttname"><a href="panel__adc_8c.html#a6b3f4c26713ff1228f4eff28858239de">M_YM</a></div><div class="ttdeci">#define M_YM</div><div class="ttdef"><b>Definición</b> <a href="#l00056">panel_adc.c:56</a></div></div>
+<div class="ttc" id="apanel__adc_8c_html_a73f263ce7a4d562f8ab3547d38460ddb"><div class="ttname"><a href="panel__adc_8c.html#a73f263ce7a4d562f8ab3547d38460ddb">s_t0</a></div><div class="ttdeci">static uint32_t s_t0</div><div class="ttdef"><b>Definición</b> <a href="#l00067">panel_adc.c:67</a></div></div>
+<div class="ttc" id="apanel__adc_8c_html_a796221e5b1ac6b3bdef8a06674b2430e"><div class="ttname"><a href="panel__adc_8c.html#a796221e5b1ac6b3bdef8a06674b2430e">M_XM</a></div><div class="ttdeci">#define M_XM</div><div class="ttdef"><b>Definición</b> <a href="#l00055">panel_adc.c:55</a></div></div>
+<div class="ttc" id="apanel__adc_8c_html_a869f592b002da791595a118771d444bb"><div class="ttname"><a href="panel__adc_8c.html#a869f592b002da791595a118771d444bb">M_XP</a></div><div class="ttdeci">#define M_XP</div><div class="ttdef"><b>Definición</b> <a href="#l00053">panel_adc.c:53</a></div></div>
+<div class="ttc" id="apanel__adc_8c_html_ab21b9f76767a1515fa1371ba18ce9053"><div class="ttname"><a href="panel__adc_8c.html#ab21b9f76767a1515fa1371ba18ce9053">ASENTAMIENTO_US</a></div><div class="ttdeci">#define ASENTAMIENTO_US</div><div class="ttdef"><b>Definición</b> <a href="#l00051">panel_adc.c:51</a></div></div>
+<div class="ttc" id="apanel__adc_8c_html_ab971ea9c754b374bfd89d56b1bef5a15"><div class="ttname"><a href="panel__adc_8c.html#ab971ea9c754b374bfd89d56b1bef5a15">excitar</a></div><div class="ttdeci">static void excitar(uint32_t alto, uint32_t bajo)</div><div class="ttdef"><b>Definición</b> <a href="#l00076">panel_adc.c:76</a></div></div>
+<div class="ttc" id="apanel__adc_8c_html_ac336927f125e4c764927d21eb3513f12"><div class="ttname"><a href="panel__adc_8c.html#ac336927f125e4c764927d21eb3513f12">DESCARTE</a></div><div class="ttdeci">#define DESCARTE</div><div class="ttdef"><b>Definición</b> <a href="#l00050">panel_adc.c:50</a></div></div>
+<div class="ttc" id="apanel__adc_8c_html_ace69b1a0dedf8b61b24572b3824f0c29"><div class="ttname"><a href="panel__adc_8c.html#ace69b1a0dedf8b61b24572b3824f0c29">s_dma</a></div><div class="ttdeci">static int s_dma</div><div class="ttdef"><b>Definición</b> <a href="#l00062">panel_adc.c:62</a></div></div>
+<div class="ttc" id="apanel__adc_8c_html_ad52f4280560d4fd8479a0c5814e2ebfb"><div class="ttname"><a href="panel__adc_8c.html#ad52f4280560d4fd8479a0c5814e2ebfb">s_umbral</a></div><div class="ttdeci">static volatile uint16_t s_umbral</div><div class="ttdef"><b>Definición</b> <a href="#l00070">panel_adc.c:70</a></div></div>
+<div class="ttc" id="apanel__adc_8c_html_ad997299c5486edce0b81430b9960a8fd"><div class="ttname"><a href="panel__adc_8c.html#ad997299c5486edce0b81430b9960a8fd">soltar_todo</a></div><div class="ttdeci">static void soltar_todo(void)</div><div class="ttdef"><b>Definición</b> <a href="#l00084">panel_adc.c:84</a></div></div>
+<div class="ttc" id="apanel__adc_8c_html_ae8a23c069d0762c41213d6f57d6a24c7"><div class="ttname"><a href="panel__adc_8c.html#ae8a23c069d0762c41213d6f57d6a24c7">isr_dma</a></div><div class="ttdeci">static void __not_in_flash_func isr_dma(void)</div><div class="ttdef"><b>Definición</b> <a href="#l00130">panel_adc.c:130</a></div></div>
+<div class="ttc" id="apanel__adc_8c_html_af3336fd2b78ef9710b2aa3383469991f"><div class="ttname"><a href="panel__adc_8c.html#af3336fd2b78ef9710b2aa3383469991f">fase_t</a></div><div class="ttdeci">fase_t</div><div class="ttdef"><b>Definición</b> <a href="#l00059">panel_adc.c:59</a></div></div>
+<div class="ttc" id="apanel__adc_8c_html_af3336fd2b78ef9710b2aa3383469991fa09ef8c2e2b19db506204706253b1d14a"><div class="ttname"><a href="panel__adc_8c.html#af3336fd2b78ef9710b2aa3383469991fa09ef8c2e2b19db506204706253b1d14a">FASE_Y</a></div><div class="ttdeci">@ FASE_Y</div><div class="ttdef"><b>Definición</b> <a href="#l00059">panel_adc.c:59</a></div></div>
+<div class="ttc" id="apanel__adc_8c_html_af3336fd2b78ef9710b2aa3383469991fa107d16e9e82459af913314e999d1d95d"><div class="ttname"><a href="panel__adc_8c.html#af3336fd2b78ef9710b2aa3383469991fa107d16e9e82459af913314e999d1d95d">FASE_LIBRE</a></div><div class="ttdeci">@ FASE_LIBRE</div><div class="ttdef"><b>Definición</b> <a href="#l00059">panel_adc.c:59</a></div></div>
+<div class="ttc" id="apanel__adc_8c_html_af3336fd2b78ef9710b2aa3383469991faef03d4d17c5156abef0d39085d362e17"><div class="ttname"><a href="panel__adc_8c.html#af3336fd2b78ef9710b2aa3383469991faef03d4d17c5156abef0d39085d362e17">FASE_X</a></div><div class="ttdeci">@ FASE_X</div><div class="ttdef"><b>Definición</b> <a href="#l00059">panel_adc.c:59</a></div></div>
+<div class="ttc" id="apanel__adc_8c_html_af3336fd2b78ef9710b2aa3383469991fafdc36f7e7cec9ce237d410999644af17"><div class="ttname"><a href="panel__adc_8c.html#af3336fd2b78ef9710b2aa3383469991fafdc36f7e7cec9ce237d410999644af17">FASE_Z</a></div><div class="ttdeci">@ FASE_Z</div><div class="ttdef"><b>Definición</b> <a href="#l00059">panel_adc.c:59</a></div></div>
+<div class="ttc" id="apanel__adc_8c_html_af4696b382face9c28d7f85f68955f409"><div class="ttname"><a href="panel__adc_8c.html#af4696b382face9c28d7f85f68955f409">M_YP</a></div><div class="ttdeci">#define M_YP</div><div class="ttdef"><b>Definición</b> <a href="#l00054">panel_adc.c:54</a></div></div>
+<div class="ttc" id="apines_8h_html"><div class="ttname"><a href="pines_8h.html">pines.h</a></div><div class="ttdoc">Asignación de GPIO, para poder cambiar el cableado en un solo lugar.</div></div>
+<div class="ttc" id="apines_8h_html_a1d234f83ad8f76d55e3f6e5ecd2479e9"><div class="ttname"><a href="pines_8h.html#a1d234f83ad8f76d55e3f6e5ecd2479e9">PIN_PANEL_YP</a></div><div class="ttdeci">#define PIN_PANEL_YP</div><div class="ttdef"><b>Definición</b> <a href="pines_8h_source.html#l00042">pines.h:42</a></div></div>
+<div class="ttc" id="apines_8h_html_a2901c241b6dee5b883cb643f5d35e9d5"><div class="ttname"><a href="pines_8h.html#a2901c241b6dee5b883cb643f5d35e9d5">ADC_CANAL_YP</a></div><div class="ttdeci">#define ADC_CANAL_YP</div><div class="ttdef"><b>Definición</b> <a href="pines_8h_source.html#l00046">pines.h:46</a></div></div>
+<div class="ttc" id="apines_8h_html_a593e1e2af31a0aa9a2c0b277fd70d1dc"><div class="ttname"><a href="pines_8h.html#a593e1e2af31a0aa9a2c0b277fd70d1dc">PIN_PANEL_XM</a></div><div class="ttdeci">#define PIN_PANEL_XM</div><div class="ttdef"><b>Definición</b> <a href="pines_8h_source.html#l00043">pines.h:43</a></div></div>
+<div class="ttc" id="apines_8h_html_a5db7054c556cfa5c4b102c615cf6b84f"><div class="ttname"><a href="pines_8h.html#a5db7054c556cfa5c4b102c615cf6b84f">PIN_PANEL_XP</a></div><div class="ttdeci">#define PIN_PANEL_XP</div><div class="ttdef"><b>Definición</b> <a href="pines_8h_source.html#l00041">pines.h:41</a></div></div>
+<div class="ttc" id="apines_8h_html_a86721035d7e1e1347704d9ab689b5424"><div class="ttname"><a href="pines_8h.html#a86721035d7e1e1347704d9ab689b5424">PIN_TEST_PANEL</a></div><div class="ttdeci">#define PIN_TEST_PANEL</div><div class="ttdef"><b>Definición</b> <a href="pines_8h_source.html#l00038">pines.h:38</a></div></div>
+<div class="ttc" id="apines_8h_html_a90d1b4d9ded3b8ea74f143390d3b4c65"><div class="ttname"><a href="pines_8h.html#a90d1b4d9ded3b8ea74f143390d3b4c65">PIN_PANEL_YM</a></div><div class="ttdeci">#define PIN_PANEL_YM</div><div class="ttdef"><b>Definición</b> <a href="pines_8h_source.html#l00044">pines.h:44</a></div></div>
+<div class="ttc" id="apines_8h_html_aac1e0f66576867aba61135f4762cdfdb"><div class="ttname"><a href="pines_8h.html#aac1e0f66576867aba61135f4762cdfdb">ADC_CANAL_XP</a></div><div class="ttdeci">#define ADC_CANAL_XP</div><div class="ttdef"><b>Definición</b> <a href="pines_8h_source.html#l00045">pines.h:45</a></div></div>
+<div class="ttc" id="astructpanel__muestra__t_html"><div class="ttname"><a href="structpanel__muestra__t.html">panel_muestra_t</a></div><div class="ttdef"><b>Definición</b> <a href="panel_8h_source.html#l00027">panel.h:27</a></div></div>
+<div class="ttc" id="astructpanel__muestra__t_html_a1dc3f9aad641bffb7289cfc23117919d"><div class="ttname"><a href="structpanel__muestra__t.html#a1dc3f9aad641bffb7289cfc23117919d">panel_muestra_t::disp_y</a></div><div class="ttdeci">uint16_t disp_y</div><div class="ttdef"><b>Definición</b> <a href="panel_8h_source.html#l00033">panel.h:33</a></div></div>
+<div class="ttc" id="astructpanel__muestra__t_html_a455a174a3e5827c7be7bfafe125ea59b"><div class="ttname"><a href="structpanel__muestra__t.html#a455a174a3e5827c7be7bfafe125ea59b">panel_muestra_t::y</a></div><div class="ttdeci">uint16_t y</div><div class="ttdef"><b>Definición</b> <a href="panel_8h_source.html#l00029">panel.h:29</a></div></div>
+<div class="ttc" id="astructpanel__muestra__t_html_a8ee55c38539f5438c98b8f8278573834"><div class="ttname"><a href="structpanel__muestra__t.html#a8ee55c38539f5438c98b8f8278573834">panel_muestra_t::zb</a></div><div class="ttdeci">uint16_t zb</div><div class="ttdef"><b>Definición</b> <a href="panel_8h_source.html#l00031">panel.h:31</a></div></div>
+<div class="ttc" id="astructpanel__muestra__t_html_aaf092f09e04724ea595cd6dc2e00de0a"><div class="ttname"><a href="structpanel__muestra__t.html#aaf092f09e04724ea595cd6dc2e00de0a">panel_muestra_t::za</a></div><div class="ttdeci">uint16_t za</div><div class="ttdef"><b>Definición</b> <a href="panel_8h_source.html#l00030">panel.h:30</a></div></div>
+<div class="ttc" id="astructpanel__muestra__t_html_abe5570c6b218bb68c1d3556c00e7923e"><div class="ttname"><a href="structpanel__muestra__t.html#abe5570c6b218bb68c1d3556c00e7923e">panel_muestra_t::contacto</a></div><div class="ttdeci">bool contacto</div><div class="ttdef"><b>Definición</b> <a href="panel_8h_source.html#l00034">panel.h:34</a></div></div>
+<div class="ttc" id="astructpanel__muestra__t_html_ae02f9f68485662d62580a7cd25a09417"><div class="ttname"><a href="structpanel__muestra__t.html#ae02f9f68485662d62580a7cd25a09417">panel_muestra_t::x</a></div><div class="ttdeci">uint16_t x</div><div class="ttdef"><b>Definición</b> <a href="panel_8h_source.html#l00028">panel.h:28</a></div></div>
+<div class="ttc" id="astructpanel__muestra__t_html_ae7e238efc0ee745b87cb5cb5e649d097"><div class="ttname"><a href="structpanel__muestra__t.html#ae7e238efc0ee745b87cb5cb5e649d097">panel_muestra_t::disp_x</a></div><div class="ttdeci">uint16_t disp_x</div><div class="ttdef"><b>Definición</b> <a href="panel_8h_source.html#l00032">panel.h:32</a></div></div>
+<div class="ttc" id="atemporizador_8c_html_a700ef3baf139032df6ae6d45e2e74bd6"><div class="ttname"><a href="temporizador_8c.html#a700ef3baf139032df6ae6d45e2e74bd6">temporizador_retardo</a></div><div class="ttdeci">void __not_in_flash_func temporizador_retardo(uint32_t us, temporizador_cb_t al_vencer)</div><div class="ttdoc">Programa una llamada única dentro de us microsegundos (alarma 1). Se usa desde otras ISR; no bloquea.</div><div class="ttdef"><b>Definición</b> <a href="temporizador_8c_source.html#l00080">temporizador.c:80</a></div></div>
+<div class="ttc" id="atemporizador_8h_html"><div class="ttname"><a href="temporizador_8h.html">temporizador.h</a></div><div class="ttdoc">Interrupción periódica de hardware que fija el período de muestreo.</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_14bc92f4b96c8519b376567118ac28b3.html">drivers</a></li><li class="navelem"><a href="panel__adc_8c.html">panel_adc.c</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

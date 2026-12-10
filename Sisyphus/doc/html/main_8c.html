@@ -1,0 +1,381 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sisyphus: Referencia del archivo main.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sisyphus<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Balanceador de bola 3-RRS con panel resistivo - RP2040</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('main_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo main.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Punto de entrada de Sisyphus: balanceador de bola sobre plataforma 3-RRS con panel resistivo de 4 hilos, servos MG996R en un driver PCA9685 y Raspberry Pi Pico (RP2040).  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &quot;pico/stdlib.h&quot;</code><br />
+<code>#include &quot;hardware/clocks.h&quot;</code><br />
+<code>#include &quot;hardware/watchdog.h&quot;</code><br />
+<code>#include &quot;hardware/sync.h&quot;</code><br />
+<code>#include &quot;<a class="el" href="pines_8h_source.html">drivers/pines.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="serial__usb_8h_source.html">drivers/serial_usb.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="servos__pca9685_8h_source.html">drivers/servos_pca9685.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="temporizador_8h_source.html">drivers/temporizador.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="memoria__flash_8h_source.html">drivers/memoria_flash.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="calibracion_8h_source.html">app/calibracion.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="config__control_8h_source.html">app/config_control.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="sisyphus_8h_source.html">app/sisyphus.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="tarea__control_8h_source.html">app/tarea_control.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="telemetria_8h_source.html">app/telemetria.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="comandos_8h_source.html">app/comandos.h</a>&quot;</code><br />
+</div>
+<p><a href="main_8c_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+defines</h2></td></tr>
+<tr class="memitem:a36ba91ce27be343fa7f87cf990532153" id="r_a36ba91ce27be343fa7f87cf990532153"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a36ba91ce27be343fa7f87cf990532153">CICLOS_TELEMETRIA</a>&#160;&#160;&#160;(<a class="el" href="config__control_8h.html#ab7dabf9cd57b7d8adb622e4cab18f853">TELEMETRIA_PERIODO_MS</a> * <a class="el" href="config__control_8h.html#a6c5c5dde4014c9f962bca1c3555b4a3a">CTRL_FRECUENCIA_HZ</a> / 1000u)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:a1bfcf80dd9f7ee23ed3c8de4a11193fd" id="r_a1bfcf80dd9f7ee23ed3c8de4a11193fd"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a1bfcf80dd9f7ee23ed3c8de4a11193fd">linea_bienvenida</a> (const char *s)</td></tr>
+<tr class="memitem:a8ae1cf21cf58c4228ec9246dd7e00019" id="r_a8ae1cf21cf58c4228ec9246dd7e00019"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a8ae1cf21cf58c4228ec9246dd7e00019">bienvenida</a> (void)</td></tr>
+<tr class="memitem:a840291bc02cba5474a4cb46a9b9566fe" id="r_a840291bc02cba5474a4cb46a9b9566fe"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a840291bc02cba5474a4cb46a9b9566fe">main</a> (void)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a0d7510cb4d42d3f271445fa44681323a" id="r_a0d7510cb4d42d3f271445fa44681323a"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a0d7510cb4d42d3f271445fa44681323a">s_reinicio_wdt</a></td></tr>
+<tr class="memitem:a21e879635baee5d9367076fde1524dbf" id="r_a21e879635baee5d9367076fde1524dbf"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a21e879635baee5d9367076fde1524dbf">s_de_flash</a></td></tr>
+<tr class="memitem:a58c29aeb1af766fba233d909a360b795" id="r_a58c29aeb1af766fba233d909a360b795"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a58c29aeb1af766fba233d909a360b795">s_pca_ok</a></td></tr>
+<tr class="memitem:a92485b507c62ddff9472692154179050" id="r_a92485b507c62ddff9472692154179050"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a92485b507c62ddff9472692154179050">s_geo_defecto</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Punto de entrada de Sisyphus: balanceador de bola sobre plataforma 3-RRS con panel resistivo de 4 hilos, servos MG996R en un driver PCA9685 y Raspberry Pi Pico (RP2040). </p>
+<p>Secuencia:</p><ol type="1">
+<li>Reloj del sistema a 125 MHz explícito (los divisores del ADC dependen de él).</li>
+<li>Calibración: la guardada en la flash con <span class="tt">guardar</span>; si no hay o no es válida, la de <a class="el" href="config__control_8h.html" title="Parámetros de control, seguridad, geometría y calibración, reunidos en un solo archivo.">config_control.h</a>.</li>
+<li>Drivers: pines de prueba y LED de la placa, puerto serial USB, y el PCA9685 por I2C con los servos ya en su neutro (plataforma plana).</li>
+<li>Aplicación: núcleo de control, panel, IRQ de software y temporizador de 100 Hz.</li>
+<li>Watchdog de 100 ms.</li>
+<li>Lazo principal, despertado por cualquier interrupción (WFI):<ul>
+<li>cada ciclo de control completado alimenta el watchdog: si la cadena temporizador -&gt; panel -&gt; control se detiene, el RP2040 se reinicia;</li>
+<li>atiende los comandos del puerto serial;</li>
+<li>envía telemetría cada 50 ms (si está activa) y actualiza el LED de la placa.</li>
+</ul>
+</li>
+</ol>
+<p>El lazo principal no calcula nada del control: eso ocurre en interrupciones.</p>
+<p>Si el RP2040 se reinicia, el PCA9685 conserva los últimos pulsos (los servos se quedan donde estaban) hasta que el arranque los devuelve al neutro. </p>
+
+<p class="definition">Definición en el archivo <a class="el" href="main_8c_source.html">main.c</a>.</p>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Documentación de «define»</h2>
+<a id="a36ba91ce27be343fa7f87cf990532153" name="a36ba91ce27be343fa7f87cf990532153"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36ba91ce27be343fa7f87cf990532153">&#9670;&#160;</a></span>CICLOS_TELEMETRIA</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CICLOS_TELEMETRIA&#160;&#160;&#160;(<a class="el" href="config__control_8h.html#ab7dabf9cd57b7d8adb622e4cab18f853">TELEMETRIA_PERIODO_MS</a> * <a class="el" href="config__control_8h.html#a6c5c5dde4014c9f962bca1c3555b4a3a">CTRL_FRECUENCIA_HZ</a> / 1000u)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="main_8c_source.html#l00043">43</a> del archivo <a class="el" href="main_8c_source.html">main.c</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="a8ae1cf21cf58c4228ec9246dd7e00019" name="a8ae1cf21cf58c4228ec9246dd7e00019"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ae1cf21cf58c4228ec9246dd7e00019">&#9670;&#160;</a></span>bienvenida()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void bienvenida </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="main_8c_source.html#l00058">58</a> del archivo <a class="el" href="main_8c_source.html">main.c</a>.</p>
+
+</div>
+</div>
+<a id="a1bfcf80dd9f7ee23ed3c8de4a11193fd" name="a1bfcf80dd9f7ee23ed3c8de4a11193fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1bfcf80dd9f7ee23ed3c8de4a11193fd">&#9670;&#160;</a></span>linea_bienvenida()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void linea_bienvenida </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>s</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Una línea de la bienvenida, con una pausa corta para que el USB la alcance a enviar (si no, el final del saludo se pierde y con él los avisos importantes). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="main_8c_source.html#l00051">51</a> del archivo <a class="el" href="main_8c_source.html">main.c</a>.</p>
+
+</div>
+</div>
+<a id="a840291bc02cba5474a4cb46a9b9566fe" name="a840291bc02cba5474a4cb46a9b9566fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a840291bc02cba5474a4cb46a9b9566fe">&#9670;&#160;</a></span>main()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int main </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="main_8c_source.html#l00076">76</a> del archivo <a class="el" href="main_8c_source.html">main.c</a>.</p>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentación de variables</h2>
+<a id="a21e879635baee5d9367076fde1524dbf" name="a21e879635baee5d9367076fde1524dbf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21e879635baee5d9367076fde1524dbf">&#9670;&#160;</a></span>s_de_flash</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool s_de_flash</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="main_8c_source.html#l00047">47</a> del archivo <a class="el" href="main_8c_source.html">main.c</a>.</p>
+
+</div>
+</div>
+<a id="a92485b507c62ddff9472692154179050" name="a92485b507c62ddff9472692154179050"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92485b507c62ddff9472692154179050">&#9670;&#160;</a></span>s_geo_defecto</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool s_geo_defecto</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="main_8c_source.html#l00047">47</a> del archivo <a class="el" href="main_8c_source.html">main.c</a>.</p>
+
+</div>
+</div>
+<a id="a58c29aeb1af766fba233d909a360b795" name="a58c29aeb1af766fba233d909a360b795"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58c29aeb1af766fba233d909a360b795">&#9670;&#160;</a></span>s_pca_ok</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool s_pca_ok</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="main_8c_source.html#l00047">47</a> del archivo <a class="el" href="main_8c_source.html">main.c</a>.</p>
+
+</div>
+</div>
+<a id="a0d7510cb4d42d3f271445fa44681323a" name="a0d7510cb4d42d3f271445fa44681323a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d7510cb4d42d3f271445fa44681323a">&#9670;&#160;</a></span>s_reinicio_wdt</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool s_reinicio_wdt</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Mensajes de arranque, que se repiten al abrir el terminal (se perderían si el terminal se abre después de encender). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="main_8c_source.html#l00047">47</a> del archivo <a class="el" href="main_8c_source.html">main.c</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="main_8c.html">main.c</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

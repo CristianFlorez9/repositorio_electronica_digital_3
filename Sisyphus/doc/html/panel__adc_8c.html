@@ -1,0 +1,935 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sisyphus: Referencia del archivo drivers/panel_adc.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sisyphus<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Balanceador de bola 3-RRS con panel resistivo - RP2040</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('panel__adc_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo panel_adc.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Panel resistivo de 4 hilos conectado directo a la Pico: SIO + ADC + FIFO + DMA.  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="panel_8h_source.html">panel.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="pines_8h_source.html">pines.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="temporizador_8h_source.html">temporizador.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="config__control_8h_source.html">config_control.h</a>&quot;</code><br />
+<code>#include &quot;hardware/adc.h&quot;</code><br />
+<code>#include &quot;hardware/dma.h&quot;</code><br />
+<code>#include &quot;hardware/gpio.h&quot;</code><br />
+<code>#include &quot;hardware/irq.h&quot;</code><br />
+<code>#include &quot;hardware/sync.h&quot;</code><br />
+<code>#include &quot;hardware/structs/sio.h&quot;</code><br />
+</div>
+<p><a href="panel__adc_8c_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+defines</h2></td></tr>
+<tr class="memitem:a35a1d71a4e008ffec629aa53ee350ef9" id="r_a35a1d71a4e008ffec629aa53ee350ef9"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a35a1d71a4e008ffec629aa53ee350ef9">RAFAGA</a>&#160;&#160;&#160;16u</td></tr>
+<tr class="memitem:ac336927f125e4c764927d21eb3513f12" id="r_ac336927f125e4c764927d21eb3513f12"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ac336927f125e4c764927d21eb3513f12">DESCARTE</a>&#160;&#160;&#160;2u</td></tr>
+<tr class="memitem:ab21b9f76767a1515fa1371ba18ce9053" id="r_ab21b9f76767a1515fa1371ba18ce9053"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ab21b9f76767a1515fa1371ba18ce9053">ASENTAMIENTO_US</a>&#160;&#160;&#160;100u</td></tr>
+<tr class="memitem:a869f592b002da791595a118771d444bb" id="r_a869f592b002da791595a118771d444bb"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a869f592b002da791595a118771d444bb">M_XP</a>&#160;&#160;&#160;(1u &lt;&lt; <a class="el" href="pines_8h.html#a5db7054c556cfa5c4b102c615cf6b84f">PIN_PANEL_XP</a>)</td></tr>
+<tr class="memitem:af4696b382face9c28d7f85f68955f409" id="r_af4696b382face9c28d7f85f68955f409"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#af4696b382face9c28d7f85f68955f409">M_YP</a>&#160;&#160;&#160;(1u &lt;&lt; <a class="el" href="pines_8h.html#a1d234f83ad8f76d55e3f6e5ecd2479e9">PIN_PANEL_YP</a>)</td></tr>
+<tr class="memitem:a796221e5b1ac6b3bdef8a06674b2430e" id="r_a796221e5b1ac6b3bdef8a06674b2430e"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a796221e5b1ac6b3bdef8a06674b2430e">M_XM</a>&#160;&#160;&#160;(1u &lt;&lt; <a class="el" href="pines_8h.html#a593e1e2af31a0aa9a2c0b277fd70d1dc">PIN_PANEL_XM</a>)</td></tr>
+<tr class="memitem:a6b3f4c26713ff1228f4eff28858239de" id="r_a6b3f4c26713ff1228f4eff28858239de"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a6b3f4c26713ff1228f4eff28858239de">M_YM</a>&#160;&#160;&#160;(1u &lt;&lt; <a class="el" href="pines_8h.html#a90d1b4d9ded3b8ea74f143390d3b4c65">PIN_PANEL_YM</a>)</td></tr>
+<tr class="memitem:a6861b91733cfe5e4507209c7d94188b6" id="r_a6861b91733cfe5e4507209c7d94188b6"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a6861b91733cfe5e4507209c7d94188b6">M_TODOS</a>&#160;&#160;&#160;(<a class="el" href="#a869f592b002da791595a118771d444bb">M_XP</a> | <a class="el" href="#af4696b382face9c28d7f85f68955f409">M_YP</a> | <a class="el" href="#a796221e5b1ac6b3bdef8a06674b2430e">M_XM</a> | <a class="el" href="#a6b3f4c26713ff1228f4eff28858239de">M_YM</a>)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumeraciones</h2></td></tr>
+<tr class="memitem:af3336fd2b78ef9710b2aa3383469991f" id="r_af3336fd2b78ef9710b2aa3383469991f"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#af3336fd2b78ef9710b2aa3383469991f">fase_t</a> { <a class="el" href="#af3336fd2b78ef9710b2aa3383469991faef03d4d17c5156abef0d39085d362e17">FASE_X</a> = 0
+, <a class="el" href="#af3336fd2b78ef9710b2aa3383469991fa09ef8c2e2b19db506204706253b1d14a">FASE_Y</a>
+, <a class="el" href="#af3336fd2b78ef9710b2aa3383469991fafdc36f7e7cec9ce237d410999644af17">FASE_Z</a>
+, <a class="el" href="#af3336fd2b78ef9710b2aa3383469991fa107d16e9e82459af913314e999d1d95d">FASE_LIBRE</a>
+ }</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:ab971ea9c754b374bfd89d56b1bef5a15" id="r_ab971ea9c754b374bfd89d56b1bef5a15"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ab971ea9c754b374bfd89d56b1bef5a15">excitar</a> (uint32_t alto, uint32_t bajo)</td></tr>
+<tr class="memitem:ad997299c5486edce0b81430b9960a8fd" id="r_ad997299c5486edce0b81430b9960a8fd"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ad997299c5486edce0b81430b9960a8fd">soltar_todo</a> (void)</td></tr>
+<tr class="memitem:a4338a6b3b85065e8504164347801458a" id="r_a4338a6b3b85065e8504164347801458a"><td class="memItemLeft">static void __not_in_flash_func&#160;</td><td class="memItemRight"><a class="el" href="#a4338a6b3b85065e8504164347801458a">configurar_fase</a> (<a class="el" href="#af3336fd2b78ef9710b2aa3383469991f">fase_t</a> f)</td></tr>
+<tr class="memitem:a29cb9bae24ef4e0bc060fe308472fbec" id="r_a29cb9bae24ef4e0bc060fe308472fbec"><td class="memItemLeft">static void __not_in_flash_func&#160;</td><td class="memItemRight"><a class="el" href="#a29cb9bae24ef4e0bc060fe308472fbec">arrancar_rafaga</a> (void)</td></tr>
+<tr class="memitem:a188db29c95eea265dff2e318ded1015f" id="r_a188db29c95eea265dff2e318ded1015f"><td class="memItemLeft">static void __not_in_flash_func&#160;</td><td class="memItemRight"><a class="el" href="#a188db29c95eea265dff2e318ded1015f">resumir</a> (unsigned ini, unsigned paso, uint16_t *prom, uint16_t *disp)</td></tr>
+<tr class="memitem:ae8a23c069d0762c41213d6f57d6a24c7" id="r_ae8a23c069d0762c41213d6f57d6a24c7"><td class="memItemLeft">static void __not_in_flash_func&#160;</td><td class="memItemRight"><a class="el" href="#ae8a23c069d0762c41213d6f57d6a24c7">isr_dma</a> (void)</td></tr>
+<tr class="memitem:ad4bf2b8080a218035ac2e90ab9fc2650" id="r_ad4bf2b8080a218035ac2e90ab9fc2650"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad4bf2b8080a218035ac2e90ab9fc2650">panel_iniciar</a> (<a class="el" href="panel_8h.html#acee698957b88ef138f2df951a1e9e1d4">panel_fin_cb_t</a> al_terminar)</td></tr>
+<tr class="memdesc:ad4bf2b8080a218035ac2e90ab9fc2650"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configura pines, ADC, FIFO, DMA e interrupción.  <br /></td></tr>
+<tr class="memitem:a7bd8ea132343a1e619c45ff17de68698" id="r_a7bd8ea132343a1e619c45ff17de68698"><td class="memItemLeft">void __not_in_flash_func&#160;</td><td class="memItemRight"><a class="el" href="#a7bd8ea132343a1e619c45ff17de68698">panel_iniciar_lectura</a> (void)</td></tr>
+<tr class="memdesc:a7bd8ea132343a1e619c45ff17de68698"><td class="mdescLeft">&#160;</td><td class="mdescRight">Empieza una medida (X, Y, Z). Se llama desde la ISR del temporizador, así que la conmutación de pines queda sincronizada con el período de muestreo.  <br /></td></tr>
+<tr class="memitem:aff07cf2aff964303033b23fecad23662" id="r_aff07cf2aff964303033b23fecad23662"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aff07cf2aff964303033b23fecad23662">panel_ultima_muestra</a> (<a class="el" href="structpanel__muestra__t.html">panel_muestra_t</a> *m)</td></tr>
+<tr class="memdesc:aff07cf2aff964303033b23fecad23662"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copia la última medida completa (con interrupciones deshabilitadas un instante).  <br /></td></tr>
+<tr class="memitem:a8d8ce24d7d40d3d595d7ca9f773bab38" id="r_a8d8ce24d7d40d3d595d7ca9f773bab38"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8d8ce24d7d40d3d595d7ca9f773bab38">panel_fijar_umbral</a> (uint16_t umbral)</td></tr>
+<tr class="memdesc:a8d8ce24d7d40d3d595d7ca9f773bab38"><td class="mdescLeft">&#160;</td><td class="mdescRight">Contacto si Zb − Za &lt; umbral (sin contacto vale ≈ 4095).  <br /></td></tr>
+<tr class="memitem:a1b8cad77223c331c2d64a498ce705166" id="r_a1b8cad77223c331c2d64a498ce705166"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a1b8cad77223c331c2d64a498ce705166">panel_duracion_us</a> (void)</td></tr>
+<tr class="memitem:ae3cfd157af4ced3593e3074910ecb166" id="r_ae3cfd157af4ced3593e3074910ecb166"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#ae3cfd157af4ced3593e3074910ecb166">panel_errores</a> (void)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a0f546373fa7fee1f7d1f076a47b8bbef" id="r_a0f546373fa7fee1f7d1f076a47b8bbef"><td class="memItemLeft">static uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#a0f546373fa7fee1f7d1f076a47b8bbef">s_buf</a> [<a class="el" href="#a35a1d71a4e008ffec629aa53ee350ef9">RAFAGA</a>]</td></tr>
+<tr class="memitem:ace69b1a0dedf8b61b24572b3824f0c29" id="r_ace69b1a0dedf8b61b24572b3824f0c29"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="#ace69b1a0dedf8b61b24572b3824f0c29">s_dma</a></td></tr>
+<tr class="memitem:a11bca5abb05759389779d7f1d7f4d245" id="r_a11bca5abb05759389779d7f1d7f4d245"><td class="memItemLeft">static volatile <a class="el" href="#af3336fd2b78ef9710b2aa3383469991f">fase_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a11bca5abb05759389779d7f1d7f4d245">s_fase</a> = <a class="el" href="#af3336fd2b78ef9710b2aa3383469991fa107d16e9e82459af913314e999d1d95d">FASE_LIBRE</a></td></tr>
+<tr class="memitem:a58af393c29b010d36058f232d2906ac9" id="r_a58af393c29b010d36058f232d2906ac9"><td class="memItemLeft">static <a class="el" href="structpanel__muestra__t.html">panel_muestra_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a58af393c29b010d36058f232d2906ac9">s_parcial</a></td></tr>
+<tr class="memitem:a55c51402a71b12e29ab188a08ad315f4" id="r_a55c51402a71b12e29ab188a08ad315f4"><td class="memItemLeft">static <a class="el" href="structpanel__muestra__t.html">panel_muestra_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a55c51402a71b12e29ab188a08ad315f4">s_ultima</a></td></tr>
+<tr class="memitem:a4684f03d4e465904fb2f89d0e523844f" id="r_a4684f03d4e465904fb2f89d0e523844f"><td class="memItemLeft">static <a class="el" href="panel_8h.html#acee698957b88ef138f2df951a1e9e1d4">panel_fin_cb_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a4684f03d4e465904fb2f89d0e523844f">s_al_terminar</a></td></tr>
+<tr class="memitem:a73f263ce7a4d562f8ab3547d38460ddb" id="r_a73f263ce7a4d562f8ab3547d38460ddb"><td class="memItemLeft">static uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a73f263ce7a4d562f8ab3547d38460ddb">s_t0</a></td></tr>
+<tr class="memitem:a24abe4329c0b064631b764597e639593" id="r_a24abe4329c0b064631b764597e639593"><td class="memItemLeft">static volatile uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a24abe4329c0b064631b764597e639593">s_duracion_us</a></td></tr>
+<tr class="memitem:a39fa594fdd4160de4a6e98ab7dbe7262" id="r_a39fa594fdd4160de4a6e98ab7dbe7262"><td class="memItemLeft">static volatile uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a39fa594fdd4160de4a6e98ab7dbe7262">s_errores</a></td></tr>
+<tr class="memitem:ad52f4280560d4fd8479a0c5814e2ebfb" id="r_ad52f4280560d4fd8479a0c5814e2ebfb"><td class="memItemLeft">static volatile uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#ad52f4280560d4fd8479a0c5814e2ebfb">s_umbral</a> = <a class="el" href="config__control_8h.html#afb8b1a910399c2aebfe466b2004987da">PANEL_Z_UMBRAL</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Panel resistivo de 4 hilos conectado directo a la Pico: SIO + ADC + FIFO + DMA. </p>
+<p>Principio de medida (divisor de tensión):</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Fase  </th><th class="markdownTableHeadNone">Se excita  </th><th class="markdownTableHeadNone">Se deja en alta Z  </th><th class="markdownTableHeadNone">Se lee (ADC)  </th><th class="markdownTableHeadNone">Resultado  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">X  </td><td class="markdownTableBodyNone">X+ = 3,3 V, X− = 0 V  </td><td class="markdownTableBodyNone">Y−  </td><td class="markdownTableBodyNone">Y+ (ADC1)  </td><td class="markdownTableBodyNone">posición en X  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Y  </td><td class="markdownTableBodyNone">Y+ = 3,3 V, Y− = 0 V  </td><td class="markdownTableBodyNone">X−  </td><td class="markdownTableBodyNone">X+ (ADC0)  </td><td class="markdownTableBodyNone">posición en Y  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Z  </td><td class="markdownTableBodyNone">Y− = 3,3 V, X− = 0 V  </td><td class="markdownTableBodyNone">—  </td><td class="markdownTableBodyNone">X+ y Y+ (RR)  </td><td class="markdownTableBodyNone">Zb − Za ∝ R de contacto  </td></tr>
+</table>
+<p>En la fase Z la corriente solo circula si las capas se tocan: sin contacto, X+ queda a 0 V (unido a X− por su capa) y Y+ a 3,3 V (unido a Y−), así que Zb − Za ≈ 4095. Con contacto, la diferencia es la caída en la resistencia de contacto: más presión, menor diferencia. Se usa el modo round-robin del ADC para leer X+ y Y+ en la misma ráfaga.</p>
+<p>Secuencia en un período de 10 ms (todo por interrupciones, sin esperas activas): </p><pre class="fragment">ALARM0 (t = 0) ──&gt; fase X: conmutar pines, ALARM1 en +ASENTAMIENTO
+ALARM1         ──&gt; ADC en modo continuo, la DMA lleva RAFAGA muestras de la FIFO
+DMA_IRQ_0      ──&gt; parar el ADC, promediar, fase Y: conmutar, ALARM1 ...
+...            ──&gt; fase Z ... DMA_IRQ_0: pines en alta Z, publicar y avisar
+</pre><p>Detalles del RP2040:</p><ul>
+<li>GP26 y GP27 quedan con la función SIO y la entrada digital deshabilitada (IE = 0): la entrada analógica del ADC está siempre unida al pad, así que el mismo pin sirve como salida (fases en que se excita) y como entrada analógica (salida en alta Z, OE = 0). Conmutar es escribir GPIO_OE_SET/CLR y GPIO_OUT_SET/CLR del SIO: un ciclo, atómico.</li>
+<li>Entre medidas todos los pines quedan en alta Z: el panel no consume corriente el ~96 % del tiempo.</li>
+<li>ADC a 500 kS/s (CLKDIV = 0: 96 ciclos de 48 MHz por conversión, 2 µs). La FIFO pide DMA con DREQ_ADC en cada muestra (umbral 1).</li>
+<li>Las primeras muestras de cada ráfaga se descartan: el condensador de muestreo y la capacidad del panel terminan de asentarse. </li>
+</ul>
+
+<p class="definition">Definición en el archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Documentación de «define»</h2>
+<a id="ab21b9f76767a1515fa1371ba18ce9053" name="ab21b9f76767a1515fa1371ba18ce9053"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab21b9f76767a1515fa1371ba18ce9053">&#9670;&#160;</a></span>ASENTAMIENTO_US</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ASENTAMIENTO_US&#160;&#160;&#160;100u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>espera tras conmutar los pines </p>
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00051">51</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="ac336927f125e4c764927d21eb3513f12" name="ac336927f125e4c764927d21eb3513f12"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac336927f125e4c764927d21eb3513f12">&#9670;&#160;</a></span>DESCARTE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DESCARTE&#160;&#160;&#160;2u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>muestras iniciales descartadas (por canal) </p>
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00050">50</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="a6861b91733cfe5e4507209c7d94188b6" name="a6861b91733cfe5e4507209c7d94188b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6861b91733cfe5e4507209c7d94188b6">&#9670;&#160;</a></span>M_TODOS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define M_TODOS&#160;&#160;&#160;(<a class="el" href="#a869f592b002da791595a118771d444bb">M_XP</a> | <a class="el" href="#af4696b382face9c28d7f85f68955f409">M_YP</a> | <a class="el" href="#a796221e5b1ac6b3bdef8a06674b2430e">M_XM</a> | <a class="el" href="#a6b3f4c26713ff1228f4eff28858239de">M_YM</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00057">57</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="a796221e5b1ac6b3bdef8a06674b2430e" name="a796221e5b1ac6b3bdef8a06674b2430e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a796221e5b1ac6b3bdef8a06674b2430e">&#9670;&#160;</a></span>M_XM</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define M_XM&#160;&#160;&#160;(1u &lt;&lt; <a class="el" href="pines_8h.html#a593e1e2af31a0aa9a2c0b277fd70d1dc">PIN_PANEL_XM</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00055">55</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="a869f592b002da791595a118771d444bb" name="a869f592b002da791595a118771d444bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a869f592b002da791595a118771d444bb">&#9670;&#160;</a></span>M_XP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define M_XP&#160;&#160;&#160;(1u &lt;&lt; <a class="el" href="pines_8h.html#a5db7054c556cfa5c4b102c615cf6b84f">PIN_PANEL_XP</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00053">53</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="a6b3f4c26713ff1228f4eff28858239de" name="a6b3f4c26713ff1228f4eff28858239de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b3f4c26713ff1228f4eff28858239de">&#9670;&#160;</a></span>M_YM</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define M_YM&#160;&#160;&#160;(1u &lt;&lt; <a class="el" href="pines_8h.html#a90d1b4d9ded3b8ea74f143390d3b4c65">PIN_PANEL_YM</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00056">56</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="af4696b382face9c28d7f85f68955f409" name="af4696b382face9c28d7f85f68955f409"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4696b382face9c28d7f85f68955f409">&#9670;&#160;</a></span>M_YP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define M_YP&#160;&#160;&#160;(1u &lt;&lt; <a class="el" href="pines_8h.html#a1d234f83ad8f76d55e3f6e5ecd2479e9">PIN_PANEL_YP</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00054">54</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="a35a1d71a4e008ffec629aa53ee350ef9" name="a35a1d71a4e008ffec629aa53ee350ef9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35a1d71a4e008ffec629aa53ee350ef9">&#9670;&#160;</a></span>RAFAGA</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define RAFAGA&#160;&#160;&#160;16u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>muestras por fase </p>
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00049">49</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Documentación de enumeraciones</h2>
+<a id="af3336fd2b78ef9710b2aa3383469991f" name="af3336fd2b78ef9710b2aa3383469991f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af3336fd2b78ef9710b2aa3383469991f">&#9670;&#160;</a></span>fase_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#af3336fd2b78ef9710b2aa3383469991f">fase_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Valores de enumeraciones</th></tr><tr><td class="fieldname"><a id="af3336fd2b78ef9710b2aa3383469991faef03d4d17c5156abef0d39085d362e17" name="af3336fd2b78ef9710b2aa3383469991faef03d4d17c5156abef0d39085d362e17"></a>FASE_X&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="af3336fd2b78ef9710b2aa3383469991fa09ef8c2e2b19db506204706253b1d14a" name="af3336fd2b78ef9710b2aa3383469991fa09ef8c2e2b19db506204706253b1d14a"></a>FASE_Y&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="af3336fd2b78ef9710b2aa3383469991fafdc36f7e7cec9ce237d410999644af17" name="af3336fd2b78ef9710b2aa3383469991fafdc36f7e7cec9ce237d410999644af17"></a>FASE_Z&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="af3336fd2b78ef9710b2aa3383469991fa107d16e9e82459af913314e999d1d95d" name="af3336fd2b78ef9710b2aa3383469991fa107d16e9e82459af913314e999d1d95d"></a>FASE_LIBRE&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00059">59</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="a29cb9bae24ef4e0bc060fe308472fbec" name="a29cb9bae24ef4e0bc060fe308472fbec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29cb9bae24ef4e0bc060fe308472fbec">&#9670;&#160;</a></span>arrancar_rafaga()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void __not_in_flash_func arrancar_rafaga </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Callback de ALARM1: el panel ya se asentó; arrancar la ráfaga del ADC con DMA. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00101">101</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="a4338a6b3b85065e8504164347801458a" name="a4338a6b3b85065e8504164347801458a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4338a6b3b85065e8504164347801458a">&#9670;&#160;</a></span>configurar_fase()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void __not_in_flash_func configurar_fase </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#af3336fd2b78ef9710b2aa3383469991f">fase_t</a></td>          <td class="paramname"><span class="paramname"><em>f</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00090">90</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="ab971ea9c754b374bfd89d56b1bef5a15" name="ab971ea9c754b374bfd89d56b1bef5a15"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab971ea9c754b374bfd89d56b1bef5a15">&#9670;&#160;</a></span>excitar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void excitar </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>alto</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>bajo</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00076">76</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="ae8a23c069d0762c41213d6f57d6a24c7" name="ae8a23c069d0762c41213d6f57d6a24c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8a23c069d0762c41213d6f57d6a24c7">&#9670;&#160;</a></span>isr_dma()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void __not_in_flash_func isr_dma </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>DMA_IRQ_0: terminó la ráfaga de una fase. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00130">130</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="a1b8cad77223c331c2d64a498ce705166" name="a1b8cad77223c331c2d64a498ce705166"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b8cad77223c331c2d64a498ce705166">&#9670;&#160;</a></span>panel_duracion_us()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t panel_duracion_us </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00248">248</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="ae3cfd157af4ced3593e3074910ecb166" name="ae3cfd157af4ced3593e3074910ecb166"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3cfd157af4ced3593e3074910ecb166">&#9670;&#160;</a></span>panel_errores()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t panel_errores </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00249">249</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="a8d8ce24d7d40d3d595d7ca9f773bab38" name="a8d8ce24d7d40d3d595d7ca9f773bab38"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d8ce24d7d40d3d595d7ca9f773bab38">&#9670;&#160;</a></span>panel_fijar_umbral()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void panel_fijar_umbral </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>umbral</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Contacto si Zb − Za &lt; umbral (sin contacto vale ≈ 4095). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00246">246</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="ad4bf2b8080a218035ac2e90ab9fc2650" name="ad4bf2b8080a218035ac2e90ab9fc2650"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4bf2b8080a218035ac2e90ab9fc2650">&#9670;&#160;</a></span>panel_iniciar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void panel_iniciar </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="panel_8h.html#acee698957b88ef138f2df951a1e9e1d4">panel_fin_cb_t</a></td>          <td class="paramname"><span class="paramname"><em>al_terminar</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Configura pines, ADC, FIFO, DMA e interrupción. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">al_terminar</td><td>función llamada en la ISR de la DMA al completar una medida </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00180">180</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="a7bd8ea132343a1e619c45ff17de68698" name="a7bd8ea132343a1e619c45ff17de68698"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7bd8ea132343a1e619c45ff17de68698">&#9670;&#160;</a></span>panel_iniciar_lectura()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void __not_in_flash_func panel_iniciar_lectura </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Empieza una medida (X, Y, Z). Se llama desde la ISR del temporizador, así que la conmutación de pines queda sincronizada con el período de muestreo. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00224">224</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="aff07cf2aff964303033b23fecad23662" name="aff07cf2aff964303033b23fecad23662"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff07cf2aff964303033b23fecad23662">&#9670;&#160;</a></span>panel_ultima_muestra()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void panel_ultima_muestra </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structpanel__muestra__t.html">panel_muestra_t</a> *</td>          <td class="paramname"><span class="paramname"><em>m</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copia la última medida completa (con interrupciones deshabilitadas un instante). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00238">238</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="a188db29c95eea265dff2e318ded1015f" name="a188db29c95eea265dff2e318ded1015f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a188db29c95eea265dff2e318ded1015f">&#9670;&#160;</a></span>resumir()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void __not_in_flash_func resumir </td>
+          <td>(</td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>ini</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>paso</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t *</td>          <td class="paramname"><span class="paramname"><em>prom</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t *</td>          <td class="paramname"><span class="paramname"><em>disp</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Promedio y dispersión de las muestras buf[ini], buf[ini+paso], ... </p>
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00113">113</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="ad997299c5486edce0b81430b9960a8fd" name="ad997299c5486edce0b81430b9960a8fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad997299c5486edce0b81430b9960a8fd">&#9670;&#160;</a></span>soltar_todo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void soltar_todo </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00084">84</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentación de variables</h2>
+<a id="a4684f03d4e465904fb2f89d0e523844f" name="a4684f03d4e465904fb2f89d0e523844f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4684f03d4e465904fb2f89d0e523844f">&#9670;&#160;</a></span>s_al_terminar</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="panel_8h.html#acee698957b88ef138f2df951a1e9e1d4">panel_fin_cb_t</a> s_al_terminar</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00066">66</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="a0f546373fa7fee1f7d1f076a47b8bbef" name="a0f546373fa7fee1f7d1f076a47b8bbef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f546373fa7fee1f7d1f076a47b8bbef">&#9670;&#160;</a></span>s_buf</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t s_buf[<a class="el" href="#a35a1d71a4e008ffec629aa53ee350ef9">RAFAGA</a>]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00061">61</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="ace69b1a0dedf8b61b24572b3824f0c29" name="ace69b1a0dedf8b61b24572b3824f0c29"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace69b1a0dedf8b61b24572b3824f0c29">&#9670;&#160;</a></span>s_dma</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int s_dma</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00062">62</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="a24abe4329c0b064631b764597e639593" name="a24abe4329c0b064631b764597e639593"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a24abe4329c0b064631b764597e639593">&#9670;&#160;</a></span>s_duracion_us</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint32_t s_duracion_us</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00068">68</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="a39fa594fdd4160de4a6e98ab7dbe7262" name="a39fa594fdd4160de4a6e98ab7dbe7262"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a39fa594fdd4160de4a6e98ab7dbe7262">&#9670;&#160;</a></span>s_errores</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint32_t s_errores</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00069">69</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="a11bca5abb05759389779d7f1d7f4d245" name="a11bca5abb05759389779d7f1d7f4d245"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11bca5abb05759389779d7f1d7f4d245">&#9670;&#160;</a></span>s_fase</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile <a class="el" href="#af3336fd2b78ef9710b2aa3383469991f">fase_t</a> s_fase = <a class="el" href="#af3336fd2b78ef9710b2aa3383469991fa107d16e9e82459af913314e999d1d95d">FASE_LIBRE</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00063">63</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="a58af393c29b010d36058f232d2906ac9" name="a58af393c29b010d36058f232d2906ac9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58af393c29b010d36058f232d2906ac9">&#9670;&#160;</a></span>s_parcial</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structpanel__muestra__t.html">panel_muestra_t</a> s_parcial</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00064">64</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="a73f263ce7a4d562f8ab3547d38460ddb" name="a73f263ce7a4d562f8ab3547d38460ddb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73f263ce7a4d562f8ab3547d38460ddb">&#9670;&#160;</a></span>s_t0</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t s_t0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00067">67</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="a55c51402a71b12e29ab188a08ad315f4" name="a55c51402a71b12e29ab188a08ad315f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a55c51402a71b12e29ab188a08ad315f4">&#9670;&#160;</a></span>s_ultima</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structpanel__muestra__t.html">panel_muestra_t</a> s_ultima</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00065">65</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="ad52f4280560d4fd8479a0c5814e2ebfb" name="ad52f4280560d4fd8479a0c5814e2ebfb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad52f4280560d4fd8479a0c5814e2ebfb">&#9670;&#160;</a></span>s_umbral</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint16_t s_umbral = <a class="el" href="config__control_8h.html#afb8b1a910399c2aebfe466b2004987da">PANEL_Z_UMBRAL</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00070">70</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_14bc92f4b96c8519b376567118ac28b3.html">drivers</a></li><li class="navelem"><a href="panel__adc_8c.html">panel_adc.c</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

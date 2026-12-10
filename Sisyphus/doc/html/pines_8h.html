@@ -1,0 +1,486 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sisyphus: Referencia del archivo drivers/pines.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sisyphus<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Balanceador de bola 3-RRS con panel resistivo - RP2040</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('pines_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo pines.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Asignación de GPIO, para poder cambiar el cableado en un solo lugar.  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &lt;stdint.h&gt;</code><br />
+</div>
+<p><a href="pines_8h_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+defines</h2></td></tr>
+<tr class="memitem:afd84f048502b749115c9e05262ed6753" id="r_afd84f048502b749115c9e05262ed6753"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#afd84f048502b749115c9e05262ed6753">PIN_I2C_SDA</a>&#160;&#160;&#160;4u</td></tr>
+<tr class="memitem:a6b5cc0023af0923f5e57d107bdd8f985" id="r_a6b5cc0023af0923f5e57d107bdd8f985"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a6b5cc0023af0923f5e57d107bdd8f985">PIN_I2C_SCL</a>&#160;&#160;&#160;5u</td></tr>
+<tr class="memitem:af58967ae555ddd578ca68b2bf4f635e2" id="r_af58967ae555ddd578ca68b2bf4f635e2"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#af58967ae555ddd578ca68b2bf4f635e2">PIN_LED_PLACA</a>&#160;&#160;&#160;25u</td></tr>
+<tr class="memitem:a3f49c00bcf750ce646e8644afbc206cf" id="r_a3f49c00bcf750ce646e8644afbc206cf"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a3f49c00bcf750ce646e8644afbc206cf">PIN_TEST_CONTROL</a>&#160;&#160;&#160;16u</td></tr>
+<tr class="memitem:a86721035d7e1e1347704d9ab689b5424" id="r_a86721035d7e1e1347704d9ab689b5424"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a86721035d7e1e1347704d9ab689b5424">PIN_TEST_PANEL</a>&#160;&#160;&#160;17u</td></tr>
+<tr class="memitem:a5db7054c556cfa5c4b102c615cf6b84f" id="r_a5db7054c556cfa5c4b102c615cf6b84f"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a5db7054c556cfa5c4b102c615cf6b84f">PIN_PANEL_XP</a>&#160;&#160;&#160;26u</td></tr>
+<tr class="memitem:a1d234f83ad8f76d55e3f6e5ecd2479e9" id="r_a1d234f83ad8f76d55e3f6e5ecd2479e9"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a1d234f83ad8f76d55e3f6e5ecd2479e9">PIN_PANEL_YP</a>&#160;&#160;&#160;27u</td></tr>
+<tr class="memitem:a593e1e2af31a0aa9a2c0b277fd70d1dc" id="r_a593e1e2af31a0aa9a2c0b277fd70d1dc"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a593e1e2af31a0aa9a2c0b277fd70d1dc">PIN_PANEL_XM</a>&#160;&#160;&#160;21u</td></tr>
+<tr class="memitem:a90d1b4d9ded3b8ea74f143390d3b4c65" id="r_a90d1b4d9ded3b8ea74f143390d3b4c65"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a90d1b4d9ded3b8ea74f143390d3b4c65">PIN_PANEL_YM</a>&#160;&#160;&#160;22u</td></tr>
+<tr class="memitem:aac1e0f66576867aba61135f4762cdfdb" id="r_aac1e0f66576867aba61135f4762cdfdb"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aac1e0f66576867aba61135f4762cdfdb">ADC_CANAL_XP</a>&#160;&#160;&#160;(<a class="el" href="#a5db7054c556cfa5c4b102c615cf6b84f">PIN_PANEL_XP</a> - 26u)</td></tr>
+<tr class="memitem:a2901c241b6dee5b883cb643f5d35e9d5" id="r_a2901c241b6dee5b883cb643f5d35e9d5"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a2901c241b6dee5b883cb643f5d35e9d5">ADC_CANAL_YP</a>&#160;&#160;&#160;(<a class="el" href="#a1d234f83ad8f76d55e3f6e5ecd2479e9">PIN_PANEL_YP</a> - 26u)</td></tr>
+<tr class="memitem:a36fed46572821f7407d73da6d429ea6b" id="r_a36fed46572821f7407d73da6d429ea6b"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a36fed46572821f7407d73da6d429ea6b">PIN_XPT_SCK</a>&#160;&#160;&#160;10u</td></tr>
+<tr class="memitem:a833791e936bc3971a7e2e098b47e44bc" id="r_a833791e936bc3971a7e2e098b47e44bc"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a833791e936bc3971a7e2e098b47e44bc">PIN_XPT_MOSI</a>&#160;&#160;&#160;11u</td></tr>
+<tr class="memitem:a6ddbeb20380c85f4bffc09a05d05466b" id="r_a6ddbeb20380c85f4bffc09a05d05466b"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a6ddbeb20380c85f4bffc09a05d05466b">PIN_XPT_MISO</a>&#160;&#160;&#160;12u</td></tr>
+<tr class="memitem:a5f485af1aa0ba00934fe53340a3e11e4" id="r_a5f485af1aa0ba00934fe53340a3e11e4"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a5f485af1aa0ba00934fe53340a3e11e4">PIN_XPT_CS</a>&#160;&#160;&#160;13u</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:a89e9fde9026bc54891244ec5b6f2d569" id="r_a89e9fde9026bc54891244ec5b6f2d569"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a89e9fde9026bc54891244ec5b6f2d569">pines_iniciar</a> (void)</td></tr>
+<tr class="memitem:a0904f678382ffdb9033bd336038529c0" id="r_a0904f678382ffdb9033bd336038529c0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0904f678382ffdb9033bd336038529c0">led_placa_mostrar</a> (uint32_t modo, uint32_t ahora_ms)</td></tr>
+<tr class="memdesc:a0904f678382ffdb9033bd336038529c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actualiza el LED de la placa según el modo (valores de <a class="el" href="maquina__estados_8h.html#a1168bdc66168e1a0bd7c8d7c4d7376a4">modo_t</a>).  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Asignación de GPIO, para poder cambiar el cableado en un solo lugar. </p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Función  </th><th class="markdownTableHeadNone">GPIO  </th><th class="markdownTableHeadNone">Pin físico Pico  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">I2C0 SDA -&gt; SDA del PCA9685  </td><td class="markdownTableBodyNone">GP4  </td><td class="markdownTableBodyNone">6  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">I2C0 SCL -&gt; SCL del PCA9685  </td><td class="markdownTableBodyNone">GP5  </td><td class="markdownTableBodyNone">7  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">GPIO_TEST: ciclo de control  </td><td class="markdownTableBodyNone">GP16  </td><td class="markdownTableBodyNone">21  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">GPIO_TEST: adquisición del panel  </td><td class="markdownTableBodyNone">GP17  </td><td class="markdownTableBodyNone">22  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Panel X− (salida digital)  </td><td class="markdownTableBodyNone">GP21  </td><td class="markdownTableBodyNone">27  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Panel Y− (salida digital)  </td><td class="markdownTableBodyNone">GP22  </td><td class="markdownTableBodyNone">29  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Panel X+ (ADC0 / salida)  </td><td class="markdownTableBodyNone">GP26  </td><td class="markdownTableBodyNone">31  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Panel Y+ (ADC1 / salida)  </td><td class="markdownTableBodyNone">GP27  </td><td class="markdownTableBodyNone">32  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">XPT2046 (opcional) SCK SPI1  </td><td class="markdownTableBodyNone">GP10  </td><td class="markdownTableBodyNone">14  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">XPT2046 (opcional) DIN SPI1 TX  </td><td class="markdownTableBodyNone">GP11  </td><td class="markdownTableBodyNone">15  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">XPT2046 (opcional) DOUT SPI1 RX  </td><td class="markdownTableBodyNone">GP12  </td><td class="markdownTableBodyNone">16  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">XPT2046 (opcional) CS  </td><td class="markdownTableBodyNone">GP13  </td><td class="markdownTableBodyNone">17  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">LED de la placa (estado)  </td><td class="markdownTableBodyNone">GP25  </td><td class="markdownTableBodyNone">—  </td></tr>
+</table>
+<p>Los comandos y la telemetría van por el conector micro-USB de la Pico (no usan GPIO). Los servos S1, S2 y S3 se conectan a los canales 0, 1 y 2 del PCA9685. </p>
+
+<p class="definition">Definición en el archivo <a class="el" href="pines_8h_source.html">pines.h</a>.</p>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Documentación de «define»</h2>
+<a id="aac1e0f66576867aba61135f4762cdfdb" name="aac1e0f66576867aba61135f4762cdfdb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac1e0f66576867aba61135f4762cdfdb">&#9670;&#160;</a></span>ADC_CANAL_XP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ADC_CANAL_XP&#160;&#160;&#160;(<a class="el" href="#a5db7054c556cfa5c4b102c615cf6b84f">PIN_PANEL_XP</a> - 26u)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="pines_8h_source.html#l00045">45</a> del archivo <a class="el" href="pines_8h_source.html">pines.h</a>.</p>
+
+</div>
+</div>
+<a id="a2901c241b6dee5b883cb643f5d35e9d5" name="a2901c241b6dee5b883cb643f5d35e9d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2901c241b6dee5b883cb643f5d35e9d5">&#9670;&#160;</a></span>ADC_CANAL_YP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ADC_CANAL_YP&#160;&#160;&#160;(<a class="el" href="#a1d234f83ad8f76d55e3f6e5ecd2479e9">PIN_PANEL_YP</a> - 26u)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="pines_8h_source.html#l00046">46</a> del archivo <a class="el" href="pines_8h_source.html">pines.h</a>.</p>
+
+</div>
+</div>
+<a id="a6b5cc0023af0923f5e57d107bdd8f985" name="a6b5cc0023af0923f5e57d107bdd8f985"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b5cc0023af0923f5e57d107bdd8f985">&#9670;&#160;</a></span>PIN_I2C_SCL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PIN_I2C_SCL&#160;&#160;&#160;5u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="pines_8h_source.html#l00031">31</a> del archivo <a class="el" href="pines_8h_source.html">pines.h</a>.</p>
+
+</div>
+</div>
+<a id="afd84f048502b749115c9e05262ed6753" name="afd84f048502b749115c9e05262ed6753"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd84f048502b749115c9e05262ed6753">&#9670;&#160;</a></span>PIN_I2C_SDA</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PIN_I2C_SDA&#160;&#160;&#160;4u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="pines_8h_source.html#l00030">30</a> del archivo <a class="el" href="pines_8h_source.html">pines.h</a>.</p>
+
+</div>
+</div>
+<a id="af58967ae555ddd578ca68b2bf4f635e2" name="af58967ae555ddd578ca68b2bf4f635e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af58967ae555ddd578ca68b2bf4f635e2">&#9670;&#160;</a></span>PIN_LED_PLACA</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PIN_LED_PLACA&#160;&#160;&#160;25u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="pines_8h_source.html#l00034">34</a> del archivo <a class="el" href="pines_8h_source.html">pines.h</a>.</p>
+
+</div>
+</div>
+<a id="a593e1e2af31a0aa9a2c0b277fd70d1dc" name="a593e1e2af31a0aa9a2c0b277fd70d1dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a593e1e2af31a0aa9a2c0b277fd70d1dc">&#9670;&#160;</a></span>PIN_PANEL_XM</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PIN_PANEL_XM&#160;&#160;&#160;21u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="pines_8h_source.html#l00043">43</a> del archivo <a class="el" href="pines_8h_source.html">pines.h</a>.</p>
+
+</div>
+</div>
+<a id="a5db7054c556cfa5c4b102c615cf6b84f" name="a5db7054c556cfa5c4b102c615cf6b84f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5db7054c556cfa5c4b102c615cf6b84f">&#9670;&#160;</a></span>PIN_PANEL_XP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PIN_PANEL_XP&#160;&#160;&#160;26u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="pines_8h_source.html#l00041">41</a> del archivo <a class="el" href="pines_8h_source.html">pines.h</a>.</p>
+
+</div>
+</div>
+<a id="a90d1b4d9ded3b8ea74f143390d3b4c65" name="a90d1b4d9ded3b8ea74f143390d3b4c65"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90d1b4d9ded3b8ea74f143390d3b4c65">&#9670;&#160;</a></span>PIN_PANEL_YM</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PIN_PANEL_YM&#160;&#160;&#160;22u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="pines_8h_source.html#l00044">44</a> del archivo <a class="el" href="pines_8h_source.html">pines.h</a>.</p>
+
+</div>
+</div>
+<a id="a1d234f83ad8f76d55e3f6e5ecd2479e9" name="a1d234f83ad8f76d55e3f6e5ecd2479e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d234f83ad8f76d55e3f6e5ecd2479e9">&#9670;&#160;</a></span>PIN_PANEL_YP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PIN_PANEL_YP&#160;&#160;&#160;27u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="pines_8h_source.html#l00042">42</a> del archivo <a class="el" href="pines_8h_source.html">pines.h</a>.</p>
+
+</div>
+</div>
+<a id="a3f49c00bcf750ce646e8644afbc206cf" name="a3f49c00bcf750ce646e8644afbc206cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f49c00bcf750ce646e8644afbc206cf">&#9670;&#160;</a></span>PIN_TEST_CONTROL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PIN_TEST_CONTROL&#160;&#160;&#160;16u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="pines_8h_source.html#l00037">37</a> del archivo <a class="el" href="pines_8h_source.html">pines.h</a>.</p>
+
+</div>
+</div>
+<a id="a86721035d7e1e1347704d9ab689b5424" name="a86721035d7e1e1347704d9ab689b5424"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86721035d7e1e1347704d9ab689b5424">&#9670;&#160;</a></span>PIN_TEST_PANEL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PIN_TEST_PANEL&#160;&#160;&#160;17u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="pines_8h_source.html#l00038">38</a> del archivo <a class="el" href="pines_8h_source.html">pines.h</a>.</p>
+
+</div>
+</div>
+<a id="a5f485af1aa0ba00934fe53340a3e11e4" name="a5f485af1aa0ba00934fe53340a3e11e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f485af1aa0ba00934fe53340a3e11e4">&#9670;&#160;</a></span>PIN_XPT_CS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PIN_XPT_CS&#160;&#160;&#160;13u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="pines_8h_source.html#l00052">52</a> del archivo <a class="el" href="pines_8h_source.html">pines.h</a>.</p>
+
+</div>
+</div>
+<a id="a6ddbeb20380c85f4bffc09a05d05466b" name="a6ddbeb20380c85f4bffc09a05d05466b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ddbeb20380c85f4bffc09a05d05466b">&#9670;&#160;</a></span>PIN_XPT_MISO</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PIN_XPT_MISO&#160;&#160;&#160;12u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="pines_8h_source.html#l00051">51</a> del archivo <a class="el" href="pines_8h_source.html">pines.h</a>.</p>
+
+</div>
+</div>
+<a id="a833791e936bc3971a7e2e098b47e44bc" name="a833791e936bc3971a7e2e098b47e44bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a833791e936bc3971a7e2e098b47e44bc">&#9670;&#160;</a></span>PIN_XPT_MOSI</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PIN_XPT_MOSI&#160;&#160;&#160;11u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="pines_8h_source.html#l00050">50</a> del archivo <a class="el" href="pines_8h_source.html">pines.h</a>.</p>
+
+</div>
+</div>
+<a id="a36fed46572821f7407d73da6d429ea6b" name="a36fed46572821f7407d73da6d429ea6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36fed46572821f7407d73da6d429ea6b">&#9670;&#160;</a></span>PIN_XPT_SCK</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PIN_XPT_SCK&#160;&#160;&#160;10u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="pines_8h_source.html#l00049">49</a> del archivo <a class="el" href="pines_8h_source.html">pines.h</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="a0904f678382ffdb9033bd336038529c0" name="a0904f678382ffdb9033bd336038529c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0904f678382ffdb9033bd336038529c0">&#9670;&#160;</a></span>led_placa_mostrar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void led_placa_mostrar </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>modo</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>ahora_ms</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Actualiza el LED de la placa según el modo (valores de <a class="el" href="maquina__estados_8h.html#a1168bdc66168e1a0bd7c8d7c4d7376a4">modo_t</a>). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="pines_8c_source.html#l00026">26</a> del archivo <a class="el" href="pines_8c_source.html">pines.c</a>.</p>
+
+</div>
+</div>
+<a id="a89e9fde9026bc54891244ec5b6f2d569" name="a89e9fde9026bc54891244ec5b6f2d569"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89e9fde9026bc54891244ec5b6f2d569">&#9670;&#160;</a></span>pines_iniciar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void pines_iniciar </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="pines_8c_source.html#l00016">16</a> del archivo <a class="el" href="pines_8c_source.html">pines.c</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_14bc92f4b96c8519b376567118ac28b3.html">drivers</a></li><li class="navelem"><a href="pines_8h.html">pines.h</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sisyphus: Referencia de la estructura pid_ctrl_t</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sisyphus<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Balanceador de bola 3-RRS con panel resistivo - RP2040</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('structpid__ctrl__t.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia de la estructura pid_ctrl_t</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><code>#include &lt;<a class="el" href="pid_8h_source.html">pid.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Campos de datos</h2></td></tr>
+<tr class="memitem:ac1b6f9627cf79e52b57c471f3f6f718b" id="r_ac1b6f9627cf79e52b57c471f3f6f718b"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#ac1b6f9627cf79e52b57c471f3f6f718b">kp</a></td></tr>
+<tr class="memitem:ae45136cacee2ae62fee2711cfdd9d624" id="r_ae45136cacee2ae62fee2711cfdd9d624"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#ae45136cacee2ae62fee2711cfdd9d624">ki</a></td></tr>
+<tr class="memitem:aa15bbdd3c6969e173664152c9bc76146" id="r_aa15bbdd3c6969e173664152c9bc76146"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#aa15bbdd3c6969e173664152c9bc76146">kd</a></td></tr>
+<tr class="memitem:a84761928669462450dd521f5d914c46a" id="r_a84761928669462450dd521f5d914c46a"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a84761928669462450dd521f5d914c46a">tau_d</a></td></tr>
+<tr class="memitem:a16208c0d06a04e3d4c67921d5625366d" id="r_a16208c0d06a04e3d4c67921d5625366d"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a16208c0d06a04e3d4c67921d5625366d">ts</a></td></tr>
+<tr class="memitem:a49fb2a934f45b62e0cf4ecd0f159e1e8" id="r_a49fb2a934f45b62e0cf4ecd0f159e1e8"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a49fb2a934f45b62e0cf4ecd0f159e1e8">u_max</a></td></tr>
+<tr class="memitem:a9b09656995641a0a4ce1fa4ace9f785b" id="r_a9b09656995641a0a4ce1fa4ace9f785b"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a9b09656995641a0a4ce1fa4ace9f785b">i_max</a></td></tr>
+<tr class="memitem:aabd10522e1579e17e45d822a8f040bb8" id="r_aabd10522e1579e17e45d822a8f040bb8"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#aabd10522e1579e17e45d822a8f040bb8">banda_i</a></td></tr>
+<tr class="memitem:aa3d7c73dbe6937c523d915e016c18fc6" id="r_aa3d7c73dbe6937c523d915e016c18fc6"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#aa3d7c73dbe6937c523d915e016c18fc6">integral</a></td></tr>
+<tr class="memitem:a757eac5bb2519fd78a907fb6134b034c" id="r_a757eac5bb2519fd78a907fb6134b034c"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a757eac5bb2519fd78a907fb6134b034c">derivada</a></td></tr>
+<tr class="memitem:a1ec307a0766e02f2cf1d856c58f110ba" id="r_a1ec307a0766e02f2cf1d856c58f110ba"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a1ec307a0766e02f2cf1d856c58f110ba">medida_ant</a></td></tr>
+<tr class="memitem:a6736e14907644d289cac97259f84ccaf" id="r_a6736e14907644d289cac97259f84ccaf"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a6736e14907644d289cac97259f84ccaf">primera</a></td></tr>
+<tr class="memitem:a74b5b1375b0cbfe4db2d91996e1e4ec8" id="r_a74b5b1375b0cbfe4db2d91996e1e4ec8"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a74b5b1375b0cbfe4db2d91996e1e4ec8">p</a></td></tr>
+<tr class="memitem:a4800413b02e9ce08a0ac739c0746e948" id="r_a4800413b02e9ce08a0ac739c0746e948"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a4800413b02e9ce08a0ac739c0746e948">i</a></td></tr>
+<tr class="memitem:aca3c2ea4ddb0a052015f4bdfec6aee2e" id="r_aca3c2ea4ddb0a052015f4bdfec6aee2e"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#aca3c2ea4ddb0a052015f4bdfec6aee2e">d</a></td></tr>
+<tr class="memitem:ab7c8cbd6737bfea47fe2a993a9cf665d" id="r_ab7c8cbd6737bfea47fe2a993a9cf665d"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#ab7c8cbd6737bfea47fe2a993a9cf665d">u</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Estado y parámetros de un PID. Nombre distinto de pid_t para no chocar con POSIX. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="pid_8h_source.html#l00030">30</a> del archivo <a class="el" href="pid_8h_source.html">pid.h</a>.</p>
+</div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Documentación de campos</h2>
+<a id="aabd10522e1579e17e45d822a8f040bb8" name="aabd10522e1579e17e45d822a8f040bb8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aabd10522e1579e17e45d822a8f040bb8">&#9670;&#160;</a></span>banda_i</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float pid_ctrl_t::banda_i</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>solo se integra si |error| &lt; banda_i (mm) </p>
+
+<p class="definition">Definición en la línea <a class="el" href="pid_8h_source.html#l00038">38</a> del archivo <a class="el" href="pid_8h_source.html">pid.h</a>.</p>
+
+</div>
+</div>
+<a id="aca3c2ea4ddb0a052015f4bdfec6aee2e" name="aca3c2ea4ddb0a052015f4bdfec6aee2e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca3c2ea4ddb0a052015f4bdfec6aee2e">&#9670;&#160;</a></span>d</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float pid_ctrl_t::d</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>aportes del último cálculo, para telemetría </p>
+
+<p class="definition">Definición en la línea <a class="el" href="pid_8h_source.html#l00045">45</a> del archivo <a class="el" href="pid_8h_source.html">pid.h</a>.</p>
+
+</div>
+</div>
+<a id="a757eac5bb2519fd78a907fb6134b034c" name="a757eac5bb2519fd78a907fb6134b034c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a757eac5bb2519fd78a907fb6134b034c">&#9670;&#160;</a></span>derivada</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float pid_ctrl_t::derivada</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>derivada filtrada de la medida (mm/s) </p>
+
+<p class="definition">Definición en la línea <a class="el" href="pid_8h_source.html#l00041">41</a> del archivo <a class="el" href="pid_8h_source.html">pid.h</a>.</p>
+
+</div>
+</div>
+<a id="a4800413b02e9ce08a0ac739c0746e948" name="a4800413b02e9ce08a0ac739c0746e948"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4800413b02e9ce08a0ac739c0746e948">&#9670;&#160;</a></span>i</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float pid_ctrl_t::i</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="pid_8h_source.html#l00045">45</a> del archivo <a class="el" href="pid_8h_source.html">pid.h</a>.</p>
+
+</div>
+</div>
+<a id="a9b09656995641a0a4ce1fa4ace9f785b" name="a9b09656995641a0a4ce1fa4ace9f785b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b09656995641a0a4ce1fa4ace9f785b">&#9670;&#160;</a></span>i_max</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float pid_ctrl_t::i_max</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>límite del término integral (grados) </p>
+
+<p class="definition">Definición en la línea <a class="el" href="pid_8h_source.html#l00037">37</a> del archivo <a class="el" href="pid_8h_source.html">pid.h</a>.</p>
+
+</div>
+</div>
+<a id="aa3d7c73dbe6937c523d915e016c18fc6" name="aa3d7c73dbe6937c523d915e016c18fc6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3d7c73dbe6937c523d915e016c18fc6">&#9670;&#160;</a></span>integral</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float pid_ctrl_t::integral</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>término integral acumulado (ya multiplicado por ki) </p>
+
+<p class="definition">Definición en la línea <a class="el" href="pid_8h_source.html#l00040">40</a> del archivo <a class="el" href="pid_8h_source.html">pid.h</a>.</p>
+
+</div>
+</div>
+<a id="aa15bbdd3c6969e173664152c9bc76146" name="aa15bbdd3c6969e173664152c9bc76146"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa15bbdd3c6969e173664152c9bc76146">&#9670;&#160;</a></span>kd</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float pid_ctrl_t::kd</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>ganancia derivativa (grados/(mm/s)) </p>
+
+<p class="definition">Definición en la línea <a class="el" href="pid_8h_source.html#l00033">33</a> del archivo <a class="el" href="pid_8h_source.html">pid.h</a>.</p>
+
+</div>
+</div>
+<a id="ae45136cacee2ae62fee2711cfdd9d624" name="ae45136cacee2ae62fee2711cfdd9d624"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae45136cacee2ae62fee2711cfdd9d624">&#9670;&#160;</a></span>ki</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float pid_ctrl_t::ki</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>ganancia integral (grados/(mm·s)) </p>
+
+<p class="definition">Definición en la línea <a class="el" href="pid_8h_source.html#l00032">32</a> del archivo <a class="el" href="pid_8h_source.html">pid.h</a>.</p>
+
+</div>
+</div>
+<a id="ac1b6f9627cf79e52b57c471f3f6f718b" name="ac1b6f9627cf79e52b57c471f3f6f718b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac1b6f9627cf79e52b57c471f3f6f718b">&#9670;&#160;</a></span>kp</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float pid_ctrl_t::kp</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>ganancia proporcional (grados/mm) </p>
+
+<p class="definition">Definición en la línea <a class="el" href="pid_8h_source.html#l00031">31</a> del archivo <a class="el" href="pid_8h_source.html">pid.h</a>.</p>
+
+</div>
+</div>
+<a id="a1ec307a0766e02f2cf1d856c58f110ba" name="a1ec307a0766e02f2cf1d856c58f110ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ec307a0766e02f2cf1d856c58f110ba">&#9670;&#160;</a></span>medida_ant</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float pid_ctrl_t::medida_ant</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>medida del período anterior </p>
+
+<p class="definition">Definición en la línea <a class="el" href="pid_8h_source.html#l00042">42</a> del archivo <a class="el" href="pid_8h_source.html">pid.h</a>.</p>
+
+</div>
+</div>
+<a id="a74b5b1375b0cbfe4db2d91996e1e4ec8" name="a74b5b1375b0cbfe4db2d91996e1e4ec8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74b5b1375b0cbfe4db2d91996e1e4ec8">&#9670;&#160;</a></span>p</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float pid_ctrl_t::p</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="pid_8h_source.html#l00045">45</a> del archivo <a class="el" href="pid_8h_source.html">pid.h</a>.</p>
+
+</div>
+</div>
+<a id="a6736e14907644d289cac97259f84ccaf" name="a6736e14907644d289cac97259f84ccaf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6736e14907644d289cac97259f84ccaf">&#9670;&#160;</a></span>primera</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool pid_ctrl_t::primera</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>true hasta la primera actualización tras un reinicio </p>
+
+<p class="definition">Definición en la línea <a class="el" href="pid_8h_source.html#l00043">43</a> del archivo <a class="el" href="pid_8h_source.html">pid.h</a>.</p>
+
+</div>
+</div>
+<a id="a84761928669462450dd521f5d914c46a" name="a84761928669462450dd521f5d914c46a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a84761928669462450dd521f5d914c46a">&#9670;&#160;</a></span>tau_d</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float pid_ctrl_t::tau_d</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>constante de tiempo del filtro de la derivada (s) </p>
+
+<p class="definition">Definición en la línea <a class="el" href="pid_8h_source.html#l00034">34</a> del archivo <a class="el" href="pid_8h_source.html">pid.h</a>.</p>
+
+</div>
+</div>
+<a id="a16208c0d06a04e3d4c67921d5625366d" name="a16208c0d06a04e3d4c67921d5625366d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16208c0d06a04e3d4c67921d5625366d">&#9670;&#160;</a></span>ts</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float pid_ctrl_t::ts</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>período de muestreo (s) </p>
+
+<p class="definition">Definición en la línea <a class="el" href="pid_8h_source.html#l00035">35</a> del archivo <a class="el" href="pid_8h_source.html">pid.h</a>.</p>
+
+</div>
+</div>
+<a id="ab7c8cbd6737bfea47fe2a993a9cf665d" name="ab7c8cbd6737bfea47fe2a993a9cf665d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7c8cbd6737bfea47fe2a993a9cf665d">&#9670;&#160;</a></span>u</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float pid_ctrl_t::u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>última salida saturada </p>
+
+<p class="definition">Definición en la línea <a class="el" href="pid_8h_source.html#l00046">46</a> del archivo <a class="el" href="pid_8h_source.html">pid.h</a>.</p>
+
+</div>
+</div>
+<a id="a49fb2a934f45b62e0cf4ecd0f159e1e8" name="a49fb2a934f45b62e0cf4ecd0f159e1e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49fb2a934f45b62e0cf4ecd0f159e1e8">&#9670;&#160;</a></span>u_max</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float pid_ctrl_t::u_max</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>saturación simétrica de la salida (grados) </p>
+
+<p class="definition">Definición en la línea <a class="el" href="pid_8h_source.html#l00036">36</a> del archivo <a class="el" href="pid_8h_source.html">pid.h</a>.</p>
+
+</div>
+</div>
+<hr/>La documentación de esta estructura está generada del siguiente archivo:<ul>
+<li>app/<a class="el" href="pid_8h_source.html">pid.h</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="structpid__ctrl__t.html">pid_ctrl_t</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

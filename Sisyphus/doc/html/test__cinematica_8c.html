@@ -1,0 +1,216 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sisyphus: Referencia del archivo test/test_cinematica.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sisyphus<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Balanceador de bola 3-RRS con panel resistivo - RP2040</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('test__cinematica_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo test_cinematica.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Pruebas de la cinemática inversa 3-RRS (<a class="el" href="cinematica_8c.html" title="Implementación de la cinemática inversa 3-RRS (ver cinematica.h).">app/cinematica.c</a>) en el computador.  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="prueba_8h_source.html">prueba.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="cinematica_8h_source.html">cinematica.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="config__control_8h_source.html">config_control.h</a>&quot;</code><br />
+</div>
+<p><a href="test__cinematica_8c_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:a840291bc02cba5474a4cb46a9b9566fe" id="r_a840291bc02cba5474a4cb46a9b9566fe"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a840291bc02cba5474a4cb46a9b9566fe">main</a> (void)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a8276fc96639371c9b124c8b5ff9eda74" id="r_a8276fc96639371c9b124c8b5ff9eda74"><td class="memItemLeft">static const <a class="el" href="structcinematica__geom__t.html">cinematica_geom_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8276fc96639371c9b124c8b5ff9eda74">GEO</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Pruebas de la cinemática inversa 3-RRS (<a class="el" href="cinematica_8c.html" title="Implementación de la cinemática inversa 3-RRS (ver cinematica.h).">app/cinematica.c</a>) en el computador. </p>
+<ol type="1">
+<li>Cierre geométrico: con el ángulo calculado, el codo queda a l2 del eje del servo y a l1 de la rótula, para cientos de inclinaciones.</li>
+<li>Orientación: el plano que pasa por las tres rótulas tiene la pendiente pedida.</li>
+<li>Sentido: θx &gt; 0 levanta el brazo S1 (eje +X).</li>
+<li>Comparación con el código Python del proyecto de referencia (I-M Robotics Lab), valores obtenidos ejecutando su robotKinematics.py con la misma geometría. </li>
+</ol>
+
+<p class="definition">Definición en el archivo <a class="el" href="test__cinematica_8c_source.html">test_cinematica.c</a>.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="a840291bc02cba5474a4cb46a9b9566fe" name="a840291bc02cba5474a4cb46a9b9566fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a840291bc02cba5474a4cb46a9b9566fe">&#9670;&#160;</a></span>main()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int main </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="test__cinematica_8c_source.html#l00021">21</a> del archivo <a class="el" href="test__cinematica_8c_source.html">test_cinematica.c</a>.</p>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentación de variables</h2>
+<a id="a8276fc96639371c9b124c8b5ff9eda74" name="a8276fc96639371c9b124c8b5ff9eda74"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8276fc96639371c9b124c8b5ff9eda74">&#9670;&#160;</a></span>GEO</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structcinematica__geom__t.html">cinematica_geom_t</a> GEO</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Valor inicial:</b><div class="fragment"><div class="line">                                   = {</div>
+<div class="line">    <a class="code hl_define" href="config__control_8h.html#ab65dab03aea02a6dadd5ec1c1aaa16e5">GEO_RADIO_PLATAFORMA_MM</a>, <a class="code hl_define" href="config__control_8h.html#afca27eeb80a9139a5253edd7c413b989">GEO_BRAZO_SUPERIOR_MM</a>, <a class="code hl_define" href="config__control_8h.html#a7efa03b4d87dc1549761d2ea572788b2">GEO_BRAZO_INFERIOR_MM</a>,</div>
+<div class="line">    <a class="code hl_define" href="config__control_8h.html#ab874596e21ed0922e36efd1dc437979d">GEO_RADIO_BASE_MM</a>, <a class="code hl_define" href="config__control_8h.html#a821f8356db83e9d7334ca4bd5c0ef1f6">GEO_ALTURA_MM</a>, <a class="code hl_define" href="config__control_8h.html#ae4fc8775231d62840c078aeeb17be124">GEO_CODO_AFUERA</a> != 0</div>
+<div class="line">}</div>
+<div class="ttc" id="aconfig__control_8h_html_a7efa03b4d87dc1549761d2ea572788b2"><div class="ttname"><a href="config__control_8h.html#a7efa03b4d87dc1549761d2ea572788b2">GEO_BRAZO_INFERIOR_MM</a></div><div class="ttdeci">#define GEO_BRAZO_INFERIOR_MM</div><div class="ttdef"><b>Definición</b> <a href="config__control_8h_source.html#l00118">config_control.h:118</a></div></div>
+<div class="ttc" id="aconfig__control_8h_html_a821f8356db83e9d7334ca4bd5c0ef1f6"><div class="ttname"><a href="config__control_8h.html#a821f8356db83e9d7334ca4bd5c0ef1f6">GEO_ALTURA_MM</a></div><div class="ttdeci">#define GEO_ALTURA_MM</div><div class="ttdef"><b>Definición</b> <a href="config__control_8h_source.html#l00120">config_control.h:120</a></div></div>
+<div class="ttc" id="aconfig__control_8h_html_ab65dab03aea02a6dadd5ec1c1aaa16e5"><div class="ttname"><a href="config__control_8h.html#ab65dab03aea02a6dadd5ec1c1aaa16e5">GEO_RADIO_PLATAFORMA_MM</a></div><div class="ttdeci">#define GEO_RADIO_PLATAFORMA_MM</div><div class="ttdef"><b>Definición</b> <a href="config__control_8h_source.html#l00116">config_control.h:116</a></div></div>
+<div class="ttc" id="aconfig__control_8h_html_ab874596e21ed0922e36efd1dc437979d"><div class="ttname"><a href="config__control_8h.html#ab874596e21ed0922e36efd1dc437979d">GEO_RADIO_BASE_MM</a></div><div class="ttdeci">#define GEO_RADIO_BASE_MM</div><div class="ttdef"><b>Definición</b> <a href="config__control_8h_source.html#l00119">config_control.h:119</a></div></div>
+<div class="ttc" id="aconfig__control_8h_html_ae4fc8775231d62840c078aeeb17be124"><div class="ttname"><a href="config__control_8h.html#ae4fc8775231d62840c078aeeb17be124">GEO_CODO_AFUERA</a></div><div class="ttdeci">#define GEO_CODO_AFUERA</div><div class="ttdef"><b>Definición</b> <a href="config__control_8h_source.html#l00121">config_control.h:121</a></div></div>
+<div class="ttc" id="aconfig__control_8h_html_afca27eeb80a9139a5253edd7c413b989"><div class="ttname"><a href="config__control_8h.html#afca27eeb80a9139a5253edd7c413b989">GEO_BRAZO_SUPERIOR_MM</a></div><div class="ttdeci">#define GEO_BRAZO_SUPERIOR_MM</div><div class="ttdef"><b>Definición</b> <a href="config__control_8h_source.html#l00117">config_control.h:117</a></div></div>
+</div><!-- fragment -->
+<p class="definition">Definición en la línea <a class="el" href="test__cinematica_8c_source.html#l00016">16</a> del archivo <a class="el" href="test__cinematica_8c_source.html">test_cinematica.c</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_13e138d54eb8818da29c3992edef070a.html">test</a></li><li class="navelem"><a href="test__cinematica_8c.html">test_cinematica.c</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

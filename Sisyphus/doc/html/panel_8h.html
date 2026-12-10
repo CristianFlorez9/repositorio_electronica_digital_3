@@ -1,0 +1,324 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sisyphus: Referencia del archivo drivers/panel.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sisyphus<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Balanceador de bola 3-RRS con panel resistivo - RP2040</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('panel_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo panel.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Lectura de la posición de la bola en el panel resistivo de 4 hilos (183 × 141 mm).  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &lt;stdbool.h&gt;</code><br />
+<code>#include &lt;stdint.h&gt;</code><br />
+</div>
+<p><a href="panel_8h_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Estructuras de datos</h2></td></tr>
+<tr class="memitem:panel_5Fmuestra_5Ft" id="r_panel_5Fmuestra_5Ft"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structpanel__muestra__t.html">panel_muestra_t</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+typedefs</h2></td></tr>
+<tr class="memitem:acee698957b88ef138f2df951a1e9e1d4" id="r_acee698957b88ef138f2df951a1e9e1d4"><td class="memItemLeft">typedef void(*)&#160;</td><td class="memItemRight"><a class="el" href="#acee698957b88ef138f2df951a1e9e1d4">panel_fin_cb_t</a>(void)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:ad4bf2b8080a218035ac2e90ab9fc2650" id="r_ad4bf2b8080a218035ac2e90ab9fc2650"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad4bf2b8080a218035ac2e90ab9fc2650">panel_iniciar</a> (<a class="el" href="#acee698957b88ef138f2df951a1e9e1d4">panel_fin_cb_t</a> al_terminar)</td></tr>
+<tr class="memdesc:ad4bf2b8080a218035ac2e90ab9fc2650"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configura pines, ADC, FIFO, DMA e interrupción.  <br /></td></tr>
+<tr class="memitem:a1d8c7bfc0a8570ca112915cf92d66798" id="r_a1d8c7bfc0a8570ca112915cf92d66798"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1d8c7bfc0a8570ca112915cf92d66798">panel_iniciar_lectura</a> (void)</td></tr>
+<tr class="memdesc:a1d8c7bfc0a8570ca112915cf92d66798"><td class="mdescLeft">&#160;</td><td class="mdescRight">Empieza una medida (X, Y, Z). Se llama desde la ISR del temporizador, así que la conmutación de pines queda sincronizada con el período de muestreo.  <br /></td></tr>
+<tr class="memitem:aff07cf2aff964303033b23fecad23662" id="r_aff07cf2aff964303033b23fecad23662"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aff07cf2aff964303033b23fecad23662">panel_ultima_muestra</a> (<a class="el" href="structpanel__muestra__t.html">panel_muestra_t</a> *m)</td></tr>
+<tr class="memdesc:aff07cf2aff964303033b23fecad23662"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copia la última medida completa (con interrupciones deshabilitadas un instante).  <br /></td></tr>
+<tr class="memitem:a8d8ce24d7d40d3d595d7ca9f773bab38" id="r_a8d8ce24d7d40d3d595d7ca9f773bab38"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8d8ce24d7d40d3d595d7ca9f773bab38">panel_fijar_umbral</a> (uint16_t umbral)</td></tr>
+<tr class="memdesc:a8d8ce24d7d40d3d595d7ca9f773bab38"><td class="mdescLeft">&#160;</td><td class="mdescRight">Contacto si Zb − Za &lt; umbral (sin contacto vale ≈ 4095).  <br /></td></tr>
+<tr class="memitem:a1b8cad77223c331c2d64a498ce705166" id="r_a1b8cad77223c331c2d64a498ce705166"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a1b8cad77223c331c2d64a498ce705166">panel_duracion_us</a> (void)</td></tr>
+<tr class="memitem:ae3cfd157af4ced3593e3074910ecb166" id="r_ae3cfd157af4ced3593e3074910ecb166"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#ae3cfd157af4ced3593e3074910ecb166">panel_errores</a> (void)</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Lectura de la posición de la bola en el panel resistivo de 4 hilos (183 × 141 mm). </p>
+<p>Responsabilidades:</p><ul>
+<li>Excitar y leer el panel en tres fases por período (X, Y y presión Z), sincronizadas con la interrupción del temporizador para no mezclar una lectura de X con una de Y.</li>
+<li>Entregar las medidas en unidades crudas (0..4095) e indicar si hay contacto.</li>
+<li>No filtra, no calibra y no interpreta: solo entrega la medida.</li>
+</ul>
+<p>Hay dos implementaciones con esta misma interfaz; se elige al compilar (opción CMake SISYPHUS_PANEL):</p><ul>
+<li>ADC (por defecto, <a class="el" href="panel__adc_8c.html" title="Panel resistivo de 4 hilos conectado directo a la Pico: SIO + ADC + FIFO + DMA.">panel_adc.c</a>): el panel se conecta directo a la Pico. Los pines se conmutan por SIO, el ADC convierte en ráfaga con FIFO y la DMA guarda las muestras.</li>
+<li>XPT2046 (<a class="el" href="panel__xpt2046_8c.html" title="Alternativa: panel de 4 hilos leído por un digitalizador XPT2046 en SPI1 con DMA.">panel_xpt2046.c</a>): el panel se conecta a un digitalizador XPT2046 y este a la Pico por SPI; la secuencia de comandos se transmite completa por DMA.</li>
+</ul>
+<p>Esta cabecera no incluye el SDK: la usan también las pruebas en el computador. </p>
+
+<p class="definition">Definición en el archivo <a class="el" href="panel_8h_source.html">panel.h</a>.</p>
+</div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Documentación de «typedef»</h2>
+<a id="acee698957b88ef138f2df951a1e9e1d4" name="acee698957b88ef138f2df951a1e9e1d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acee698957b88ef138f2df951a1e9e1d4">&#9670;&#160;</a></span>panel_fin_cb_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void(*) panel_fin_cb_t(void)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Función llamada (en contexto de interrupción) cuando termina una medida. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="panel_8h_source.html#l00038">38</a> del archivo <a class="el" href="panel_8h_source.html">panel.h</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="a1b8cad77223c331c2d64a498ce705166" name="a1b8cad77223c331c2d64a498ce705166"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b8cad77223c331c2d64a498ce705166">&#9670;&#160;</a></span>panel_duracion_us()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t panel_duracion_us </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00248">248</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="ae3cfd157af4ced3593e3074910ecb166" name="ae3cfd157af4ced3593e3074910ecb166"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3cfd157af4ced3593e3074910ecb166">&#9670;&#160;</a></span>panel_errores()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t panel_errores </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00249">249</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="a8d8ce24d7d40d3d595d7ca9f773bab38" name="a8d8ce24d7d40d3d595d7ca9f773bab38"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d8ce24d7d40d3d595d7ca9f773bab38">&#9670;&#160;</a></span>panel_fijar_umbral()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void panel_fijar_umbral </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>umbral</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Contacto si Zb − Za &lt; umbral (sin contacto vale ≈ 4095). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00246">246</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="ad4bf2b8080a218035ac2e90ab9fc2650" name="ad4bf2b8080a218035ac2e90ab9fc2650"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4bf2b8080a218035ac2e90ab9fc2650">&#9670;&#160;</a></span>panel_iniciar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void panel_iniciar </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#acee698957b88ef138f2df951a1e9e1d4">panel_fin_cb_t</a></td>          <td class="paramname"><span class="paramname"><em>al_terminar</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Configura pines, ADC, FIFO, DMA e interrupción. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">al_terminar</td><td>función llamada en la ISR de la DMA al completar una medida </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00180">180</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="a1d8c7bfc0a8570ca112915cf92d66798" name="a1d8c7bfc0a8570ca112915cf92d66798"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d8c7bfc0a8570ca112915cf92d66798">&#9670;&#160;</a></span>panel_iniciar_lectura()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void panel_iniciar_lectura </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Empieza una medida (X, Y, Z). Se llama desde la ISR del temporizador, así que la conmutación de pines queda sincronizada con el período de muestreo. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00224">224</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+<a id="aff07cf2aff964303033b23fecad23662" name="aff07cf2aff964303033b23fecad23662"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff07cf2aff964303033b23fecad23662">&#9670;&#160;</a></span>panel_ultima_muestra()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void panel_ultima_muestra </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structpanel__muestra__t.html">panel_muestra_t</a> *</td>          <td class="paramname"><span class="paramname"><em>m</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copia la última medida completa (con interrupciones deshabilitadas un instante). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="panel__adc_8c_source.html#l00238">238</a> del archivo <a class="el" href="panel__adc_8c_source.html">panel_adc.c</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_14bc92f4b96c8519b376567118ac28b3.html">drivers</a></li><li class="navelem"><a href="panel_8h.html">panel.h</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

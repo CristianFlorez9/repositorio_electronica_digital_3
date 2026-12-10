@@ -1,0 +1,479 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sisyphus: Referencia del archivo drivers/temporizador.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sisyphus<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Balanceador de bola 3-RRS con panel resistivo - RP2040</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('temporizador_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo temporizador.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Implementación del temporizador por registros (ver <a class="el" href="temporizador_8h.html" title="Interrupción periódica de hardware que fija el período de muestreo.">temporizador.h</a>).  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="temporizador_8h_source.html">temporizador.h</a>&quot;</code><br />
+<code>#include &quot;hardware/timer.h&quot;</code><br />
+<code>#include &quot;hardware/irq.h&quot;</code><br />
+</div>
+<p><a href="temporizador_8c_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+defines</h2></td></tr>
+<tr class="memitem:ab4b58c997dab6063257267d808395fcd" id="r_ab4b58c997dab6063257267d808395fcd"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ab4b58c997dab6063257267d808395fcd">ALARMA_PERIODO</a>&#160;&#160;&#160;0u</td></tr>
+<tr class="memitem:a9e160d83fafe1f7db63c647d00d8ceb6" id="r_a9e160d83fafe1f7db63c647d00d8ceb6"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a9e160d83fafe1f7db63c647d00d8ceb6">ALARMA_RETARDO</a>&#160;&#160;&#160;1u</td></tr>
+<tr class="memitem:aab8f3f2925798d7bf062ef4463ce7bb4" id="r_aab8f3f2925798d7bf062ef4463ce7bb4"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aab8f3f2925798d7bf062ef4463ce7bb4">MARGEN_US</a>&#160;&#160;&#160;3u</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:ac7a7082dc6bc44b08f555e5c684cf36e" id="r_ac7a7082dc6bc44b08f555e5c684cf36e"><td class="memItemLeft">static void __not_in_flash_func&#160;</td><td class="memItemRight"><a class="el" href="#ac7a7082dc6bc44b08f555e5c684cf36e">isr_periodo</a> (void)</td></tr>
+<tr class="memitem:aefc6c890b9c037dcced0332c7f8047fc" id="r_aefc6c890b9c037dcced0332c7f8047fc"><td class="memItemLeft">static void __not_in_flash_func&#160;</td><td class="memItemRight"><a class="el" href="#aefc6c890b9c037dcced0332c7f8047fc">isr_retardo</a> (void)</td></tr>
+<tr class="memitem:aa133a17ccbb2afdcfa78669131863eb5" id="r_aa133a17ccbb2afdcfa78669131863eb5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa133a17ccbb2afdcfa78669131863eb5">temporizador_iniciar</a> (uint32_t periodo_us, <a class="el" href="temporizador_8h.html#a868f3a86d0f7680020068c1c7da2c141">temporizador_cb_t</a> al_vencer)</td></tr>
+<tr class="memdesc:aa133a17ccbb2afdcfa78669131863eb5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Arranca la interrupción periódica.  <br /></td></tr>
+<tr class="memitem:a700ef3baf139032df6ae6d45e2e74bd6" id="r_a700ef3baf139032df6ae6d45e2e74bd6"><td class="memItemLeft">void __not_in_flash_func&#160;</td><td class="memItemRight"><a class="el" href="#a700ef3baf139032df6ae6d45e2e74bd6">temporizador_retardo</a> (uint32_t us, <a class="el" href="temporizador_8h.html#a868f3a86d0f7680020068c1c7da2c141">temporizador_cb_t</a> al_vencer)</td></tr>
+<tr class="memdesc:a700ef3baf139032df6ae6d45e2e74bd6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Programa una llamada única dentro de <span class="tt">us</span> microsegundos (alarma 1). Se usa desde otras ISR; no bloquea.  <br /></td></tr>
+<tr class="memitem:a0b971e684abd1e1ecb925d982b85dca0" id="r_a0b971e684abd1e1ecb925d982b85dca0"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a0b971e684abd1e1ecb925d982b85dca0">temporizador_desbordes</a> (void)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a92c284dc18272f8ec1210074641b3b2e" id="r_a92c284dc18272f8ec1210074641b3b2e"><td class="memItemLeft">static <a class="el" href="temporizador_8h.html#a868f3a86d0f7680020068c1c7da2c141">temporizador_cb_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a92c284dc18272f8ec1210074641b3b2e">s_cb_periodo</a></td></tr>
+<tr class="memitem:ae2448526fa772b65ed1f1b2586932412" id="r_ae2448526fa772b65ed1f1b2586932412"><td class="memItemLeft">static <a class="el" href="temporizador_8h.html#a868f3a86d0f7680020068c1c7da2c141">temporizador_cb_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ae2448526fa772b65ed1f1b2586932412">s_cb_retardo</a></td></tr>
+<tr class="memitem:a5232191187346cbe5bea8c8ecd4efa8a" id="r_a5232191187346cbe5bea8c8ecd4efa8a"><td class="memItemLeft">static uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a5232191187346cbe5bea8c8ecd4efa8a">s_periodo_us</a></td></tr>
+<tr class="memitem:af9d42bf845a65c7a44b033bac1ce8973" id="r_af9d42bf845a65c7a44b033bac1ce8973"><td class="memItemLeft">static uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#af9d42bf845a65c7a44b033bac1ce8973">s_objetivo</a></td></tr>
+<tr class="memitem:ab706eb20d4149e835e2d5de9e2881beb" id="r_ab706eb20d4149e835e2d5de9e2881beb"><td class="memItemLeft">static volatile uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#ab706eb20d4149e835e2d5de9e2881beb">s_desbordes</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Implementación del temporizador por registros (ver <a class="el" href="temporizador_8h.html" title="Interrupción periódica de hardware que fija el período de muestreo.">temporizador.h</a>). </p>
+<p>Registros del bloque TIMER usados:</p><ul>
+<li>TIMERAWL: contador de µs (lectura sin enclavamiento).</li>
+<li>ALARM0, ALARM1: escribirlos arma la alarma correspondiente.</li>
+<li>INTE: habilitación de la interrupción de cada alarma.</li>
+<li>INTR: escribir 1 en el bit borra la interrupción pendiente. </li>
+</ul>
+
+<p class="definition">Definición en el archivo <a class="el" href="temporizador_8c_source.html">temporizador.c</a>.</p>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Documentación de «define»</h2>
+<a id="ab4b58c997dab6063257267d808395fcd" name="ab4b58c997dab6063257267d808395fcd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4b58c997dab6063257267d808395fcd">&#9670;&#160;</a></span>ALARMA_PERIODO</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ALARMA_PERIODO&#160;&#160;&#160;0u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="temporizador_8c_source.html#l00015">15</a> del archivo <a class="el" href="temporizador_8c_source.html">temporizador.c</a>.</p>
+
+</div>
+</div>
+<a id="a9e160d83fafe1f7db63c647d00d8ceb6" name="a9e160d83fafe1f7db63c647d00d8ceb6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e160d83fafe1f7db63c647d00d8ceb6">&#9670;&#160;</a></span>ALARMA_RETARDO</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ALARMA_RETARDO&#160;&#160;&#160;1u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="temporizador_8c_source.html#l00016">16</a> del archivo <a class="el" href="temporizador_8c_source.html">temporizador.c</a>.</p>
+
+</div>
+</div>
+<a id="aab8f3f2925798d7bf062ef4463ce7bb4" name="aab8f3f2925798d7bf062ef4463ce7bb4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab8f3f2925798d7bf062ef4463ce7bb4">&#9670;&#160;</a></span>MARGEN_US</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MARGEN_US&#160;&#160;&#160;3u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Si el objetivo está a menos de esto, ya no se alcanza a armar la alarma a tiempo. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="temporizador_8c_source.html#l00018">18</a> del archivo <a class="el" href="temporizador_8c_source.html">temporizador.c</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="ac7a7082dc6bc44b08f555e5c684cf36e" name="ac7a7082dc6bc44b08f555e5c684cf36e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac7a7082dc6bc44b08f555e5c684cf36e">&#9670;&#160;</a></span>isr_periodo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void __not_in_flash_func isr_periodo </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="temporizador_8c_source.html#l00026">26</a> del archivo <a class="el" href="temporizador_8c_source.html">temporizador.c</a>.</p>
+
+</div>
+</div>
+<a id="aefc6c890b9c037dcced0332c7f8047fc" name="aefc6c890b9c037dcced0332c7f8047fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aefc6c890b9c037dcced0332c7f8047fc">&#9670;&#160;</a></span>isr_retardo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void __not_in_flash_func isr_retardo </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="temporizador_8c_source.html#l00042">42</a> del archivo <a class="el" href="temporizador_8c_source.html">temporizador.c</a>.</p>
+
+</div>
+</div>
+<a id="a0b971e684abd1e1ecb925d982b85dca0" name="a0b971e684abd1e1ecb925d982b85dca0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b971e684abd1e1ecb925d982b85dca0">&#9670;&#160;</a></span>temporizador_desbordes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t temporizador_desbordes </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="temporizador_8c_source.html#l00087">87</a> del archivo <a class="el" href="temporizador_8c_source.html">temporizador.c</a>.</p>
+
+</div>
+</div>
+<a id="aa133a17ccbb2afdcfa78669131863eb5" name="aa133a17ccbb2afdcfa78669131863eb5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa133a17ccbb2afdcfa78669131863eb5">&#9670;&#160;</a></span>temporizador_iniciar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void temporizador_iniciar </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>periodo_us</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="temporizador_8h.html#a868f3a86d0f7680020068c1c7da2c141">temporizador_cb_t</a></td>          <td class="paramname"><span class="paramname"><em>al_vencer</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Arranca la interrupción periódica. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">periodo_us</td><td>período en µs (10 000 para 100 Hz) </td></tr>
+    <tr><td class="paramname">al_vencer</td><td>función llamada en la ISR al inicio de cada período </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definición en la línea <a class="el" href="temporizador_8c_source.html#l00053">53</a> del archivo <a class="el" href="temporizador_8c_source.html">temporizador.c</a>.</p>
+
+</div>
+</div>
+<a id="a700ef3baf139032df6ae6d45e2e74bd6" name="a700ef3baf139032df6ae6d45e2e74bd6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a700ef3baf139032df6ae6d45e2e74bd6">&#9670;&#160;</a></span>temporizador_retardo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void __not_in_flash_func temporizador_retardo </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>us</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="temporizador_8h.html#a868f3a86d0f7680020068c1c7da2c141">temporizador_cb_t</a></td>          <td class="paramname"><span class="paramname"><em>al_vencer</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Programa una llamada única dentro de <span class="tt">us</span> microsegundos (alarma 1). Se usa desde otras ISR; no bloquea. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="temporizador_8c_source.html#l00080">80</a> del archivo <a class="el" href="temporizador_8c_source.html">temporizador.c</a>.</p>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentación de variables</h2>
+<a id="a92c284dc18272f8ec1210074641b3b2e" name="a92c284dc18272f8ec1210074641b3b2e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92c284dc18272f8ec1210074641b3b2e">&#9670;&#160;</a></span>s_cb_periodo</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="temporizador_8h.html#a868f3a86d0f7680020068c1c7da2c141">temporizador_cb_t</a> s_cb_periodo</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="temporizador_8c_source.html#l00020">20</a> del archivo <a class="el" href="temporizador_8c_source.html">temporizador.c</a>.</p>
+
+</div>
+</div>
+<a id="ae2448526fa772b65ed1f1b2586932412" name="ae2448526fa772b65ed1f1b2586932412"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2448526fa772b65ed1f1b2586932412">&#9670;&#160;</a></span>s_cb_retardo</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="temporizador_8h.html#a868f3a86d0f7680020068c1c7da2c141">temporizador_cb_t</a> s_cb_retardo</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="temporizador_8c_source.html#l00021">21</a> del archivo <a class="el" href="temporizador_8c_source.html">temporizador.c</a>.</p>
+
+</div>
+</div>
+<a id="ab706eb20d4149e835e2d5de9e2881beb" name="ab706eb20d4149e835e2d5de9e2881beb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab706eb20d4149e835e2d5de9e2881beb">&#9670;&#160;</a></span>s_desbordes</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint32_t s_desbordes</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="temporizador_8c_source.html#l00024">24</a> del archivo <a class="el" href="temporizador_8c_source.html">temporizador.c</a>.</p>
+
+</div>
+</div>
+<a id="af9d42bf845a65c7a44b033bac1ce8973" name="af9d42bf845a65c7a44b033bac1ce8973"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9d42bf845a65c7a44b033bac1ce8973">&#9670;&#160;</a></span>s_objetivo</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t s_objetivo</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="temporizador_8c_source.html#l00023">23</a> del archivo <a class="el" href="temporizador_8c_source.html">temporizador.c</a>.</p>
+
+</div>
+</div>
+<a id="a5232191187346cbe5bea8c8ecd4efa8a" name="a5232191187346cbe5bea8c8ecd4efa8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5232191187346cbe5bea8c8ecd4efa8a">&#9670;&#160;</a></span>s_periodo_us</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t s_periodo_us</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="temporizador_8c_source.html#l00022">22</a> del archivo <a class="el" href="temporizador_8c_source.html">temporizador.c</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_14bc92f4b96c8519b376567118ac28b3.html">drivers</a></li><li class="navelem"><a href="temporizador_8c.html">temporizador.c</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

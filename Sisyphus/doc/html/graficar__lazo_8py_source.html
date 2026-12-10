@@ -1,0 +1,212 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sisyphus: Archivo de código fuente test/graficar_lazo.py</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sisyphus<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Balanceador de bola 3-RRS con panel resistivo - RP2040</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('graficar__lazo_8py_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">graficar_lazo.py</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="graficar__lazo_8py.html">Ir a la documentación de este archivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno"><a class="line" href="namespacegraficar__lazo.html">    1</a></span><span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="stringliteral">@file graficar_lazo.py</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="stringliteral">@brief Grafica la simulación en lazo cerrado (lazo.csv, generado con: test_lazo csv).</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="stringliteral"></span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="stringliteral">Uso:</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="stringliteral">    ./build-test/test_lazo csv</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="stringliteral">    python3 test/graficar_lazo.py lazo.csv simulacion_lazo.png</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="stringliteral"></span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="stringliteral">Sirve también para la telemetría real: con &#39;tel csv&#39; guarde la salida de la terminal en un</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="stringliteral">archivo y use --real; se grafican x_mm, y_mm, ux_deg, uy_deg y el modo.</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">import</span> csv</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keyword">import</span> sys</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keyword">import</span> matplotlib</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>matplotlib.use(<span class="stringliteral">&quot;Agg&quot;</span>)</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="namespacegraficar__lazo.html#af3df601ab3d56d9b8e88bb2d64b5bfbb">   19</a></span>MODOS = {0: <span class="stringliteral">&quot;INIT&quot;</span>, 1: <span class="stringliteral">&quot;RUN&quot;</span>, 2: <span class="stringliteral">&quot;PAUSE&quot;</span>, 3: <span class="stringliteral">&quot;MANUAL&quot;</span>}</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="foldopen" id="foldopen00022" data-start="" data-end="">
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="namespacegraficar__lazo.html#a0815e843f629cbf2aec4bce97a923f5e">   22</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacegraficar__lazo.html#a0815e843f629cbf2aec4bce97a923f5e">leer</a>(ruta, real):</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    t, x, y, ux, uy, modo = [], [], [], [], [], []</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <span class="keyword">with</span> open(ruta, newline=<span class="stringliteral">&quot;&quot;</span>) <span class="keyword">as</span> f:</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>        filas = [l <span class="keywordflow">for</span> l <span class="keywordflow">in</span> f <span class="keywordflow">if</span> l.strip() <span class="keywordflow">and</span> <span class="keywordflow">not</span> l.startswith(<span class="stringliteral">&quot;#&quot;</span>)]</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="keywordflow">if</span> real:</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        campos = [<span class="stringliteral">&quot;t_ms&quot;</span>, <span class="stringliteral">&quot;modo&quot;</span>, <span class="stringliteral">&quot;causa&quot;</span>, <span class="stringliteral">&quot;valida&quot;</span>, <span class="stringliteral">&quot;x_mm&quot;</span>, <span class="stringliteral">&quot;y_mm&quot;</span>, <span class="stringliteral">&quot;ref_x&quot;</span>, <span class="stringliteral">&quot;ref_y&quot;</span>, <span class="stringliteral">&quot;ex&quot;</span>,</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>                  <span class="stringliteral">&quot;ey&quot;</span>, <span class="stringliteral">&quot;ux_deg&quot;</span>, <span class="stringliteral">&quot;uy_deg&quot;</span>, <span class="stringliteral">&quot;s1_deg&quot;</span>, <span class="stringliteral">&quot;s2_deg&quot;</span>, <span class="stringliteral">&quot;s3_deg&quot;</span>, <span class="stringliteral">&quot;t_ctrl_us&quot;</span>,</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>                  <span class="stringliteral">&quot;t_panel_us&quot;</span>, <span class="stringliteral">&quot;desbordes&quot;</span>]</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>        <span class="keywordflow">for</span> r <span class="keywordflow">in</span> csv.DictReader(filas, fieldnames=campos):</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>            t.append(float(r[<span class="stringliteral">&quot;t_ms&quot;</span>]) / 1000.0)</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>            x.append(float(r[<span class="stringliteral">&quot;x_mm&quot;</span>])); y.append(float(r[<span class="stringliteral">&quot;y_mm&quot;</span>]))</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>            ux.append(float(r[<span class="stringliteral">&quot;ux_deg&quot;</span>])); uy.append(float(r[<span class="stringliteral">&quot;uy_deg&quot;</span>]))</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>            modo.append(int(r[<span class="stringliteral">&quot;modo&quot;</span>]))</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keywordflow">else</span>:</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        <span class="keywordflow">for</span> r <span class="keywordflow">in</span> csv.DictReader(filas):</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>            t.append(float(r[<span class="stringliteral">&quot;t&quot;</span>]))</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>            x.append(float(r[<span class="stringliteral">&quot;x_real&quot;</span>])); y.append(float(r[<span class="stringliteral">&quot;y_real&quot;</span>]))</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>            ux.append(float(r[<span class="stringliteral">&quot;ux&quot;</span>])); uy.append(float(r[<span class="stringliteral">&quot;uy&quot;</span>]))</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>            modo.append(int(r[<span class="stringliteral">&quot;modo&quot;</span>]))</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keywordflow">return</span> t, x, y, ux, uy, modo</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
+</div>
+<div class="foldopen" id="foldopen00044" data-start="" data-end="">
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="namespacegraficar__lazo.html#a51af30a60f9f02777c6396b8247e356f">   44</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacegraficar__lazo.html#a51af30a60f9f02777c6396b8247e356f">main</a>():</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    args = [a <span class="keywordflow">for</span> a <span class="keywordflow">in</span> sys.argv[1:] <span class="keywordflow">if</span> <span class="keywordflow">not</span> a.startswith(<span class="stringliteral">&quot;--&quot;</span>)]</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    real = <span class="stringliteral">&quot;--real&quot;</span> <span class="keywordflow">in</span> sys.argv</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    entrada = args[0] <span class="keywordflow">if</span> args <span class="keywordflow">else</span> <span class="stringliteral">&quot;lazo.csv&quot;</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    salida = args[1] <span class="keywordflow">if</span> len(args) &gt; 1 <span class="keywordflow">else</span> <span class="stringliteral">&quot;simulacion_lazo.png&quot;</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    t, x, y, ux, uy, modo = <a class="code hl_function" href="namespacegraficar__lazo.html#a0815e843f629cbf2aec4bce97a923f5e">leer</a>(entrada, real)</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    fig, ax = plt.subplots(3, 1, figsize=(10, 7.5), sharex=<span class="keyword">True</span>,</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>                           gridspec_kw={<span class="stringliteral">&quot;height_ratios&quot;</span>: [3, 2, 0.6]})</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    ax[0].plot(t, x, label=<span class="stringliteral">&quot;x (mm)&quot;</span>, color=<span class="stringliteral">&quot;#2a6fdb&quot;</span>, lw=1.2)</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    ax[0].plot(t, y, label=<span class="stringliteral">&quot;y (mm)&quot;</span>, color=<span class="stringliteral">&quot;#e07b00&quot;</span>, lw=1.2)</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    ax[0].axhspan(-5, 5, color=<span class="stringliteral">&quot;0.85&quot;</span>, zorder=0, label=<span class="stringliteral">&quot;±5 mm&quot;</span>)</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    ax[0].set_ylabel(<span class="stringliteral">&quot;posición respecto\nal origen (mm)&quot;</span>)</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    ax[0].legend(loc=<span class="stringliteral">&quot;upper right&quot;</span>, frameon=<span class="keyword">False</span>, ncol=3)</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    ax[0].grid(alpha=0.3)</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    ax[1].plot(t, ux, label=<span class="stringliteral">&quot;θx pedida&quot;</span>, color=<span class="stringliteral">&quot;#2a6fdb&quot;</span>, lw=1.0)</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    ax[1].plot(t, uy, label=<span class="stringliteral">&quot;θy pedida&quot;</span>, color=<span class="stringliteral">&quot;#e07b00&quot;</span>, lw=1.0)</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    ax[1].set_ylabel(<span class="stringliteral">&quot;inclinación (°)&quot;</span>)</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    ax[1].legend(loc=<span class="stringliteral">&quot;upper right&quot;</span>, frameon=<span class="keyword">False</span>, ncol=2)</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    ax[1].grid(alpha=0.3)</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    ax[2].step(t, modo, where=<span class="stringliteral">&quot;post&quot;</span>, color=<span class="stringliteral">&quot;0.3&quot;</span>, lw=1.0)</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    ax[2].set_yticks(list(MODOS.keys()))</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    ax[2].set_yticklabels(list(MODOS.values()), fontsize=7)</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    ax[2].set_xlabel(<span class="stringliteral">&quot;tiempo (s)&quot;</span>)</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    ax[2].set_ylim(-0.5, 3.5)</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    fig.suptitle(<span class="stringliteral">&quot;Sisyphus: &quot;</span> + (<span class="stringliteral">&quot;telemetría&quot;</span> <span class="keywordflow">if</span> real <span class="keywordflow">else</span> <span class="stringliteral">&quot;simulación en lazo cerrado&quot;</span>))</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    fig.tight_layout()</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    fig.savefig(salida, dpi=130)</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    print(<span class="stringliteral">&quot;guardado&quot;</span>, salida)</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><span class="keywordflow">if</span> __name__ == <span class="stringliteral">&quot;__main__&quot;</span>:</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <a class="code hl_function" href="namespacegraficar__lazo.html#a51af30a60f9f02777c6396b8247e356f">main</a>()</div>
+<div class="ttc" id="anamespacegraficar__lazo_html_a0815e843f629cbf2aec4bce97a923f5e"><div class="ttname"><a href="namespacegraficar__lazo.html#a0815e843f629cbf2aec4bce97a923f5e">graficar_lazo.leer</a></div><div class="ttdeci">leer(ruta, real)</div><div class="ttdef"><b>Definición</b> <a href="#l00022">graficar_lazo.py:22</a></div></div>
+<div class="ttc" id="anamespacegraficar__lazo_html_a51af30a60f9f02777c6396b8247e356f"><div class="ttname"><a href="namespacegraficar__lazo.html#a51af30a60f9f02777c6396b8247e356f">graficar_lazo.main</a></div><div class="ttdeci">main()</div><div class="ttdef"><b>Definición</b> <a href="#l00044">graficar_lazo.py:44</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_13e138d54eb8818da29c3992edef070a.html">test</a></li><li class="navelem"><a href="graficar__lazo_8py.html">graficar_lazo.py</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

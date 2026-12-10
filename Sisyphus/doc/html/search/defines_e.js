@@ -1,0 +1,20 @@
+var searchData=
+[
+  ['sector_5foffset_0',['SECTOR_OFFSET',['../memoria__flash_8c.html#afe1c25cd3dcc7137056f351bb4bae70a',1,'memoria_flash.c']]],
+  ['servo_5fang_5frf03_5fmax_5fdeg_1',['SERVO_ANG_RF03_MAX_DEG',['../config__control_8h.html#a306f0c6e57cbfd65a3a6ab8dda56ba00',1,'config_control.h']]],
+  ['servo_5fang_5frf03_5fmin_5fdeg_2',['SERVO_ANG_RF03_MIN_DEG',['../config__control_8h.html#a23b88171951bae28708c6593f83894c6',1,'config_control.h']]],
+  ['servo_5fbarrido_5fdeg_5fs_3',['SERVO_BARRIDO_DEG_S',['../config__control_8h.html#ad579eaf6fd5bf902f1916416f9f28466',1,'config_control.h']]],
+  ['servo_5ffrecuencia_5fhz_4',['SERVO_FRECUENCIA_HZ',['../config__control_8h.html#a573f79482f395f83ad05132bd82d7cec',1,'config_control.h']]],
+  ['servo_5fneutro_5fdeg_5',['SERVO_NEUTRO_DEG',['../config__control_8h.html#a055e2d618f94687aea63d76f0fab92ff',1,'config_control.h']]],
+  ['servo_5fpulso_5f0_5fus_6',['SERVO_PULSO_0_US',['../config__control_8h.html#a48f33027260d2fa06994a7344c1adbbd',1,'config_control.h']]],
+  ['servo_5fpulso_5f180_5fus_7',['SERVO_PULSO_180_US',['../config__control_8h.html#ad9130bbc3c1b4328e337f7f94e794ca6',1,'config_control.h']]],
+  ['servo_5fpulso_5fmax_5fus_8',['SERVO_PULSO_MAX_US',['../config__control_8h.html#a5cfa43ff5cdaa8e3325558cff0fd9461',1,'config_control.h']]],
+  ['servo_5fpulso_5fmin_5fus_9',['SERVO_PULSO_MIN_US',['../config__control_8h.html#a5b8b150c372711ec0973086180039340',1,'config_control.h']]],
+  ['servo_5frango_5fancho_5fmin_5fdeg_10',['SERVO_RANGO_ANCHO_MIN_DEG',['../config__control_8h.html#a5a97adb685e2421ca8b5315f240e384e',1,'config_control.h']]],
+  ['servo_5frango_5fmargen_5fdeg_11',['SERVO_RANGO_MARGEN_DEG',['../config__control_8h.html#af91b7d2e16cc7af6171944317de6e32d',1,'config_control.h']]],
+  ['servo_5fsigno_12',['SERVO_SIGNO',['../config__control_8h.html#a35783e14aef319fd6c5bd219706fb4dd',1,'config_control.h']]],
+  ['servo_5fvel_5fmax_5fdeg_5fs_13',['SERVO_VEL_MAX_DEG_S',['../config__control_8h.html#aabae8f1d019e479884e1e0fb74dbc07e',1,'config_control.h']]],
+  ['servos_5fn_14',['SERVOS_N',['../servos__pca9685_8h.html#a343c78233bc7fd44e6a2f73f11a90aca',1,'servos_pca9685.h']]],
+  ['spi_5fhz_15',['SPI_HZ',['../panel__xpt2046_8c.html#a04301e911748dffe38a0f201eef14905',1,'panel_xpt2046.c']]],
+  ['spi_5fxpt_16',['SPI_XPT',['../panel__xpt2046_8c.html#ae47f8ca91b9bde5f1c91f2432ce2f276',1,'panel_xpt2046.c']]]
+];

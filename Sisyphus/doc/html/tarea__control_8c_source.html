@@ -1,0 +1,264 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sisyphus: Archivo de código fuente app/tarea_control.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sisyphus<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Balanceador de bola 3-RRS con panel resistivo - RP2040</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('tarea__control_8c_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">tarea_control.c</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="tarea__control_8c.html">Ir a la documentación de este archivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;<a class="code" href="tarea__control_8h.html">tarea_control.h</a>&quot;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &quot;<a class="code" href="config__control_8h.html">config_control.h</a>&quot;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &quot;<a class="code" href="panel_8h.html">panel.h</a>&quot;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="pines_8h.html">pines.h</a>&quot;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="servos__pca9685_8h.html">servos_pca9685.h</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;<a class="code" href="temporizador_8h.html">temporizador.h</a>&quot;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;hardware/gpio.h&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;hardware/irq.h&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;hardware/sync.h&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="tarea__control_8c.html#ae415c5438b36613274d663fe85b9fe34">   16</a></span><span class="keyword">static</span> <span class="keywordtype">int</span>               <a class="code hl_variable" href="tarea__control_8c.html#ae415c5438b36613274d663fe85b9fe34">s_irq_control</a> = -1;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="tarea__control_8c.html#a96912a931717fadb3918016acd7fef15">   17</a></span><span class="keyword">static</span> <span class="keyword">volatile</span> uint32_t <a class="code hl_variable" href="tarea__control_8c.html#a96912a931717fadb3918016acd7fef15">s_ciclos</a>;</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="tarea__control_8c.html#a76e8e7edc8ee53d407306fdef5ce37f7">   18</a></span><span class="keyword">static</span> <span class="keyword">volatile</span> uint32_t <a class="code hl_variable" href="tarea__control_8c.html#a76e8e7edc8ee53d407306fdef5ce37f7">s_t_max_us</a>;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
+<div class="foldopen" id="foldopen00021" data-start="{" data-end="}">
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="tarea__control_8c.html#a645bef3d14d73544f54f8cf30d18b60f">   21</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> __not_in_flash_func(<a class="code hl_function" href="tarea__control_8c.html#a645bef3d14d73544f54f8cf30d18b60f">inicio_periodo</a>)(void)</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>{</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <a class="code hl_function" href="panel_8h.html#a1d8c7bfc0a8570ca112915cf92d66798">panel_iniciar_lectura</a>();</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>}</div>
+</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span></div>
+<div class="foldopen" id="foldopen00027" data-start="{" data-end="}">
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="tarea__control_8c.html#a1b057a0abb7375f26991e4c8b845caef">   27</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> __not_in_flash_func(<a class="code hl_function" href="tarea__control_8c.html#a1b057a0abb7375f26991e4c8b845caef">fin_adquisicion</a>)(void)</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>{</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    irq_set_pending((uint)<a class="code hl_variable" href="tarea__control_8c.html#ae415c5438b36613274d663fe85b9fe34">s_irq_control</a>);</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>}</div>
+</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span></div>
+<div class="foldopen" id="foldopen00033" data-start="{" data-end="}">
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="tarea__control_8c.html#af9ae55d8227fae9a40d384f72a1dc62e">   33</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="tarea__control_8c.html#af9ae55d8227fae9a40d384f72a1dc62e">isr_control</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>{</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    gpio_put(<a class="code hl_define" href="pines_8h.html#a3f49c00bcf750ce646e8644afbc206cf">PIN_TEST_CONTROL</a>, 1);</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keyword">const</span> uint32_t t0 = temporizador_ahora_us();</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <a class="code hl_struct" href="structpanel__muestra__t.html">panel_muestra_t</a> m;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <a class="code hl_struct" href="structsisyphus__salida__t.html">sisyphus_salida_t</a> salida;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <a class="code hl_function" href="panel_8h.html#aff07cf2aff964303033b23fecad23662">panel_ultima_muestra</a>(&amp;m);</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <a class="code hl_function" href="sisyphus_8c.html#af470c22f1523e32e3f4e57ed973f7ef6">sisyphus_procesar</a>(&amp;m, &amp;salida);</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <a class="code hl_function" href="servos__pca9685_8c.html#aae97804edd1eb4364d123d32a53bb041">servos_escribir</a>(salida.servo_deg);</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <a class="code hl_function" href="panel_8h.html#a8d8ce24d7d40d3d595d7ca9f773bab38">panel_fijar_umbral</a>(<a class="code hl_function" href="sisyphus_8c.html#a622cbd0ce02aa78c4e00ca491ce78fe4">sisyphus_estado</a>()-&gt;cal.z_umbral);   <span class="comment">/* por si cambió por comando */</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <a class="code hl_function" href="servos__pca9685_8c.html#a5fb4b67cba201ac616f930f3e44af11b">servos_fijar_osc</a>(<a class="code hl_function" href="sisyphus_8c.html#a622cbd0ce02aa78c4e00ca491ce78fe4">sisyphus_estado</a>()-&gt;cal.osc_hz);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keyword">const</span> uint32_t dt = temporizador_ahora_us() - t0;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keywordflow">if</span> (dt &gt; <a class="code hl_variable" href="tarea__control_8c.html#a76e8e7edc8ee53d407306fdef5ce37f7">s_t_max_us</a>) <a class="code hl_variable" href="tarea__control_8c.html#a76e8e7edc8ee53d407306fdef5ce37f7">s_t_max_us</a> = dt;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <a class="code hl_variable" href="tarea__control_8c.html#a96912a931717fadb3918016acd7fef15">s_ciclos</a> = <a class="code hl_variable" href="tarea__control_8c.html#a96912a931717fadb3918016acd7fef15">s_ciclos</a> + 1u;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    gpio_put(<a class="code hl_define" href="pines_8h.html#a3f49c00bcf750ce646e8644afbc206cf">PIN_TEST_CONTROL</a>, 0);</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>}</div>
+</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span></div>
+<div class="foldopen" id="foldopen00057" data-start="{" data-end="}">
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="tarea__control_8c.html#a0de1f63de7b7f42a81efd47f8d21c00b">   57</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="tarea__control_8c.html#a0de1f63de7b7f42a81efd47f8d21c00b">tarea_control_iniciar</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structcalibracion__t.html">calibracion_t</a> *cal)</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>{</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="sisyphus_8c.html#afc3f76c4bbb57a4525b1416eae51bbd2">sisyphus_iniciar</a>(cal)) {</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    }</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <a class="code hl_variable" href="tarea__control_8c.html#ae415c5438b36613274d663fe85b9fe34">s_irq_control</a> = user_irq_claim_unused(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    irq_set_exclusive_handler((uint)<a class="code hl_variable" href="tarea__control_8c.html#ae415c5438b36613274d663fe85b9fe34">s_irq_control</a>, <a class="code hl_function" href="tarea__control_8c.html#af9ae55d8227fae9a40d384f72a1dc62e">isr_control</a>);</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    irq_set_priority((uint)<a class="code hl_variable" href="tarea__control_8c.html#ae415c5438b36613274d663fe85b9fe34">s_irq_control</a>, 0x40);</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    irq_set_enabled((uint)<a class="code hl_variable" href="tarea__control_8c.html#ae415c5438b36613274d663fe85b9fe34">s_irq_control</a>, <span class="keyword">true</span>);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <a class="code hl_function" href="panel_8h.html#ad4bf2b8080a218035ac2e90ab9fc2650">panel_iniciar</a>(<a class="code hl_function" href="tarea__control_8c.html#a1b057a0abb7375f26991e4c8b845caef">fin_adquisicion</a>);</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <a class="code hl_function" href="panel_8h.html#a8d8ce24d7d40d3d595d7ca9f773bab38">panel_fijar_umbral</a>(cal-&gt;<a class="code hl_variable" href="structcalibracion__t.html#a426820afeb2c0c3e306f3cbe74fe0564">z_umbral</a>);</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <a class="code hl_function" href="temporizador_8c.html#aa133a17ccbb2afdcfa78669131863eb5">temporizador_iniciar</a>(<a class="code hl_define" href="config__control_8h.html#a27a37cfd06458d25dfebaf7f9b63ecab">CTRL_PERIODO_US</a>, <a class="code hl_function" href="tarea__control_8c.html#a645bef3d14d73544f54f8cf30d18b60f">inicio_periodo</a>);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>}</div>
+</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span></div>
+<div class="foldopen" id="foldopen00074" data-start="{" data-end="}">
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="tarea__control_8c.html#a0951b0e19c645a42c24cbbb257074089">   74</a></span>uint32_t <a class="code hl_function" href="tarea__control_8c.html#a0951b0e19c645a42c24cbbb257074089">tarea_control_ciclos</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>{</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="tarea__control_8c.html#a96912a931717fadb3918016acd7fef15">s_ciclos</a>;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>}</div>
+</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span></div>
+<div class="foldopen" id="foldopen00083" data-start="{" data-end="}">
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="tarea__control_8c.html#a6742d47ba0675bb755edb96e705747f1">   83</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="tarea__control_8c.html#a6742d47ba0675bb755edb96e705747f1">tarea_control_copiar</a>(<a class="code hl_struct" href="structsisyphus__estado__t.html">sisyphus_estado_t</a> *e, <a class="code hl_struct" href="structtel__tiempos__t.html">tel_tiempos_t</a> *t)</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>{</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="keyword">const</span> uint32_t est = save_and_disable_interrupts();</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    *e = *<a class="code hl_function" href="sisyphus_8c.html#a622cbd0ce02aa78c4e00ca491ce78fe4">sisyphus_estado</a>();</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    t-&gt;<a class="code hl_variable" href="structtel__tiempos__t.html#a68c80d535b544c756423aaf7df5cfc94">t_ctrl_max_us</a> = <a class="code hl_variable" href="tarea__control_8c.html#a76e8e7edc8ee53d407306fdef5ce37f7">s_t_max_us</a>;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <a class="code hl_variable" href="tarea__control_8c.html#a76e8e7edc8ee53d407306fdef5ce37f7">s_t_max_us</a> = 0u;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> i = 0; i &lt; <a class="code hl_define" href="servos__pca9685_8h.html#a343c78233bc7fd44e6a2f73f11a90aca">SERVOS_N</a>; i++) t-&gt;<a class="code hl_variable" href="structtel__tiempos__t.html#a2af45b21dd004134615e71a9c45302ca">servo_deg</a>[i] = <a class="code hl_function" href="servos__pca9685_8c.html#af21ce373f0ada44542aa6cb6ce3d44ef">servos_angulo</a>(i);</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    restore_interrupts(est);</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    t-&gt;<a class="code hl_variable" href="structtel__tiempos__t.html#ad4c9e10a9afed48a0c4a9bf2ecacfcf2">t_panel_us</a>    = <a class="code hl_function" href="panel_8h.html#a1b8cad77223c331c2d64a498ce705166">panel_duracion_us</a>();</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    t-&gt;<a class="code hl_variable" href="structtel__tiempos__t.html#a37e6cb61875c274b6a7d04ea42041ed8">err_panel</a>     = <a class="code hl_function" href="panel_8h.html#ae3cfd157af4ced3593e3074910ecb166">panel_errores</a>();</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    t-&gt;<a class="code hl_variable" href="structtel__tiempos__t.html#a9609fd4a80d7e94a8ab7626c13e5aa1c">desbordes</a>     = <a class="code hl_function" href="temporizador_8c.html#a0b971e684abd1e1ecb925d982b85dca0">temporizador_desbordes</a>();</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    t-&gt;<a class="code hl_variable" href="structtel__tiempos__t.html#aacb42cd51ca57006668d053cc8c8895e">err_servos</a>    = <a class="code hl_function" href="servos__pca9685_8c.html#a205f592ccb07e8c580386f543b379598">servos_errores</a>();</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>}</div>
+</div>
+<div class="ttc" id="aconfig__control_8h_html"><div class="ttname"><a href="config__control_8h.html">config_control.h</a></div><div class="ttdoc">Parámetros de control, seguridad, geometría y calibración, reunidos en un solo archivo.</div></div>
+<div class="ttc" id="aconfig__control_8h_html_a27a37cfd06458d25dfebaf7f9b63ecab"><div class="ttname"><a href="config__control_8h.html#a27a37cfd06458d25dfebaf7f9b63ecab">CTRL_PERIODO_US</a></div><div class="ttdeci">#define CTRL_PERIODO_US</div><div class="ttdef"><b>Definición</b> <a href="config__control_8h_source.html#l00020">config_control.h:20</a></div></div>
+<div class="ttc" id="apanel_8h_html"><div class="ttname"><a href="panel_8h.html">panel.h</a></div><div class="ttdoc">Lectura de la posición de la bola en el panel resistivo de 4 hilos (183 × 141 mm).</div></div>
+<div class="ttc" id="apanel_8h_html_a1b8cad77223c331c2d64a498ce705166"><div class="ttname"><a href="panel_8h.html#a1b8cad77223c331c2d64a498ce705166">panel_duracion_us</a></div><div class="ttdeci">uint32_t panel_duracion_us(void)</div><div class="ttdef"><b>Definición</b> <a href="panel__adc_8c_source.html#l00248">panel_adc.c:248</a></div></div>
+<div class="ttc" id="apanel_8h_html_a1d8c7bfc0a8570ca112915cf92d66798"><div class="ttname"><a href="panel_8h.html#a1d8c7bfc0a8570ca112915cf92d66798">panel_iniciar_lectura</a></div><div class="ttdeci">void panel_iniciar_lectura(void)</div><div class="ttdoc">Empieza una medida (X, Y, Z). Se llama desde la ISR del temporizador, así que la conmutación de pines...</div><div class="ttdef"><b>Definición</b> <a href="panel__adc_8c_source.html#l00224">panel_adc.c:224</a></div></div>
+<div class="ttc" id="apanel_8h_html_a8d8ce24d7d40d3d595d7ca9f773bab38"><div class="ttname"><a href="panel_8h.html#a8d8ce24d7d40d3d595d7ca9f773bab38">panel_fijar_umbral</a></div><div class="ttdeci">void panel_fijar_umbral(uint16_t umbral)</div><div class="ttdoc">Contacto si Zb − Za &lt; umbral (sin contacto vale ≈ 4095).</div><div class="ttdef"><b>Definición</b> <a href="panel__adc_8c_source.html#l00246">panel_adc.c:246</a></div></div>
+<div class="ttc" id="apanel_8h_html_ad4bf2b8080a218035ac2e90ab9fc2650"><div class="ttname"><a href="panel_8h.html#ad4bf2b8080a218035ac2e90ab9fc2650">panel_iniciar</a></div><div class="ttdeci">void panel_iniciar(panel_fin_cb_t al_terminar)</div><div class="ttdoc">Configura pines, ADC, FIFO, DMA e interrupción.</div><div class="ttdef"><b>Definición</b> <a href="panel__adc_8c_source.html#l00180">panel_adc.c:180</a></div></div>
+<div class="ttc" id="apanel_8h_html_ae3cfd157af4ced3593e3074910ecb166"><div class="ttname"><a href="panel_8h.html#ae3cfd157af4ced3593e3074910ecb166">panel_errores</a></div><div class="ttdeci">uint32_t panel_errores(void)</div><div class="ttdef"><b>Definición</b> <a href="panel__adc_8c_source.html#l00249">panel_adc.c:249</a></div></div>
+<div class="ttc" id="apanel_8h_html_aff07cf2aff964303033b23fecad23662"><div class="ttname"><a href="panel_8h.html#aff07cf2aff964303033b23fecad23662">panel_ultima_muestra</a></div><div class="ttdeci">void panel_ultima_muestra(panel_muestra_t *m)</div><div class="ttdoc">Copia la última medida completa (con interrupciones deshabilitadas un instante).</div><div class="ttdef"><b>Definición</b> <a href="panel__adc_8c_source.html#l00238">panel_adc.c:238</a></div></div>
+<div class="ttc" id="apines_8h_html"><div class="ttname"><a href="pines_8h.html">pines.h</a></div><div class="ttdoc">Asignación de GPIO, para poder cambiar el cableado en un solo lugar.</div></div>
+<div class="ttc" id="apines_8h_html_a3f49c00bcf750ce646e8644afbc206cf"><div class="ttname"><a href="pines_8h.html#a3f49c00bcf750ce646e8644afbc206cf">PIN_TEST_CONTROL</a></div><div class="ttdeci">#define PIN_TEST_CONTROL</div><div class="ttdef"><b>Definición</b> <a href="pines_8h_source.html#l00037">pines.h:37</a></div></div>
+<div class="ttc" id="aservos__pca9685_8c_html_a205f592ccb07e8c580386f543b379598"><div class="ttname"><a href="servos__pca9685_8c.html#a205f592ccb07e8c580386f543b379598">servos_errores</a></div><div class="ttdeci">uint32_t servos_errores(void)</div><div class="ttdoc">Tramas I2C no reconocidas o perdidas desde el arranque (0 = bus sano).</div><div class="ttdef"><b>Definición</b> <a href="servos__pca9685_8c_source.html#l00466">servos_pca9685.c:466</a></div></div>
+<div class="ttc" id="aservos__pca9685_8c_html_a5fb4b67cba201ac616f930f3e44af11b"><div class="ttname"><a href="servos__pca9685_8c.html#a5fb4b67cba201ac616f930f3e44af11b">servos_fijar_osc</a></div><div class="ttdeci">void servos_fijar_osc(float osc_hz)</div><div class="ttdoc">Cambia el oscilador usado para convertir µs a pasos (comando osc).</div><div class="ttdef"><b>Definición</b> <a href="servos__pca9685_8c_source.html#l00457">servos_pca9685.c:457</a></div></div>
+<div class="ttc" id="aservos__pca9685_8c_html_aae97804edd1eb4364d123d32a53bb041"><div class="ttname"><a href="servos__pca9685_8c.html#aae97804edd1eb4364d123d32a53bb041">servos_escribir</a></div><div class="ttdeci">void servos_escribir(const float angulo_deg[SERVOS_N])</div><div class="ttdoc">Lleva cada servo hacia su ángulo pedido (con rampa) y envía la trama por DMA. Se llama una vez por pe...</div><div class="ttdef"><b>Definición</b> <a href="servos__pca9685_8c_source.html#l00195">servos_pca9685.c:195</a></div></div>
+<div class="ttc" id="aservos__pca9685_8c_html_af21ce373f0ada44542aa6cb6ce3d44ef"><div class="ttname"><a href="servos__pca9685_8c.html#af21ce373f0ada44542aa6cb6ce3d44ef">servos_angulo</a></div><div class="ttdeci">float servos_angulo(unsigned i)</div><div class="ttdef"><b>Definición</b> <a href="servos__pca9685_8c_source.html#l00463">servos_pca9685.c:463</a></div></div>
+<div class="ttc" id="aservos__pca9685_8h_html"><div class="ttname"><a href="servos__pca9685_8h.html">servos_pca9685.h</a></div><div class="ttdoc">Tres servomotores MG996R a través del driver PCA9685 por I2C (RF-03).</div></div>
+<div class="ttc" id="aservos__pca9685_8h_html_a343c78233bc7fd44e6a2f73f11a90aca"><div class="ttname"><a href="servos__pca9685_8h.html#a343c78233bc7fd44e6a2f73f11a90aca">SERVOS_N</a></div><div class="ttdeci">#define SERVOS_N</div><div class="ttdef"><b>Definición</b> <a href="servos__pca9685_8h_source.html#l00030">servos_pca9685.h:30</a></div></div>
+<div class="ttc" id="asisyphus_8c_html_a622cbd0ce02aa78c4e00ca491ce78fe4"><div class="ttname"><a href="sisyphus_8c.html#a622cbd0ce02aa78c4e00ca491ce78fe4">sisyphus_estado</a></div><div class="ttdeci">const sisyphus_estado_t * sisyphus_estado(void)</div><div class="ttdef"><b>Definición</b> <a href="sisyphus_8c_source.html#l00156">sisyphus.c:156</a></div></div>
+<div class="ttc" id="asisyphus_8c_html_af470c22f1523e32e3f4e57ed973f7ef6"><div class="ttname"><a href="sisyphus_8c.html#af470c22f1523e32e3f4e57ed973f7ef6">sisyphus_procesar</a></div><div class="ttdeci">void sisyphus_procesar(const panel_muestra_t *m, sisyphus_salida_t *salida)</div><div class="ttdoc">Un período de control. Se llama exactamente una vez cada 10 ms.</div><div class="ttdef"><b>Definición</b> <a href="sisyphus_8c_source.html#l00459">sisyphus.c:459</a></div></div>
+<div class="ttc" id="asisyphus_8c_html_afc3f76c4bbb57a4525b1416eae51bbd2"><div class="ttname"><a href="sisyphus_8c.html#afc3f76c4bbb57a4525b1416eae51bbd2">sisyphus_iniciar</a></div><div class="ttdeci">bool sisyphus_iniciar(const calibracion_t *cal)</div><div class="ttdoc">Inicia el núcleo con una calibración (la de la flash o la de config_control.h).</div><div class="ttdef"><b>Definición</b> <a href="sisyphus_8c_source.html#l00104">sisyphus.c:104</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html"><div class="ttname"><a href="structcalibracion__t.html">calibracion_t</a></div><div class="ttdef"><b>Definición</b> <a href="calibracion_8h_source.html#l00026">calibracion.h:26</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html_a426820afeb2c0c3e306f3cbe74fe0564"><div class="ttname"><a href="structcalibracion__t.html#a426820afeb2c0c3e306f3cbe74fe0564">calibracion_t::z_umbral</a></div><div class="ttdeci">uint16_t z_umbral</div><div class="ttdef"><b>Definición</b> <a href="calibracion_8h_source.html#l00038">calibracion.h:38</a></div></div>
+<div class="ttc" id="astructpanel__muestra__t_html"><div class="ttname"><a href="structpanel__muestra__t.html">panel_muestra_t</a></div><div class="ttdef"><b>Definición</b> <a href="panel_8h_source.html#l00027">panel.h:27</a></div></div>
+<div class="ttc" id="astructsisyphus__estado__t_html"><div class="ttname"><a href="structsisyphus__estado__t.html">sisyphus_estado_t</a></div><div class="ttdef"><b>Definición</b> <a href="sisyphus_8h_source.html#l00077">sisyphus.h:77</a></div></div>
+<div class="ttc" id="astructsisyphus__salida__t_html"><div class="ttname"><a href="structsisyphus__salida__t.html">sisyphus_salida_t</a></div><div class="ttdef"><b>Definición</b> <a href="sisyphus_8h_source.html#l00072">sisyphus.h:72</a></div></div>
+<div class="ttc" id="astructtel__tiempos__t_html"><div class="ttname"><a href="structtel__tiempos__t.html">tel_tiempos_t</a></div><div class="ttdef"><b>Definición</b> <a href="telemetria_8h_source.html#l00028">telemetria.h:28</a></div></div>
+<div class="ttc" id="astructtel__tiempos__t_html_a2af45b21dd004134615e71a9c45302ca"><div class="ttname"><a href="structtel__tiempos__t.html#a2af45b21dd004134615e71a9c45302ca">tel_tiempos_t::servo_deg</a></div><div class="ttdeci">float servo_deg[3]</div><div class="ttdef"><b>Definición</b> <a href="telemetria_8h_source.html#l00036">telemetria.h:36</a></div></div>
+<div class="ttc" id="astructtel__tiempos__t_html_a37e6cb61875c274b6a7d04ea42041ed8"><div class="ttname"><a href="structtel__tiempos__t.html#a37e6cb61875c274b6a7d04ea42041ed8">tel_tiempos_t::err_panel</a></div><div class="ttdeci">uint32_t err_panel</div><div class="ttdef"><b>Definición</b> <a href="telemetria_8h_source.html#l00033">telemetria.h:33</a></div></div>
+<div class="ttc" id="astructtel__tiempos__t_html_a68c80d535b544c756423aaf7df5cfc94"><div class="ttname"><a href="structtel__tiempos__t.html#a68c80d535b544c756423aaf7df5cfc94">tel_tiempos_t::t_ctrl_max_us</a></div><div class="ttdeci">uint32_t t_ctrl_max_us</div><div class="ttdef"><b>Definición</b> <a href="telemetria_8h_source.html#l00030">telemetria.h:30</a></div></div>
+<div class="ttc" id="astructtel__tiempos__t_html_a9609fd4a80d7e94a8ab7626c13e5aa1c"><div class="ttname"><a href="structtel__tiempos__t.html#a9609fd4a80d7e94a8ab7626c13e5aa1c">tel_tiempos_t::desbordes</a></div><div class="ttdeci">uint32_t desbordes</div><div class="ttdef"><b>Definición</b> <a href="telemetria_8h_source.html#l00032">telemetria.h:32</a></div></div>
+<div class="ttc" id="astructtel__tiempos__t_html_aacb42cd51ca57006668d053cc8c8895e"><div class="ttname"><a href="structtel__tiempos__t.html#aacb42cd51ca57006668d053cc8c8895e">tel_tiempos_t::err_servos</a></div><div class="ttdeci">uint32_t err_servos</div><div class="ttdef"><b>Definición</b> <a href="telemetria_8h_source.html#l00035">telemetria.h:35</a></div></div>
+<div class="ttc" id="astructtel__tiempos__t_html_ad4c9e10a9afed48a0c4a9bf2ecacfcf2"><div class="ttname"><a href="structtel__tiempos__t.html#ad4c9e10a9afed48a0c4a9bf2ecacfcf2">tel_tiempos_t::t_panel_us</a></div><div class="ttdeci">uint32_t t_panel_us</div><div class="ttdef"><b>Definición</b> <a href="telemetria_8h_source.html#l00031">telemetria.h:31</a></div></div>
+<div class="ttc" id="atarea__control_8c_html_a0951b0e19c645a42c24cbbb257074089"><div class="ttname"><a href="tarea__control_8c.html#a0951b0e19c645a42c24cbbb257074089">tarea_control_ciclos</a></div><div class="ttdeci">uint32_t tarea_control_ciclos(void)</div><div class="ttdoc">Ciclos de control completados (el lazo principal lo usa como &quot;latido&quot;).</div><div class="ttdef"><b>Definición</b> <a href="#l00074">tarea_control.c:74</a></div></div>
+<div class="ttc" id="atarea__control_8c_html_a0de1f63de7b7f42a81efd47f8d21c00b"><div class="ttname"><a href="tarea__control_8c.html#a0de1f63de7b7f42a81efd47f8d21c00b">tarea_control_iniciar</a></div><div class="ttdeci">bool tarea_control_iniciar(const calibracion_t *cal)</div><div class="ttdoc">Inicia el núcleo de control, el panel, la IRQ de software y el temporizador.</div><div class="ttdef"><b>Definición</b> <a href="#l00057">tarea_control.c:57</a></div></div>
+<div class="ttc" id="atarea__control_8c_html_a1b057a0abb7375f26991e4c8b845caef"><div class="ttname"><a href="tarea__control_8c.html#a1b057a0abb7375f26991e4c8b845caef">fin_adquisicion</a></div><div class="ttdeci">static void __not_in_flash_func fin_adquisicion(void)</div><div class="ttdef"><b>Definición</b> <a href="#l00027">tarea_control.c:27</a></div></div>
+<div class="ttc" id="atarea__control_8c_html_a645bef3d14d73544f54f8cf30d18b60f"><div class="ttname"><a href="tarea__control_8c.html#a645bef3d14d73544f54f8cf30d18b60f">inicio_periodo</a></div><div class="ttdeci">static void __not_in_flash_func inicio_periodo(void)</div><div class="ttdef"><b>Definición</b> <a href="#l00021">tarea_control.c:21</a></div></div>
+<div class="ttc" id="atarea__control_8c_html_a6742d47ba0675bb755edb96e705747f1"><div class="ttname"><a href="tarea__control_8c.html#a6742d47ba0675bb755edb96e705747f1">tarea_control_copiar</a></div><div class="ttdeci">void tarea_control_copiar(sisyphus_estado_t *e, tel_tiempos_t *t)</div><div class="ttdoc">Copia consistente del estado para la telemetría y reinicia el máximo de tiempo. Las interrupciones se...</div><div class="ttdef"><b>Definición</b> <a href="#l00083">tarea_control.c:83</a></div></div>
+<div class="ttc" id="atarea__control_8c_html_a76e8e7edc8ee53d407306fdef5ce37f7"><div class="ttname"><a href="tarea__control_8c.html#a76e8e7edc8ee53d407306fdef5ce37f7">s_t_max_us</a></div><div class="ttdeci">static volatile uint32_t s_t_max_us</div><div class="ttdef"><b>Definición</b> <a href="#l00018">tarea_control.c:18</a></div></div>
+<div class="ttc" id="atarea__control_8c_html_a96912a931717fadb3918016acd7fef15"><div class="ttname"><a href="tarea__control_8c.html#a96912a931717fadb3918016acd7fef15">s_ciclos</a></div><div class="ttdeci">static volatile uint32_t s_ciclos</div><div class="ttdef"><b>Definición</b> <a href="#l00017">tarea_control.c:17</a></div></div>
+<div class="ttc" id="atarea__control_8c_html_ae415c5438b36613274d663fe85b9fe34"><div class="ttname"><a href="tarea__control_8c.html#ae415c5438b36613274d663fe85b9fe34">s_irq_control</a></div><div class="ttdeci">static int s_irq_control</div><div class="ttdef"><b>Definición</b> <a href="#l00016">tarea_control.c:16</a></div></div>
+<div class="ttc" id="atarea__control_8c_html_af9ae55d8227fae9a40d384f72a1dc62e"><div class="ttname"><a href="tarea__control_8c.html#af9ae55d8227fae9a40d384f72a1dc62e">isr_control</a></div><div class="ttdeci">static void isr_control(void)</div><div class="ttdef"><b>Definición</b> <a href="#l00033">tarea_control.c:33</a></div></div>
+<div class="ttc" id="atarea__control_8h_html"><div class="ttname"><a href="tarea__control_8h.html">tarea_control.h</a></div><div class="ttdoc">Encadenamiento en tiempo real: temporizador -&gt; panel -&gt; ciclo de control -&gt; servos.</div></div>
+<div class="ttc" id="atemporizador_8c_html_a0b971e684abd1e1ecb925d982b85dca0"><div class="ttname"><a href="temporizador_8c.html#a0b971e684abd1e1ecb925d982b85dca0">temporizador_desbordes</a></div><div class="ttdeci">uint32_t temporizador_desbordes(void)</div><div class="ttdef"><b>Definición</b> <a href="temporizador_8c_source.html#l00087">temporizador.c:87</a></div></div>
+<div class="ttc" id="atemporizador_8c_html_aa133a17ccbb2afdcfa78669131863eb5"><div class="ttname"><a href="temporizador_8c.html#aa133a17ccbb2afdcfa78669131863eb5">temporizador_iniciar</a></div><div class="ttdeci">void temporizador_iniciar(uint32_t periodo_us, temporizador_cb_t al_vencer)</div><div class="ttdoc">Arranca la interrupción periódica.</div><div class="ttdef"><b>Definición</b> <a href="temporizador_8c_source.html#l00053">temporizador.c:53</a></div></div>
+<div class="ttc" id="atemporizador_8h_html"><div class="ttname"><a href="temporizador_8h.html">temporizador.h</a></div><div class="ttdoc">Interrupción periódica de hardware que fija el período de muestreo.</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_d422163b96683743ed3963d4aac17747.html">app</a></li><li class="navelem"><a href="tarea__control_8c.html">tarea_control.c</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

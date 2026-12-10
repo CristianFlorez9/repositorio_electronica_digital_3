@@ -1,0 +1,1738 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sisyphus: Referencia del archivo drivers/servos_pca9685.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sisyphus<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Balanceador de bola 3-RRS con panel resistivo - RP2040</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('servos__pca9685_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo servos_pca9685.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Implementación de los servos con el PCA9685 (ver <a class="el" href="servos__pca9685_8h.html" title="Tres servomotores MG996R a través del driver PCA9685 por I2C (RF-03).">servos_pca9685.h</a>).  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="servos__pca9685_8h_source.html">servos_pca9685.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="pines_8h_source.html">pines.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="config__control_8h_source.html">config_control.h</a>&quot;</code><br />
+<code>#include &quot;hardware/i2c.h&quot;</code><br />
+<code>#include &quot;hardware/dma.h&quot;</code><br />
+<code>#include &quot;hardware/gpio.h&quot;</code><br />
+<code>#include &quot;pico/time.h&quot;</code><br />
+<code>#include &quot;hardware/watchdog.h&quot;</code><br />
+<code>#include &quot;hardware/structs/systick.h&quot;</code><br />
+<code>#include &quot;hardware/sync.h&quot;</code><br />
+</div>
+<p><a href="servos__pca9685_8c_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+defines</h2></td></tr>
+<tr class="memitem:a1775115c39d6317f6cbb3b88ce6aa353" id="r_a1775115c39d6317f6cbb3b88ce6aa353"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a1775115c39d6317f6cbb3b88ce6aa353">I2C_PCA</a>&#160;&#160;&#160;i2c0</td></tr>
+<tr class="memitem:a01082c2505bcd579197cb2f1163c352c" id="r_a01082c2505bcd579197cb2f1163c352c"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a01082c2505bcd579197cb2f1163c352c">REG_MODE1</a>&#160;&#160;&#160;0x00u</td></tr>
+<tr class="memitem:a80d98ba6dfe312e7cdf817a10a9bfda3" id="r_a80d98ba6dfe312e7cdf817a10a9bfda3"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a80d98ba6dfe312e7cdf817a10a9bfda3">REG_MODE2</a>&#160;&#160;&#160;0x01u</td></tr>
+<tr class="memitem:a44757078205b23b1e1e47d0abe7c99e6" id="r_a44757078205b23b1e1e47d0abe7c99e6"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a44757078205b23b1e1e47d0abe7c99e6">REG_LED0_ON_L</a>&#160;&#160;&#160;0x06u</td></tr>
+<tr class="memitem:a007c6dafc0c0e0bbfc687db6cfd2a46f" id="r_a007c6dafc0c0e0bbfc687db6cfd2a46f"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a007c6dafc0c0e0bbfc687db6cfd2a46f">REG_PRE_SCALE</a>&#160;&#160;&#160;0xFEu</td></tr>
+<tr class="memitem:a6be97f8871ca031cba227dc927d2ad65" id="r_a6be97f8871ca031cba227dc927d2ad65"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a6be97f8871ca031cba227dc927d2ad65">MODE1_AI</a>&#160;&#160;&#160;0x20u</td></tr>
+<tr class="memitem:a98e1b3578737af52498b8db3be5efa13" id="r_a98e1b3578737af52498b8db3be5efa13"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a98e1b3578737af52498b8db3be5efa13">MODE1_SLEEP</a>&#160;&#160;&#160;0x10u</td></tr>
+<tr class="memitem:ac0b6fef9fdf05ea3379c7513c86ad06d" id="r_ac0b6fef9fdf05ea3379c7513c86ad06d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ac0b6fef9fdf05ea3379c7513c86ad06d">MODE2_OUTDRV</a>&#160;&#160;&#160;0x04u</td></tr>
+<tr class="memitem:ac9c968f07a885805e338b8715e424662" id="r_ac9c968f07a885805e338b8715e424662"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ac9c968f07a885805e338b8715e424662">ESPERA_I2C_US</a>&#160;&#160;&#160;5000u</td></tr>
+<tr class="memitem:a283cce480e1f1eac766247be13bc0a06" id="r_a283cce480e1f1eac766247be13bc0a06"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a283cce480e1f1eac766247be13bc0a06">N_TRAMA</a>&#160;&#160;&#160;(1u + 4u * <a class="el" href="servos__pca9685_8h.html#a343c78233bc7fd44e6a2f73f11a90aca">SERVOS_N</a>)</td></tr>
+<tr class="memitem:ae4fbac9956695b0089039160f0787bb0" id="r_ae4fbac9956695b0089039160f0787bb0"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ae4fbac9956695b0089039160f0787bb0">OFF_H_FULL_OFF</a>&#160;&#160;&#160;0x10u</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:a1d649b6994f0310304a389946693bc3d" id="r_a1d649b6994f0310304a389946693bc3d"><td class="memItemLeft">static uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#a1d649b6994f0310304a389946693bc3d">angulo_a_us</a> (float deg)</td></tr>
+<tr class="memitem:a49c7653657aa0e2f5a4f53134ca81dc4" id="r_a49c7653657aa0e2f5a4f53134ca81dc4"><td class="memItemLeft">static uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#a49c7653657aa0e2f5a4f53134ca81dc4">us_a_pasos</a> (uint16_t us)</td></tr>
+<tr class="memitem:a4b30c8fe34bfe501c68370bdf9148536" id="r_a4b30c8fe34bfe501c68370bdf9148536"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a4b30c8fe34bfe501c68370bdf9148536">armar_trama</a> (void)</td></tr>
+<tr class="memitem:af5afc4228cc4bd827970ba29f4b2f6d2" id="r_af5afc4228cc4bd827970ba29f4b2f6d2"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#af5afc4228cc4bd827970ba29f4b2f6d2">escribir_registros</a> (const uint8_t *datos, size_t n)</td></tr>
+<tr class="memitem:a283a0ed07e3a14246347cc44279f9776" id="r_a283a0ed07e3a14246347cc44279f9776"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a283a0ed07e3a14246347cc44279f9776">reiniciar_i2c</a> (void)</td></tr>
+<tr class="memdesc:a283a0ed07e3a14246347cc44279f9776"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reinicia el periférico I2C y libera el bus.  <br /></td></tr>
+<tr class="memitem:a1a220b98872454f35de3a428b87edbc0" id="r_a1a220b98872454f35de3a428b87edbc0"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1a220b98872454f35de3a428b87edbc0">servos_iniciar</a> (const float angulo_inicial_deg[<a class="el" href="servos__pca9685_8h.html#a343c78233bc7fd44e6a2f73f11a90aca">SERVOS_N</a>], float osc_hz)</td></tr>
+<tr class="memdesc:a1a220b98872454f35de3a428b87edbc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configura el I2C y el PCA9685 y deja cada servo en su ángulo inicial.  <br /></td></tr>
+<tr class="memitem:aae97804edd1eb4364d123d32a53bb041" id="r_aae97804edd1eb4364d123d32a53bb041"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aae97804edd1eb4364d123d32a53bb041">servos_escribir</a> (const float angulo_deg[<a class="el" href="servos__pca9685_8h.html#a343c78233bc7fd44e6a2f73f11a90aca">SERVOS_N</a>])</td></tr>
+<tr class="memdesc:aae97804edd1eb4364d123d32a53bb041"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lleva cada servo hacia su ángulo pedido (con rampa) y envía la trama por DMA. Se llama una vez por período de control; nunca espera al bus I2C.  <br /></td></tr>
+<tr class="memitem:a484ac06e403b13d3756fb398c35acc82" id="r_a484ac06e403b13d3756fb398c35acc82"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a484ac06e403b13d3756fb398c35acc82">servos_habilitar</a> (bool si)</td></tr>
+<tr class="memdesc:a484ac06e403b13d3756fb398c35acc82"><td class="mdescLeft">&#160;</td><td class="mdescRight">Activa o suelta los servos (comando <span class="tt">motores</span>). Al activarlos, el primer pulso lleva cada servo a su ángulo actual a la velocidad propia del servo: la rampa solo limita los movimientos siguientes.  <br /></td></tr>
+<tr class="memitem:a1276a3937aeee79fd5227b1db5e9b6b3" id="r_a1276a3937aeee79fd5227b1db5e9b6b3"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1276a3937aeee79fd5227b1db5e9b6b3">servos_habilitados</a> (void)</td></tr>
+<tr class="memitem:a804fc66befc36af1600f1e44dca432ff" id="r_a804fc66befc36af1600f1e44dca432ff"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a804fc66befc36af1600f1e44dca432ff">bb_soltar</a> (uint pin)</td></tr>
+<tr class="memitem:a4b18645e9a94240564dfd386acb6ec57" id="r_a4b18645e9a94240564dfd386acb6ec57"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a4b18645e9a94240564dfd386acb6ec57">bb_bajar</a> (uint pin)</td></tr>
+<tr class="memitem:add2a2705abd93c5bb4b3c51a81365d7c" id="r_add2a2705abd93c5bb4b3c51a81365d7c"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#add2a2705abd93c5bb4b3c51a81365d7c">bb_medio</a> (void)</td></tr>
+<tr class="memitem:acead6576784f6e962d14a4687ec7debb" id="r_acead6576784f6e962d14a4687ec7debb"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#acead6576784f6e962d14a4687ec7debb">bb_sondear</a> (uint sda, uint scl, uint8_t dir)</td></tr>
+<tr class="memitem:a837188bbc9a3d5523df90f840650481e" id="r_a837188bbc9a3d5523df90f840650481e"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a837188bbc9a3d5523df90f840650481e">servos_abort_fuente</a> (void)</td></tr>
+<tr class="memitem:aa6e8bcdbdc0f8cdd86b25b43a8b7fa44" id="r_aa6e8bcdbdc0f8cdd86b25b43a8b7fa44"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#aa6e8bcdbdc0f8cdd86b25b43a8b7fa44">servos_recuperaciones</a> (void)</td></tr>
+<tr class="memitem:a4f9ebf95d11d0fb18a8fc1bf4d8c11c5" id="r_a4f9ebf95d11d0fb18a8fc1bf4d8c11c5"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a4f9ebf95d11d0fb18a8fc1bf4d8c11c5">servos_responde_400k</a> (void)</td></tr>
+<tr class="memitem:a26cdb567b5fab0c993de543e1155fbba" id="r_a26cdb567b5fab0c993de543e1155fbba"><td class="memItemLeft">static uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a26cdb567b5fab0c993de543e1155fbba">medir_subida</a> (uint pin)</td></tr>
+<tr class="memitem:a81c6e6e55ec8b621a53292f33792f65f" id="r_a81c6e6e55ec8b621a53292f33792f65f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a81c6e6e55ec8b621a53292f33792f65f">servos_diag_bus</a> (uint32_t *subida_sda_ns, uint32_t *subida_scl_ns, bool *resp_10k)</td></tr>
+<tr class="memitem:a3871da6bfaeb96072c8972f36bb3d160" id="r_a3871da6bfaeb96072c8972f36bb3d160"><td class="memItemLeft">static uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a3871da6bfaeb96072c8972f36bb3d160">bb_escanear</a> (uint sda, uint scl)</td></tr>
+<tr class="memitem:a54ddc5773ef699a2aced0e095d49eb44" id="r_a54ddc5773ef699a2aced0e095d49eb44"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a54ddc5773ef699a2aced0e095d49eb44">servos_sondeo_software</a> (uint8_t *normal, uint8_t *cruzado)</td></tr>
+<tr class="memitem:a02b16d7945fdb58cb4b467cb0a29c9a1" id="r_a02b16d7945fdb58cb4b467cb0a29c9a1"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a02b16d7945fdb58cb4b467cb0a29c9a1">tomar_bus</a> (void)</td></tr>
+<tr class="memitem:ae9e4133b7417ee2e3f3d7f1657f39f0a" id="r_ae9e4133b7417ee2e3f3d7f1657f39f0a"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ae9e4133b7417ee2e3f3d7f1657f39f0a">configurar_pca</a> (void)</td></tr>
+<tr class="memitem:a61b027b36ec2dcbdc97baaaa674f5bbd" id="r_a61b027b36ec2dcbdc97baaaa674f5bbd"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#a61b027b36ec2dcbdc97baaaa674f5bbd">servos_escanear_i2c</a> (uint8_t *encontrados, unsigned max, bool *sda_alto, bool *scl_alto, uint32_t *duracion_us)</td></tr>
+<tr class="memdesc:a61b027b36ec2dcbdc97baaaa674f5bbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Diagnóstico: busca dispositivos en el bus I2C (direcciones 0x08 a 0x77). Solo desde el lazo principal; detiene las tramas del control mientras dura. Si encuentra el PCA9685, lo vuelve a configurar (por si no tenía alimentación al arrancar) y deja el bus listo para el control.  <br /></td></tr>
+<tr class="memitem:ac608dfaed640f85bbbdef2f284560b41" id="r_ac608dfaed640f85bbbdef2f284560b41"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac608dfaed640f85bbbdef2f284560b41">servos_vigilar</a> (void)</td></tr>
+<tr class="memdesc:ac608dfaed640f85bbbdef2f284560b41"><td class="mdescLeft">&#160;</td><td class="mdescRight">Llamar desde el lazo principal (no desde una interrupción): si las tramas llevan 10 ciclos (100 ms) sin salir, reinicia el periférico I2C y reconfigura el PCA9685. Los servos conservan su último pulso mientras tanto (el PCA9685 lo mantiene).  <br /></td></tr>
+<tr class="memitem:a9fe69249c856eab4eaa34149f69a5e54" id="r_a9fe69249c856eab4eaa34149f69a5e54"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9fe69249c856eab4eaa34149f69a5e54">servos_fijar_vel</a> (float deg_s)</td></tr>
+<tr class="memdesc:a9fe69249c856eab4eaa34149f69a5e54"><td class="mdescLeft">&#160;</td><td class="mdescRight">Velocidad máxima de la rampa, en grados de servo por segundo (comando <span class="tt">vel</span>).  <br /></td></tr>
+<tr class="memitem:ae9000637821afb3d9a1802db8bf39120" id="r_ae9000637821afb3d9a1802db8bf39120"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#ae9000637821afb3d9a1802db8bf39120">servos_vel</a> (void)</td></tr>
+<tr class="memitem:a5fb4b67cba201ac616f930f3e44af11b" id="r_a5fb4b67cba201ac616f930f3e44af11b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5fb4b67cba201ac616f930f3e44af11b">servos_fijar_osc</a> (float osc_hz)</td></tr>
+<tr class="memdesc:a5fb4b67cba201ac616f930f3e44af11b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cambia el oscilador usado para convertir µs a pasos (comando <span class="tt">osc</span>).  <br /></td></tr>
+<tr class="memitem:a0754dd408a9d33fd3149d664dce8aa9d" id="r_a0754dd408a9d33fd3149d664dce8aa9d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0754dd408a9d33fd3149d664dce8aa9d">servos_pullups_externas</a> (bool *sda, bool *scl)</td></tr>
+<tr class="memitem:af21ce373f0ada44542aa6cb6ce3d44ef" id="r_af21ce373f0ada44542aa6cb6ce3d44ef"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#af21ce373f0ada44542aa6cb6ce3d44ef">servos_angulo</a> (unsigned i)</td></tr>
+<tr class="memitem:a7889ea21912008be8b848d316ead803b" id="r_a7889ea21912008be8b848d316ead803b"><td class="memItemLeft">uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#a7889ea21912008be8b848d316ead803b">servos_pulso_us</a> (unsigned i)</td></tr>
+<tr class="memitem:a205f592ccb07e8c580386f543b379598" id="r_a205f592ccb07e8c580386f543b379598"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a205f592ccb07e8c580386f543b379598">servos_errores</a> (void)</td></tr>
+<tr class="memdesc:a205f592ccb07e8c580386f543b379598"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tramas I2C no reconocidas o perdidas desde el arranque (0 = bus sano).  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a981a05729afd9c723e83b967c7fd5844" id="r_a981a05729afd9c723e83b967c7fd5844"><td class="memItemLeft">static float&#160;</td><td class="memItemRight"><a class="el" href="#a981a05729afd9c723e83b967c7fd5844">s_angulo</a> [<a class="el" href="servos__pca9685_8h.html#a343c78233bc7fd44e6a2f73f11a90aca">SERVOS_N</a>]</td></tr>
+<tr class="memitem:a489743feee94d6d5783f838b053cbdf0" id="r_a489743feee94d6d5783f838b053cbdf0"><td class="memItemLeft">static uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#a489743feee94d6d5783f838b053cbdf0">s_pulso_us</a> [<a class="el" href="servos__pca9685_8h.html#a343c78233bc7fd44e6a2f73f11a90aca">SERVOS_N</a>]</td></tr>
+<tr class="memitem:a4c7203587eab51ed5673e17f5fd2897f" id="r_a4c7203587eab51ed5673e17f5fd2897f"><td class="memItemLeft">static uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#a4c7203587eab51ed5673e17f5fd2897f">s_trama</a> [<a class="el" href="#a283cce480e1f1eac766247be13bc0a06">N_TRAMA</a>]</td></tr>
+<tr class="memitem:ace69b1a0dedf8b61b24572b3824f0c29" id="r_ace69b1a0dedf8b61b24572b3824f0c29"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="#ace69b1a0dedf8b61b24572b3824f0c29">s_dma</a> = -1</td></tr>
+<tr class="memitem:ab43adf700cf35f70a3b33e0e3db3767a" id="r_ab43adf700cf35f70a3b33e0e3db3767a"><td class="memItemLeft">static uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#ab43adf700cf35f70a3b33e0e3db3767a">s_prescale</a></td></tr>
+<tr class="memitem:ae29e3e0fc9e31f6efea70446c711226f" id="r_ae29e3e0fc9e31f6efea70446c711226f"><td class="memItemLeft">static volatile float&#160;</td><td class="memItemRight"><a class="el" href="#ae29e3e0fc9e31f6efea70446c711226f">s_osc_hz</a></td></tr>
+<tr class="memitem:a39fa594fdd4160de4a6e98ab7dbe7262" id="r_a39fa594fdd4160de4a6e98ab7dbe7262"><td class="memItemLeft">static volatile uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a39fa594fdd4160de4a6e98ab7dbe7262">s_errores</a></td></tr>
+<tr class="memitem:acf13f5e9bcf1fa78163d0a3e41090a8f" id="r_acf13f5e9bcf1fa78163d0a3e41090a8f"><td class="memItemLeft">static volatile bool&#160;</td><td class="memItemRight"><a class="el" href="#acf13f5e9bcf1fa78163d0a3e41090a8f">s_habilitados</a></td></tr>
+<tr class="memitem:af735d3fd371a476d588a6e6efd3678cb" id="r_af735d3fd371a476d588a6e6efd3678cb"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#af735d3fd371a476d588a6e6efd3678cb">s_pullup_ext_sda</a></td></tr>
+<tr class="memitem:a6b0e39471f3e7797a902f037013e7363" id="r_a6b0e39471f3e7797a902f037013e7363"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a6b0e39471f3e7797a902f037013e7363">s_pullup_ext_scl</a></td></tr>
+<tr class="memitem:ad6049de718a546d4e833632ec5349bbb" id="r_ad6049de718a546d4e833632ec5349bbb"><td class="memItemLeft">static volatile bool&#160;</td><td class="memItemRight"><a class="el" href="#ad6049de718a546d4e833632ec5349bbb">s_bus_pausado</a></td></tr>
+<tr class="memitem:ab77940d6f0038b84ce9703b569ec999b" id="r_ab77940d6f0038b84ce9703b569ec999b"><td class="memItemLeft">static volatile uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#ab77940d6f0038b84ce9703b569ec999b">s_abort_op</a></td></tr>
+<tr class="memitem:a1e6f7ac53c8bf7920d656da6b95104c1" id="r_a1e6f7ac53c8bf7920d656da6b95104c1"><td class="memItemLeft">static volatile uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a1e6f7ac53c8bf7920d656da6b95104c1">s_atascos</a></td></tr>
+<tr class="memitem:afcb6164d993e75ac6fad7675f43e1835" id="r_afcb6164d993e75ac6fad7675f43e1835"><td class="memItemLeft">static uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#afcb6164d993e75ac6fad7675f43e1835">s_recuperaciones</a></td></tr>
+<tr class="memitem:a8a1486af0ecb52667f58a2d8dfe0ea19" id="r_a8a1486af0ecb52667f58a2d8dfe0ea19"><td class="memItemLeft">static volatile float&#160;</td><td class="memItemRight"><a class="el" href="#a8a1486af0ecb52667f58a2d8dfe0ea19">s_paso_max_deg</a> = <a class="el" href="config__control_8h.html#aabae8f1d019e479884e1e0fb74dbc07e">SERVO_VEL_MAX_DEG_S</a> / (float)<a class="el" href="config__control_8h.html#a6c5c5dde4014c9f962bca1c3555b4a3a">CTRL_FRECUENCIA_HZ</a></td></tr>
+<tr class="memitem:a368b351ffb70af90869f38cff342d633" id="r_a368b351ffb70af90869f38cff342d633"><td class="memItemLeft">static uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a368b351ffb70af90869f38cff342d633">s_bb_normal</a></td></tr>
+<tr class="memitem:a76af4740251bbf75a1ca2bf5e73c73e8" id="r_a76af4740251bbf75a1ca2bf5e73c73e8"><td class="memItemLeft">static uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a76af4740251bbf75a1ca2bf5e73c73e8">s_bb_cruzado</a></td></tr>
+<tr class="memitem:a15f355c4125304cd23e3cc41cc457c9f" id="r_a15f355c4125304cd23e3cc41cc457c9f"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a15f355c4125304cd23e3cc41cc457c9f">s_resp_400k</a></td></tr>
+<tr class="memitem:a939b49ba252d2341303b377a44341db9" id="r_a939b49ba252d2341303b377a44341db9"><td class="memItemLeft">static uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a939b49ba252d2341303b377a44341db9">s_subida_sda</a></td></tr>
+<tr class="memitem:ace03ce1d3d2c6497b43d2f1dabc887ba" id="r_ace03ce1d3d2c6497b43d2f1dabc887ba"><td class="memItemLeft">static uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#ace03ce1d3d2c6497b43d2f1dabc887ba">s_subida_scl</a></td></tr>
+<tr class="memitem:a387c490be4b8bba57f397895cac06607" id="r_a387c490be4b8bba57f397895cac06607"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a387c490be4b8bba57f397895cac06607">s_resp_10k</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Implementación de los servos con el PCA9685 (ver <a class="el" href="servos__pca9685_8h.html" title="Tres servomotores MG996R a través del driver PCA9685 por I2C (RF-03).">servos_pca9685.h</a>). </p>
+<p>Registros del PCA9685 usados:</p><ul>
+<li>MODE1 (0x00): SLEEP (bit 4) para poder escribir el prescaler; AI (bit 5) autoincremento.</li>
+<li>MODE2 (0x01): OUTDRV (bit 2) salidas push-pull; OCH (bit 3) = 0, cambio en el STOP.</li>
+<li>LEDn_ON_L/H, LEDn_OFF_L/H (0x06 + 4·n): el pulso empieza en ON y termina en OFF. Aquí ON = 0 y OFF = ancho en pasos.</li>
+<li>PRE_SCALE (0xFE): f = osc / (4096 · (PRE_SCALE + 1)).</li>
+</ul>
+<p>Registros del I2C del RP2040 usados en operación:</p><ul>
+<li>IC_DATA_CMD: cada palabra de 16 bits lleva el byte y, en el último, el bit STOP.</li>
+<li>IC_RAW_INTR_STAT.TX_ABRT: el dispositivo no respondió; se limpia leyendo IC_CLR_TX_ABRT.</li>
+<li>IC_DMA_CR.TDMAE: lo habilita i2c_init; el DREQ de TX pide datos cuando hay espacio. </li>
+</ul>
+
+<p class="definition">Definición en el archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Documentación de «define»</h2>
+<a id="ac9c968f07a885805e338b8715e424662" name="ac9c968f07a885805e338b8715e424662"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9c968f07a885805e338b8715e424662">&#9670;&#160;</a></span>ESPERA_I2C_US</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ESPERA_I2C_US&#160;&#160;&#160;5000u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00037">37</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a1775115c39d6317f6cbb3b88ce6aa353" name="a1775115c39d6317f6cbb3b88ce6aa353"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1775115c39d6317f6cbb3b88ce6aa353">&#9670;&#160;</a></span>I2C_PCA</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define I2C_PCA&#160;&#160;&#160;i2c0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00029">29</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a6be97f8871ca031cba227dc927d2ad65" name="a6be97f8871ca031cba227dc927d2ad65"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6be97f8871ca031cba227dc927d2ad65">&#9670;&#160;</a></span>MODE1_AI</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MODE1_AI&#160;&#160;&#160;0x20u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00034">34</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a98e1b3578737af52498b8db3be5efa13" name="a98e1b3578737af52498b8db3be5efa13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98e1b3578737af52498b8db3be5efa13">&#9670;&#160;</a></span>MODE1_SLEEP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MODE1_SLEEP&#160;&#160;&#160;0x10u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00035">35</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="ac0b6fef9fdf05ea3379c7513c86ad06d" name="ac0b6fef9fdf05ea3379c7513c86ad06d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac0b6fef9fdf05ea3379c7513c86ad06d">&#9670;&#160;</a></span>MODE2_OUTDRV</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MODE2_OUTDRV&#160;&#160;&#160;0x04u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00036">36</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a283cce480e1f1eac766247be13bc0a06" name="a283cce480e1f1eac766247be13bc0a06"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a283cce480e1f1eac766247be13bc0a06">&#9670;&#160;</a></span>N_TRAMA</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define N_TRAMA&#160;&#160;&#160;(1u + 4u * <a class="el" href="servos__pca9685_8h.html#a343c78233bc7fd44e6a2f73f11a90aca">SERVOS_N</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00039">39</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="ae4fbac9956695b0089039160f0787bb0" name="ae4fbac9956695b0089039160f0787bb0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4fbac9956695b0089039160f0787bb0">&#9670;&#160;</a></span>OFF_H_FULL_OFF</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define OFF_H_FULL_OFF&#160;&#160;&#160;0x10u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>bit 4 de LEDn_OFF_H: salida siempre en bajo </p>
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00056">56</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a44757078205b23b1e1e47d0abe7c99e6" name="a44757078205b23b1e1e47d0abe7c99e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44757078205b23b1e1e47d0abe7c99e6">&#9670;&#160;</a></span>REG_LED0_ON_L</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define REG_LED0_ON_L&#160;&#160;&#160;0x06u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00032">32</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a01082c2505bcd579197cb2f1163c352c" name="a01082c2505bcd579197cb2f1163c352c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01082c2505bcd579197cb2f1163c352c">&#9670;&#160;</a></span>REG_MODE1</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define REG_MODE1&#160;&#160;&#160;0x00u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00030">30</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a80d98ba6dfe312e7cdf817a10a9bfda3" name="a80d98ba6dfe312e7cdf817a10a9bfda3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a80d98ba6dfe312e7cdf817a10a9bfda3">&#9670;&#160;</a></span>REG_MODE2</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define REG_MODE2&#160;&#160;&#160;0x01u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00031">31</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a007c6dafc0c0e0bbfc687db6cfd2a46f" name="a007c6dafc0c0e0bbfc687db6cfd2a46f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a007c6dafc0c0e0bbfc687db6cfd2a46f">&#9670;&#160;</a></span>REG_PRE_SCALE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define REG_PRE_SCALE&#160;&#160;&#160;0xFEu</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00033">33</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="a1d649b6994f0310304a389946693bc3d" name="a1d649b6994f0310304a389946693bc3d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d649b6994f0310304a389946693bc3d">&#9670;&#160;</a></span>angulo_a_us()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t angulo_a_us </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>deg</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00059">59</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a4b30c8fe34bfe501c68370bdf9148536" name="a4b30c8fe34bfe501c68370bdf9148536"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b30c8fe34bfe501c68370bdf9148536">&#9670;&#160;</a></span>armar_trama()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void armar_trama </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Llena la trama: registro de inicio y los 4 bytes de cada canal; STOP en el último. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00076">76</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a4b18645e9a94240564dfd386acb6ec57" name="a4b18645e9a94240564dfd386acb6ec57"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b18645e9a94240564dfd386acb6ec57">&#9670;&#160;</a></span>bb_bajar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void bb_bajar </td>
+          <td>(</td>
+          <td class="paramtype">uint</td>          <td class="paramname"><span class="paramname"><em>pin</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00240">240</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a3871da6bfaeb96072c8972f36bb3d160" name="a3871da6bfaeb96072c8972f36bb3d160"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3871da6bfaeb96072c8972f36bb3d160">&#9670;&#160;</a></span>bb_escanear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t bb_escanear </td>
+          <td>(</td>
+          <td class="paramtype">uint</td>          <td class="paramname"><span class="paramname"><em>sda</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint</td>          <td class="paramname"><span class="paramname"><em>scl</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00300">300</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="add2a2705abd93c5bb4b3c51a81365d7c" name="add2a2705abd93c5bb4b3c51a81365d7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add2a2705abd93c5bb4b3c51a81365d7c">&#9670;&#160;</a></span>bb_medio()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void bb_medio </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00241">241</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a804fc66befc36af1600f1e44dca432ff" name="a804fc66befc36af1600f1e44dca432ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a804fc66befc36af1600f1e44dca432ff">&#9670;&#160;</a></span>bb_soltar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void bb_soltar </td>
+          <td>(</td>
+          <td class="paramtype">uint</td>          <td class="paramname"><span class="paramname"><em>pin</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00239">239</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="acead6576784f6e962d14a4687ec7debb" name="acead6576784f6e962d14a4687ec7debb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acead6576784f6e962d14a4687ec7debb">&#9670;&#160;</a></span>bb_sondear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool bb_sondear </td>
+          <td>(</td>
+          <td class="paramtype">uint</td>          <td class="paramname"><span class="paramname"><em>sda</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint</td>          <td class="paramname"><span class="paramname"><em>scl</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>dir</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>¿Responde (ACK) la dirección <span class="tt">dir</span> con SDA en <span class="tt">sda</span> y SCL en <span class="tt">scl</span>? </p>
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00244">244</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="ae9e4133b7417ee2e3f3d7f1657f39f0a" name="ae9e4133b7417ee2e3f3d7f1657f39f0a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9e4133b7417ee2e3f3d7f1657f39f0a">&#9670;&#160;</a></span>configurar_pca()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool configurar_pca </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Configura el PCA9685 (dormir, prescaler, MODE2, canales, despertar). Con espera. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00328">328</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="af5afc4228cc4bd827970ba29f4b2f6d2" name="af5afc4228cc4bd827970ba29f4b2f6d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5afc4228cc4bd827970ba29f4b2f6d2">&#9670;&#160;</a></span>escribir_registros()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool escribir_registros </td>
+          <td>(</td>
+          <td class="paramtype">const uint8_t *</td>          <td class="paramname"><span class="paramname"><em>datos</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Escritura con espera (solo al arrancar, antes de que corra el control). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00095">95</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a26cdb567b5fab0c993de543e1155fbba" name="a26cdb567b5fab0c993de543e1155fbba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26cdb567b5fab0c993de543e1155fbba">&#9670;&#160;</a></span>medir_subida()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t medir_subida </td>
+          <td>(</td>
+          <td class="paramtype">uint</td>          <td class="paramname"><span class="paramname"><em>pin</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Tiempo de subida de una línea (0 -&gt; 1 por las pull-ups), en ciclos de 125 MHz (8 ns). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00269">269</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a283a0ed07e3a14246347cc44279f9776" name="a283a0ed07e3a14246347cc44279f9776"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a283a0ed07e3a14246347cc44279f9776">&#9670;&#160;</a></span>reiniciar_i2c()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void reiniciar_i2c </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reinicia el periférico I2C y libera el bus. </p>
+<p>Comprobado en el montaje: si el periférico se habilita mientras las líneas todavía están en 0 (al encender, los pads arrancan con pull-down y las pull-ups del módulo tardan ≈ 2,5 µs en subir con este cableado), el controlador cree que el bus está ocupado y nunca genera el START: los datos se quedan en su FIFO sin ACK ni NACK. Por eso primero se suben las líneas como GPIO, se libera el bus si un esclavo quedó a medias (hasta 9 pulsos de SCL y un STOP) y solo entonces se habilita el periférico. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00111">111</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a837188bbc9a3d5523df90f840650481e" name="a837188bbc9a3d5523df90f840650481e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a837188bbc9a3d5523df90f840650481e">&#9670;&#160;</a></span>servos_abort_fuente()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t servos_abort_fuente </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00263">263</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="af21ce373f0ada44542aa6cb6ce3d44ef" name="af21ce373f0ada44542aa6cb6ce3d44ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af21ce373f0ada44542aa6cb6ce3d44ef">&#9670;&#160;</a></span>servos_angulo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float servos_angulo </td>
+          <td>(</td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00463">463</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a81c6e6e55ec8b621a53292f33792f65f" name="a81c6e6e55ec8b621a53292f33792f65f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a81c6e6e55ec8b621a53292f33792f65f">&#9670;&#160;</a></span>servos_diag_bus()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void servos_diag_bus </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t *</td>          <td class="paramname"><span class="paramname"><em>subida_sda_ns</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t *</td>          <td class="paramname"><span class="paramname"><em>subida_scl_ns</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool *</td>          <td class="paramname"><span class="paramname"><em>resp_10k</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00293">293</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a205f592ccb07e8c580386f543b379598" name="a205f592ccb07e8c580386f543b379598"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a205f592ccb07e8c580386f543b379598">&#9670;&#160;</a></span>servos_errores()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t servos_errores </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tramas I2C no reconocidas o perdidas desde el arranque (0 = bus sano). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00466">466</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a61b027b36ec2dcbdc97baaaa674f5bbd" name="a61b027b36ec2dcbdc97baaaa674f5bbd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61b027b36ec2dcbdc97baaaa674f5bbd">&#9670;&#160;</a></span>servos_escanear_i2c()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned servos_escanear_i2c </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t *</td>          <td class="paramname"><span class="paramname"><em>encontrados</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>max</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool *</td>          <td class="paramname"><span class="paramname"><em>sda_alto</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool *</td>          <td class="paramname"><span class="paramname"><em>scl_alto</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t *</td>          <td class="paramname"><span class="paramname"><em>duracion_us</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Diagnóstico: busca dispositivos en el bus I2C (direcciones 0x08 a 0x77). Solo desde el lazo principal; detiene las tramas del control mientras dura. Si encuentra el PCA9685, lo vuelve a configurar (por si no tenía alimentación al arrancar) y deja el bus listo para el control. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">encontrados</td><td>direcciones que respondieron </td></tr>
+    <tr><td class="paramname">max</td><td>tamaño del arreglo </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>cantidad de direcciones que respondieron </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00354">354</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="aae97804edd1eb4364d123d32a53bb041" name="aae97804edd1eb4364d123d32a53bb041"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae97804edd1eb4364d123d32a53bb041">&#9670;&#160;</a></span>servos_escribir()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void servos_escribir </td>
+          <td>(</td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>angulo_deg</em></span>[SERVOS_N]</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Lleva cada servo hacia su ángulo pedido (con rampa) y envía la trama por DMA. Se llama una vez por período de control; nunca espera al bus I2C. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">angulo_deg</td><td>ángulo absoluto pedido a cada servo (0..180°) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00195">195</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a5fb4b67cba201ac616f930f3e44af11b" name="a5fb4b67cba201ac616f930f3e44af11b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5fb4b67cba201ac616f930f3e44af11b">&#9670;&#160;</a></span>servos_fijar_osc()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void servos_fijar_osc </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>osc_hz</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cambia el oscilador usado para convertir µs a pasos (comando <span class="tt">osc</span>). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00457">457</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a9fe69249c856eab4eaa34149f69a5e54" name="a9fe69249c856eab4eaa34149f69a5e54"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9fe69249c856eab4eaa34149f69a5e54">&#9670;&#160;</a></span>servos_fijar_vel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void servos_fijar_vel </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>deg_s</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Velocidad máxima de la rampa, en grados de servo por segundo (comando <span class="tt">vel</span>). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00447">447</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a1276a3937aeee79fd5227b1db5e9b6b3" name="a1276a3937aeee79fd5227b1db5e9b6b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1276a3937aeee79fd5227b1db5e9b6b3">&#9670;&#160;</a></span>servos_habilitados()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool servos_habilitados </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00235">235</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a484ac06e403b13d3756fb398c35acc82" name="a484ac06e403b13d3756fb398c35acc82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a484ac06e403b13d3756fb398c35acc82">&#9670;&#160;</a></span>servos_habilitar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void servos_habilitar </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>si</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Activa o suelta los servos (comando <span class="tt">motores</span>). Al activarlos, el primer pulso lleva cada servo a su ángulo actual a la velocidad propia del servo: la rampa solo limita los movimientos siguientes. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00230">230</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a1a220b98872454f35de3a428b87edbc0" name="a1a220b98872454f35de3a428b87edbc0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a220b98872454f35de3a428b87edbc0">&#9670;&#160;</a></span>servos_iniciar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool servos_iniciar </td>
+          <td>(</td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>angulo_inicial_deg</em></span>[SERVOS_N], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>osc_hz</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Configura el I2C y el PCA9685 y deja cada servo en su ángulo inicial. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">angulo_inicial_deg</td><td>ángulo de cada servo con la plataforma plana (neutros) </td></tr>
+    <tr><td class="paramname">osc_hz</td><td>frecuencia real del oscilador del PCA9685 (calibración) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>false si el PCA9685 no responde en el bus I2C </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00141">141</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a0754dd408a9d33fd3149d664dce8aa9d" name="a0754dd408a9d33fd3149d664dce8aa9d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0754dd408a9d33fd3149d664dce8aa9d">&#9670;&#160;</a></span>servos_pullups_externas()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void servos_pullups_externas </td>
+          <td>(</td>
+          <td class="paramtype">bool *</td>          <td class="paramname"><span class="paramname"><em>sda</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool *</td>          <td class="paramname"><span class="paramname"><em>scl</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00462">462</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a7889ea21912008be8b848d316ead803b" name="a7889ea21912008be8b848d316ead803b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7889ea21912008be8b848d316ead803b">&#9670;&#160;</a></span>servos_pulso_us()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t servos_pulso_us </td>
+          <td>(</td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00464">464</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="aa6e8bcdbdc0f8cdd86b25b43a8b7fa44" name="aa6e8bcdbdc0f8cdd86b25b43a8b7fa44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6e8bcdbdc0f8cdd86b25b43a8b7fa44">&#9670;&#160;</a></span>servos_recuperaciones()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t servos_recuperaciones </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00264">264</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a4f9ebf95d11d0fb18a8fc1bf4d8c11c5" name="a4f9ebf95d11d0fb18a8fc1bf4d8c11c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f9ebf95d11d0fb18a8fc1bf4d8c11c5">&#9670;&#160;</a></span>servos_responde_400k()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool servos_responde_400k </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>primera dirección que respondió (0 = ninguna) </p>
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00266">266</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a54ddc5773ef699a2aced0e095d49eb44" name="a54ddc5773ef699a2aced0e095d49eb44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a54ddc5773ef699a2aced0e095d49eb44">&#9670;&#160;</a></span>servos_sondeo_software()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void servos_sondeo_software </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t *</td>          <td class="paramname"><span class="paramname"><em>normal</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t *</td>          <td class="paramname"><span class="paramname"><em>cruzado</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00309">309</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="ae9000637821afb3d9a1802db8bf39120" name="ae9000637821afb3d9a1802db8bf39120"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9000637821afb3d9a1802db8bf39120">&#9670;&#160;</a></span>servos_vel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float servos_vel </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00454">454</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="ac608dfaed640f85bbbdef2f284560b41" name="ac608dfaed640f85bbbdef2f284560b41"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac608dfaed640f85bbbdef2f284560b41">&#9670;&#160;</a></span>servos_vigilar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void servos_vigilar </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Llamar desde el lazo principal (no desde una interrupción): si las tramas llevan 10 ciclos (100 ms) sin salir, reinicia el periférico I2C y reconfigura el PCA9685. Los servos conservan su último pulso mientras tanto (el PCA9685 lo mantiene). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00432">432</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a02b16d7945fdb58cb4b467cb0a29c9a1" name="a02b16d7945fdb58cb4b467cb0a29c9a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a02b16d7945fdb58cb4b467cb0a29c9a1">&#9670;&#160;</a></span>tomar_bus()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tomar_bus </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Espera a que la última trama del control termine de salir y le quita el bus. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00316">316</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a49c7653657aa0e2f5a4f53134ca81dc4" name="a49c7653657aa0e2f5a4f53134ca81dc4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49c7653657aa0e2f5a4f53134ca81dc4">&#9670;&#160;</a></span>us_a_pasos()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t us_a_pasos </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>us</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>µs -&gt; pasos del contador de 12 bits, con la frecuencia real del oscilador. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00068">68</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentación de variables</h2>
+<a id="ab77940d6f0038b84ce9703b569ec999b" name="ab77940d6f0038b84ce9703b569ec999b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab77940d6f0038b84ce9703b569ec999b">&#9670;&#160;</a></span>s_abort_op</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint32_t s_abort_op</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>TX_ABRT_SOURCE de la última trama fallida </p>
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00051">51</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a981a05729afd9c723e83b967c7fd5844" name="a981a05729afd9c723e83b967c7fd5844"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a981a05729afd9c723e83b967c7fd5844">&#9670;&#160;</a></span>s_angulo</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float s_angulo[<a class="el" href="servos__pca9685_8h.html#a343c78233bc7fd44e6a2f73f11a90aca">SERVOS_N</a>]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>ángulo actual (tras la rampa) </p>
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00041">41</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a1e6f7ac53c8bf7920d656da6b95104c1" name="a1e6f7ac53c8bf7920d656da6b95104c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e6f7ac53c8bf7920d656da6b95104c1">&#9670;&#160;</a></span>s_atascos</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint32_t s_atascos</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>ciclos seguidos con la trama anterior sin salir </p>
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00052">52</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a76af4740251bbf75a1ca2bf5e73c73e8" name="a76af4740251bbf75a1ca2bf5e73c73e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a76af4740251bbf75a1ca2bf5e73c73e8">&#9670;&#160;</a></span>s_bb_cruzado</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t s_bb_cruzado</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00260">260</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a368b351ffb70af90869f38cff342d633" name="a368b351ffb70af90869f38cff342d633"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a368b351ffb70af90869f38cff342d633">&#9670;&#160;</a></span>s_bb_normal</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t s_bb_normal</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00260">260</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="ad6049de718a546d4e833632ec5349bbb" name="ad6049de718a546d4e833632ec5349bbb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6049de718a546d4e833632ec5349bbb">&#9670;&#160;</a></span>s_bus_pausado</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile bool s_bus_pausado</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00050">50</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="ace69b1a0dedf8b61b24572b3824f0c29" name="ace69b1a0dedf8b61b24572b3824f0c29"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace69b1a0dedf8b61b24572b3824f0c29">&#9670;&#160;</a></span>s_dma</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int s_dma = -1</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00044">44</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a39fa594fdd4160de4a6e98ab7dbe7262" name="a39fa594fdd4160de4a6e98ab7dbe7262"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a39fa594fdd4160de4a6e98ab7dbe7262">&#9670;&#160;</a></span>s_errores</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint32_t s_errores</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00047">47</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="acf13f5e9bcf1fa78163d0a3e41090a8f" name="acf13f5e9bcf1fa78163d0a3e41090a8f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf13f5e9bcf1fa78163d0a3e41090a8f">&#9670;&#160;</a></span>s_habilitados</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile bool s_habilitados</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>false: canales en FULL OFF (servos sueltos) </p>
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00048">48</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="ae29e3e0fc9e31f6efea70446c711226f" name="ae29e3e0fc9e31f6efea70446c711226f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae29e3e0fc9e31f6efea70446c711226f">&#9670;&#160;</a></span>s_osc_hz</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile float s_osc_hz</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00046">46</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a8a1486af0ecb52667f58a2d8dfe0ea19" name="a8a1486af0ecb52667f58a2d8dfe0ea19"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a1486af0ecb52667f58a2d8dfe0ea19">&#9670;&#160;</a></span>s_paso_max_deg</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile float s_paso_max_deg = <a class="el" href="config__control_8h.html#aabae8f1d019e479884e1e0fb74dbc07e">SERVO_VEL_MAX_DEG_S</a> / (float)<a class="el" href="config__control_8h.html#a6c5c5dde4014c9f962bca1c3555b4a3a">CTRL_FRECUENCIA_HZ</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00054">54</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="ab43adf700cf35f70a3b33e0e3db3767a" name="ab43adf700cf35f70a3b33e0e3db3767a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab43adf700cf35f70a3b33e0e3db3767a">&#9670;&#160;</a></span>s_prescale</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t s_prescale</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00045">45</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a6b0e39471f3e7797a902f037013e7363" name="a6b0e39471f3e7797a902f037013e7363"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b0e39471f3e7797a902f037013e7363">&#9670;&#160;</a></span>s_pullup_ext_scl</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool s_pullup_ext_scl</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>último <span class="tt">i2c</span> </p>
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00049">49</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="af735d3fd371a476d588a6e6efd3678cb" name="af735d3fd371a476d588a6e6efd3678cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af735d3fd371a476d588a6e6efd3678cb">&#9670;&#160;</a></span>s_pullup_ext_sda</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool s_pullup_ext_sda</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00049">49</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a489743feee94d6d5783f838b053cbdf0" name="a489743feee94d6d5783f838b053cbdf0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a489743feee94d6d5783f838b053cbdf0">&#9670;&#160;</a></span>s_pulso_us</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t s_pulso_us[<a class="el" href="servos__pca9685_8h.html#a343c78233bc7fd44e6a2f73f11a90aca">SERVOS_N</a>]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00042">42</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="afcb6164d993e75ac6fad7675f43e1835" name="afcb6164d993e75ac6fad7675f43e1835"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afcb6164d993e75ac6fad7675f43e1835">&#9670;&#160;</a></span>s_recuperaciones</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t s_recuperaciones</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>reinicios del periférico I2C por atasco true: el control no usa el I2C (diagnóstico) </p>
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00053">53</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a387c490be4b8bba57f397895cac06607" name="a387c490be4b8bba57f397895cac06607"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a387c490be4b8bba57f397895cac06607">&#9670;&#160;</a></span>s_resp_10k</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool s_resp_10k</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00291">291</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a15f355c4125304cd23e3cc41cc457c9f" name="a15f355c4125304cd23e3cc41cc457c9f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15f355c4125304cd23e3cc41cc457c9f">&#9670;&#160;</a></span>s_resp_400k</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool s_resp_400k</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>0x40 respondió por hardware a 400 kHz </p>
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00261">261</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="ace03ce1d3d2c6497b43d2f1dabc887ba" name="ace03ce1d3d2c6497b43d2f1dabc887ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace03ce1d3d2c6497b43d2f1dabc887ba">&#9670;&#160;</a></span>s_subida_scl</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t s_subida_scl</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>ciclos de 8 ns </p>
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00290">290</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a939b49ba252d2341303b377a44341db9" name="a939b49ba252d2341303b377a44341db9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a939b49ba252d2341303b377a44341db9">&#9670;&#160;</a></span>s_subida_sda</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t s_subida_sda</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00290">290</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+<a id="a4c7203587eab51ed5673e17f5fd2897f" name="a4c7203587eab51ed5673e17f5fd2897f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c7203587eab51ed5673e17f5fd2897f">&#9670;&#160;</a></span>s_trama</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t s_trama[<a class="el" href="#a283cce480e1f1eac766247be13bc0a06">N_TRAMA</a>]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>palabras para IC_DATA_CMD </p>
+
+<p class="definition">Definición en la línea <a class="el" href="servos__pca9685_8c_source.html#l00043">43</a> del archivo <a class="el" href="servos__pca9685_8c_source.html">servos_pca9685.c</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_14bc92f4b96c8519b376567118ac28b3.html">drivers</a></li><li class="navelem"><a href="servos__pca9685_8c.html">servos_pca9685.c</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

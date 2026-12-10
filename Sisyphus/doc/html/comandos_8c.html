@@ -1,0 +1,778 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sisyphus: Referencia del archivo app/comandos.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sisyphus<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Balanceador de bola 3-RRS con panel resistivo - RP2040</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('comandos_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo comandos.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Implementación del intérprete de comandos (ver <a class="el" href="comandos_8h.html" title="Intérprete de comandos de texto recibidos por el puerto serial USB de la Pico.">comandos.h</a>).  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="comandos_8h_source.html">comandos.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="sisyphus_8h_source.html">sisyphus.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="telemetria_8h_source.html">telemetria.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="tarea__control_8h_source.html">tarea_control.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="servos__pca9685_8h_source.html">servos_pca9685.h</a>&quot;</code><br />
+<code>#include &quot;pico/bootrom.h&quot;</code><br />
+<code>#include &quot;hardware/watchdog.h&quot;</code><br />
+<code>#include &quot;pico/time.h&quot;</code><br />
+<code>#include &quot;<a class="el" href="cinematica_8h_source.html">cinematica.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="calibracion_8h_source.html">calibracion.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="config__control_8h_source.html">config_control.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="memoria__flash_8h_source.html">memoria_flash.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="temporizador_8h_source.html">temporizador.h</a>&quot;</code><br />
+<code>#include &lt;stdlib.h&gt;</code><br />
+<code>#include &lt;string.h&gt;</code><br />
+<code>#include &quot;hardware/sync.h&quot;</code><br />
+</div>
+<p><a href="comandos_8c_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+defines</h2></td></tr>
+<tr class="memitem:a09886d6ba96e67553bf3c49ed8ade975" id="r_a09886d6ba96e67553bf3c49ed8ade975"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a09886d6ba96e67553bf3c49ed8ade975">MAX_TOKENS</a>&#160;&#160;&#160;7</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:abe947945b4452f5a858a362faebdb0b8" id="r_abe947945b4452f5a858a362faebdb0b8"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#abe947945b4452f5a858a362faebdb0b8">responder</a> (const char *s)</td></tr>
+<tr class="memitem:a34ec01ce7654fbd92a8ca1df3dd6a09b" id="r_a34ec01ce7654fbd92a8ca1df3dd6a09b"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a34ec01ce7654fbd92a8ca1df3dd6a09b">num</a> (const char *etq, float v, unsigned dec)</td></tr>
+<tr class="memitem:a8efe4e738b70804cf0816fd1c6da7957" id="r_a8efe4e738b70804cf0816fd1c6da7957"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a8efe4e738b70804cf0816fd1c6da7957">enviar5</a> (<a class="el" href="sisyphus_8h.html#a12e28938ad70c09d5273619c44d8e2cc">cmd_tipo_t</a> tipo, float a, float b, float c, float d, float e)</td></tr>
+<tr class="memitem:a7732872c21316d58bd67b638780f54af" id="r_a7732872c21316d58bd67b638780f54af"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a7732872c21316d58bd67b638780f54af">enviar</a> (<a class="el" href="sisyphus_8h.html#a12e28938ad70c09d5273619c44d8e2cc">cmd_tipo_t</a> tipo, float a, float b, float c)</td></tr>
+<tr class="memitem:ac055b15217f7baaf30af5ec6068b7ac4" id="r_ac055b15217f7baaf30af5ec6068b7ac4"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ac055b15217f7baaf30af5ec6068b7ac4">evento</a> (<a class="el" href="maquina__estados_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914">evento_t</a> ev)</td></tr>
+<tr class="memitem:a1053d30d3bbb3613b41f725764e2bdb7" id="r_a1053d30d3bbb3613b41f725764e2bdb7"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a1053d30d3bbb3613b41f725764e2bdb7">esperar_cola</a> (void)</td></tr>
+<tr class="memitem:ab3277c598ee04f357d1b10999c0db8eb" id="r_ab3277c598ee04f357d1b10999c0db8eb"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ab3277c598ee04f357d1b10999c0db8eb">copia</a> (<a class="el" href="structsisyphus__estado__t.html">sisyphus_estado_t</a> *e)</td></tr>
+<tr class="memitem:a66de893c96036dd8f3c2544508f801db" id="r_a66de893c96036dd8f3c2544508f801db"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a66de893c96036dd8f3c2544508f801db">ayuda</a> (void)</td></tr>
+<tr class="memitem:a9a25e3e8a3085e8f008ce0dc26717215" id="r_a9a25e3e8a3085e8f008ce0dc26717215"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a9a25e3e8a3085e8f008ce0dc26717215">estado</a> (void)</td></tr>
+<tr class="memitem:ad67d6177a9e54794e5c5178249ad3673" id="r_ad67d6177a9e54794e5c5178249ad3673"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ad67d6177a9e54794e5c5178249ad3673">numero</a> (const char *s, float *v)</td></tr>
+<tr class="memitem:a43235af54ae5a4d302eed206c918f38c" id="r_a43235af54ae5a4d302eed206c918f38c"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a43235af54ae5a4d302eed206c918f38c">es</a> (const char *a, const char *b)</td></tr>
+<tr class="memitem:a76c82259ab8308710486d2d60d746abb" id="r_a76c82259ab8308710486d2d60d746abb"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a76c82259ab8308710486d2d60d746abb">hex32</a> (const char *etq, uint32_t v)</td></tr>
+<tr class="memitem:a8049d2bb035bf9e793c42f5e687bb37c" id="r_a8049d2bb035bf9e793c42f5e687bb37c"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a8049d2bb035bf9e793c42f5e687bb37c">imprimir_rango</a> (const <a class="el" href="structcalibracion__t.html">calibracion_t</a> *c, unsigned i)</td></tr>
+<tr class="memitem:a6ebac59632e98be7a0f59702bf891bf4" id="r_a6ebac59632e98be7a0f59702bf891bf4"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a6ebac59632e98be7a0f59702bf891bf4">informar_barrido</a> (void)</td></tr>
+<tr class="memitem:a940eb9f390cbcb14d20833bcd25e86a6" id="r_a940eb9f390cbcb14d20833bcd25e86a6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a940eb9f390cbcb14d20833bcd25e86a6">comandos_periodico</a> (void)</td></tr>
+<tr class="memdesc:a940eb9f390cbcb14d20833bcd25e86a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Llamar periódicamente desde el lazo principal: informa si el barrido de <span class="tt"><a class="el" href="#a2e836d9623f28dbfa7d8bda27e02f72c">rango</a></span> terminó solo (límite de RF-03 o cancelación).  <br /></td></tr>
+<tr class="memitem:a2e836d9623f28dbfa7d8bda27e02f72c" id="r_a2e836d9623f28dbfa7d8bda27e02f72c"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a2e836d9623f28dbfa7d8bda27e02f72c">rango</a> (char *const tok[])</td></tr>
+<tr class="memitem:a48f298d50d5faa6acd743127497a976e" id="r_a48f298d50d5faa6acd743127497a976e"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a48f298d50d5faa6acd743127497a976e">guardar</a> (void)</td></tr>
+<tr class="memitem:a133ccf7ecce535b57a2b686a1b37051b" id="r_a133ccf7ecce535b57a2b686a1b37051b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a133ccf7ecce535b57a2b686a1b37051b">comandos_procesar</a> (char *linea)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:af6bd045442d2253f227e95ea3b14e1e3" id="r_af6bd045442d2253f227e95ea3b14e1e3"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="#af6bd045442d2253f227e95ea3b14e1e3">s_barrido</a> = -1</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Implementación del intérprete de comandos (ver <a class="el" href="comandos_8h.html" title="Intérprete de comandos de texto recibidos por el puerto serial USB de la Pico.">comandos.h</a>). </p>
+<p>Se ejecuta en el lazo principal. No toca el estado del control directamente: todo pasa por la cola de sisyphus_enviar, que el ciclo de control atiende al inicio del período. La excepción es <span class="tt"><a class="el" href="#a48f298d50d5faa6acd743127497a976e">guardar</a></span>, que lee una copia de la calibración vigente y la escribe en la flash. </p>
+
+<p class="definition">Definición en el archivo <a class="el" href="comandos_8c_source.html">comandos.c</a>.</p>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Documentación de «define»</h2>
+<a id="a09886d6ba96e67553bf3c49ed8ade975" name="a09886d6ba96e67553bf3c49ed8ade975"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09886d6ba96e67553bf3c49ed8ade975">&#9670;&#160;</a></span>MAX_TOKENS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MAX_TOKENS&#160;&#160;&#160;7</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="comandos_8c_source.html#l00028">28</a> del archivo <a class="el" href="comandos_8c_source.html">comandos.c</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="a66de893c96036dd8f3c2544508f801db" name="a66de893c96036dd8f3c2544508f801db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66de893c96036dd8f3c2544508f801db">&#9670;&#160;</a></span>ayuda()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ayuda </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="comandos_8c_source.html#l00073">73</a> del archivo <a class="el" href="comandos_8c_source.html">comandos.c</a>.</p>
+
+</div>
+</div>
+<a id="a940eb9f390cbcb14d20833bcd25e86a6" name="a940eb9f390cbcb14d20833bcd25e86a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a940eb9f390cbcb14d20833bcd25e86a6">&#9670;&#160;</a></span>comandos_periodico()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void comandos_periodico </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Llamar periódicamente desde el lazo principal: informa si el barrido de <span class="tt"><a class="el" href="#a2e836d9623f28dbfa7d8bda27e02f72c">rango</a></span> terminó solo (límite de RF-03 o cancelación). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="comandos_8c_source.html#l00210">210</a> del archivo <a class="el" href="comandos_8c_source.html">comandos.c</a>.</p>
+
+</div>
+</div>
+<a id="a133ccf7ecce535b57a2b686a1b37051b" name="a133ccf7ecce535b57a2b686a1b37051b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a133ccf7ecce535b57a2b686a1b37051b">&#9670;&#160;</a></span>comandos_procesar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void comandos_procesar </td>
+          <td>(</td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>linea</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="comandos_8c_source.html#l00285">285</a> del archivo <a class="el" href="comandos_8c_source.html">comandos.c</a>.</p>
+
+</div>
+</div>
+<a id="ab3277c598ee04f357d1b10999c0db8eb" name="ab3277c598ee04f357d1b10999c0db8eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3277c598ee04f357d1b10999c0db8eb">&#9670;&#160;</a></span>copia()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void copia </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structsisyphus__estado__t.html">sisyphus_estado_t</a> *</td>          <td class="paramname"><span class="paramname"><em>e</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="comandos_8c_source.html#l00066">66</a> del archivo <a class="el" href="comandos_8c_source.html">comandos.c</a>.</p>
+
+</div>
+</div>
+<a id="a7732872c21316d58bd67b638780f54af" name="a7732872c21316d58bd67b638780f54af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7732872c21316d58bd67b638780f54af">&#9670;&#160;</a></span>enviar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void enviar </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="sisyphus_8h.html#a12e28938ad70c09d5273619c44d8e2cc">cmd_tipo_t</a></td>          <td class="paramname"><span class="paramname"><em>tipo</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>c</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="comandos_8c_source.html#l00053">53</a> del archivo <a class="el" href="comandos_8c_source.html">comandos.c</a>.</p>
+
+</div>
+</div>
+<a id="a8efe4e738b70804cf0816fd1c6da7957" name="a8efe4e738b70804cf0816fd1c6da7957"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8efe4e738b70804cf0816fd1c6da7957">&#9670;&#160;</a></span>enviar5()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void enviar5 </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="sisyphus_8h.html#a12e28938ad70c09d5273619c44d8e2cc">cmd_tipo_t</a></td>          <td class="paramname"><span class="paramname"><em>tipo</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>c</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>e</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="comandos_8c_source.html#l00046">46</a> del archivo <a class="el" href="comandos_8c_source.html">comandos.c</a>.</p>
+
+</div>
+</div>
+<a id="a43235af54ae5a4d302eed206c918f38c" name="a43235af54ae5a4d302eed206c918f38c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43235af54ae5a4d302eed206c918f38c">&#9670;&#160;</a></span>es()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool es </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="comandos_8c_source.html#l00149">149</a> del archivo <a class="el" href="comandos_8c_source.html">comandos.c</a>.</p>
+
+</div>
+</div>
+<a id="a1053d30d3bbb3613b41f725764e2bdb7" name="a1053d30d3bbb3613b41f725764e2bdb7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1053d30d3bbb3613b41f725764e2bdb7">&#9670;&#160;</a></span>esperar_cola()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void esperar_cola </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Espera (como mucho 50 ms) a que el ciclo de control atienda los comandos pendientes, para que <span class="tt"><a class="el" href="#a9a25e3e8a3085e8f008ce0dc26717215">estado</a></span> y <span class="tt"><a class="el" href="#a48f298d50d5faa6acd743127497a976e">guardar</a></span> vean el efecto de los comandos recién enviados. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="comandos_8c_source.html#l00058">58</a> del archivo <a class="el" href="comandos_8c_source.html">comandos.c</a>.</p>
+
+</div>
+</div>
+<a id="a9a25e3e8a3085e8f008ce0dc26717215" name="a9a25e3e8a3085e8f008ce0dc26717215"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a25e3e8a3085e8f008ce0dc26717215">&#9670;&#160;</a></span>estado()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void estado </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Imprime la calibración vigente y el estado. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="comandos_8c_source.html#l00088">88</a> del archivo <a class="el" href="comandos_8c_source.html">comandos.c</a>.</p>
+
+</div>
+</div>
+<a id="ac055b15217f7baaf30af5ec6068b7ac4" name="ac055b15217f7baaf30af5ec6068b7ac4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac055b15217f7baaf30af5ec6068b7ac4">&#9670;&#160;</a></span>evento()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void evento </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="maquina__estados_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914">evento_t</a></td>          <td class="paramname"><span class="paramname"><em>ev</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="comandos_8c_source.html#l00054">54</a> del archivo <a class="el" href="comandos_8c_source.html">comandos.c</a>.</p>
+
+</div>
+</div>
+<a id="a48f298d50d5faa6acd743127497a976e" name="a48f298d50d5faa6acd743127497a976e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a48f298d50d5faa6acd743127497a976e">&#9670;&#160;</a></span>guardar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void guardar </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Guarda en la flash la calibración vigente. Solo con el control detenido. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="comandos_8c_source.html#l00267">267</a> del archivo <a class="el" href="comandos_8c_source.html">comandos.c</a>.</p>
+
+</div>
+</div>
+<a id="a76c82259ab8308710486d2d60d746abb" name="a76c82259ab8308710486d2d60d746abb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a76c82259ab8308710486d2d60d746abb">&#9670;&#160;</a></span>hex32()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void hex32 </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>etq</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>v</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="comandos_8c_source.html#l00151">151</a> del archivo <a class="el" href="comandos_8c_source.html">comandos.c</a>.</p>
+
+</div>
+</div>
+<a id="a8049d2bb035bf9e793c42f5e687bb37c" name="a8049d2bb035bf9e793c42f5e687bb37c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8049d2bb035bf9e793c42f5e687bb37c">&#9670;&#160;</a></span>imprimir_rango()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void imprimir_rango </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structcalibracion__t.html">calibracion_t</a> *</td>          <td class="paramname"><span class="paramname"><em>c</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>i</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Imprime el rango seguro de un servo y avisa si su neutro queda fuera. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="comandos_8c_source.html#l00163">163</a> del archivo <a class="el" href="comandos_8c_source.html">comandos.c</a>.</p>
+
+</div>
+</div>
+<a id="a6ebac59632e98be7a0f59702bf891bf4" name="a6ebac59632e98be7a0f59702bf891bf4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ebac59632e98be7a0f59702bf891bf4">&#9670;&#160;</a></span>informar_barrido()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void informar_barrido </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Informa cómo terminó el barrido de <span class="tt"><a class="el" href="#a2e836d9623f28dbfa7d8bda27e02f72c">rango</a></span> y deja de seguirlo. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="comandos_8c_source.html#l00177">177</a> del archivo <a class="el" href="comandos_8c_source.html">comandos.c</a>.</p>
+
+</div>
+</div>
+<a id="a34ec01ce7654fbd92a8ca1df3dd6a09b" name="a34ec01ce7654fbd92a8ca1df3dd6a09b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a34ec01ce7654fbd92a8ca1df3dd6a09b">&#9670;&#160;</a></span>num()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void num </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>etq</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>v</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>dec</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Escribe "etiqueta" seguido del número con <span class="tt">dec</span> decimales. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="comandos_8c_source.html#l00036">36</a> del archivo <a class="el" href="comandos_8c_source.html">comandos.c</a>.</p>
+
+</div>
+</div>
+<a id="ad67d6177a9e54794e5c5178249ad3673" name="ad67d6177a9e54794e5c5178249ad3673"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad67d6177a9e54794e5c5178249ad3673">&#9670;&#160;</a></span>numero()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool numero </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *</td>          <td class="paramname"><span class="paramname"><em>v</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Convierte un argumento; false si falta o no es número. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="comandos_8c_source.html#l00141">141</a> del archivo <a class="el" href="comandos_8c_source.html">comandos.c</a>.</p>
+
+</div>
+</div>
+<a id="a2e836d9623f28dbfa7d8bda27e02f72c" name="a2e836d9623f28dbfa7d8bda27e02f72c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e836d9623f28dbfa7d8bda27e02f72c">&#9670;&#160;</a></span>rango()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void rango </td>
+          <td>(</td>
+          <td class="paramtype">char *const</td>          <td class="paramname"><span class="paramname"><em>tok</em></span>[]</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Comando <span class="tt"><a class="el" href="#a2e836d9623f28dbfa7d8bda27e02f72c">rango</a></span>. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="comandos_8c_source.html#l00218">218</a> del archivo <a class="el" href="comandos_8c_source.html">comandos.c</a>.</p>
+
+</div>
+</div>
+<a id="abe947945b4452f5a858a362faebdb0b8" name="abe947945b4452f5a858a362faebdb0b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe947945b4452f5a858a362faebdb0b8">&#9670;&#160;</a></span>responder()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void responder </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>s</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="comandos_8c_source.html#l00033">33</a> del archivo <a class="el" href="comandos_8c_source.html">comandos.c</a>.</p>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentación de variables</h2>
+<a id="af6bd045442d2253f227e95ea3b14e1e3" name="af6bd045442d2253f227e95ea3b14e1e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6bd045442d2253f227e95ea3b14e1e3">&#9670;&#160;</a></span>s_barrido</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int s_barrido = -1</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Servo con un barrido de <span class="tt"><a class="el" href="#a2e836d9623f28dbfa7d8bda27e02f72c">rango</a></span> en curso (0..2), o −1. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="comandos_8c_source.html#l00031">31</a> del archivo <a class="el" href="comandos_8c_source.html">comandos.c</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_d422163b96683743ed3963d4aac17747.html">app</a></li><li class="navelem"><a href="comandos_8c.html">comandos.c</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sisyphus: Archivo de código fuente app/calibracion.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sisyphus<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Balanceador de bola 3-RRS con panel resistivo - RP2040</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('calibracion_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">calibracion.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="calibracion_8h.html">Ir a la documentación de este archivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#ifndef CALIBRACION_H</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#define CALIBRACION_H</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="calibracion_8h.html#aeeba45ee823464f5edc35a1ab4fbcaed">   22</a></span><span class="preprocessor">#define CALIBRACION_MAGIA   0x53495359u  </span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="calibracion_8h.html#a5fd73e2e5e457860d97c559153d33242">   23</a></span><span class="preprocessor">#define CALIBRACION_VERSION 3u           </span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span></div>
+<div class="foldopen" id="foldopen00026" data-start="{" data-end="};">
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="structcalibracion__t.html">   26</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="structcalibracion__t.html#acae799a7613d5b8abc9bdc825c73b460">   27</a></span>    uint32_t <a class="code hl_variable" href="structcalibracion__t.html#acae799a7613d5b8abc9bdc825c73b460">magia</a>;          </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="structcalibracion__t.html#a34689d16f3eabee6b0d5c86b3015a24e">   28</a></span>    uint32_t <a class="code hl_variable" href="structcalibracion__t.html#a34689d16f3eabee6b0d5c86b3015a24e">version</a>;        </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="structcalibracion__t.html#a95671691a1e2be7ca8c8ea58065669dd">   29</a></span>    uint32_t <a class="code hl_variable" href="structcalibracion__t.html#a95671691a1e2be7ca8c8ea58065669dd">tam</a>;            </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <span class="comment">/* Control */</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="structcalibracion__t.html#a5f4fb1ac2d93151a84e1a10e365e8b8e">   32</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structcalibracion__t.html#a60613523339d740bc60ec0582ab8c769">kp</a>, <a class="code hl_variable" href="structcalibracion__t.html#a4e412bc426c88c3528734aebad385420">ki</a>, <a class="code hl_variable" href="structcalibracion__t.html#a5f4fb1ac2d93151a84e1a10e365e8b8e">kd</a>;        </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="structcalibracion__t.html#ac68001787707a2da96f27a23a876e9f5">   33</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structcalibracion__t.html#ac68001787707a2da96f27a23a876e9f5">alfa</a>;              </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="comment">/* Panel */</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="structcalibracion__t.html#ae28fdbe9e03e63916e0ed1be09164a87">   36</a></span>    uint16_t <a class="code hl_variable" href="structcalibracion__t.html#a49a6feb736a75c306abe748fecb90159">x_min</a>, <a class="code hl_variable" href="structcalibracion__t.html#ae28fdbe9e03e63916e0ed1be09164a87">x_max</a>;   </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="structcalibracion__t.html#a27c152b5ac6250b56220b36bba4cf132">   37</a></span>    uint16_t <a class="code hl_variable" href="structcalibracion__t.html#a2197b1a54ac1e2f21051c7950e9c1bdb">y_min</a>, <a class="code hl_variable" href="structcalibracion__t.html#a27c152b5ac6250b56220b36bba4cf132">y_max</a>;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="structcalibracion__t.html#a426820afeb2c0c3e306f3cbe74fe0564">   38</a></span>    uint16_t <a class="code hl_variable" href="structcalibracion__t.html#a426820afeb2c0c3e306f3cbe74fe0564">z_umbral</a>;       </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="structcalibracion__t.html#a6a9f81aa100530c7c10257b9c0771ae8">   39</a></span>    uint8_t  <a class="code hl_variable" href="structcalibracion__t.html#a6a9f81aa100530c7c10257b9c0771ae8">intercambiar_xy</a>;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="structcalibracion__t.html#ad0f17d97708d06e443d3aed0bd82bcdc">   40</a></span>    uint8_t  <a class="code hl_variable" href="structcalibracion__t.html#ad0f17d97708d06e443d3aed0bd82bcdc">invertir_x</a>;     </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="structcalibracion__t.html#af11afbe915e25d11ff4a9b398a92215f">   41</a></span>    uint8_t  <a class="code hl_variable" href="structcalibracion__t.html#af11afbe915e25d11ff4a9b398a92215f">invertir_y</a>;     </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="structcalibracion__t.html#a9bd8ab7f6bfbe05270c1cae7900c5c66">   42</a></span>    uint8_t  <a class="code hl_variable" href="structcalibracion__t.html#a9bd8ab7f6bfbe05270c1cae7900c5c66">reservado</a>[3];</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="structcalibracion__t.html#aa7e01295d7c1a8912fc1a4ede1198319">   43</a></span>    <span class="keywordtype">float</span>    <a class="code hl_variable" href="structcalibracion__t.html#aa7e01295d7c1a8912fc1a4ede1198319">rotacion_deg</a>;   </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="structcalibracion__t.html#a85ba97b381ac73d09bd4ecffb63c4349">   44</a></span>    <span class="keywordtype">float</span>    <a class="code hl_variable" href="structcalibracion__t.html#a85ba97b381ac73d09bd4ecffb63c4349">ancho_mm</a>;       </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="structcalibracion__t.html#a68a7b851f1e4c4ca8bb8eba4f8692e7f">   45</a></span>    <span class="keywordtype">float</span>    <a class="code hl_variable" href="structcalibracion__t.html#a68a7b851f1e4c4ca8bb8eba4f8692e7f">alto_mm</a>;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="comment">/* Servos */</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="structcalibracion__t.html#a001a92677027ec2e04a4d2e8987c00b0">   48</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structcalibracion__t.html#a001a92677027ec2e04a4d2e8987c00b0">neutro_deg</a>[3];     </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="structcalibracion__t.html#a1fca6139d453d3aa44470f977a7e12da">   49</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structcalibracion__t.html#a1fca6139d453d3aa44470f977a7e12da">signo</a>[3];          </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="structcalibracion__t.html#af90987d9c4eb780010ddc5f1ea11ddc2">   50</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structcalibracion__t.html#af90987d9c4eb780010ddc5f1ea11ddc2">osc_hz</a>;            </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="structcalibracion__t.html#a13add54d09786df510ca9170e319a641">   51</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structcalibracion__t.html#a13add54d09786df510ca9170e319a641">rango_min_deg</a>[3];  </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="structcalibracion__t.html#a6610398a8ff0f3ca8fe53f06e6368fce">   52</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structcalibracion__t.html#a6610398a8ff0f3ca8fe53f06e6368fce">rango_max_deg</a>[3];</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="comment">/* Geometría 3-RRS (mm) */</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="structcalibracion__t.html#a0962f300f5894684cd7aab40de296b6a">   55</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structcalibracion__t.html#a15eb0cec1708a7bd99803a8d8aa50bbf">geo_lp</a>, <a class="code hl_variable" href="structcalibracion__t.html#ab741a019d956c018fe58f356301e2d61">geo_l1</a>, <a class="code hl_variable" href="structcalibracion__t.html#a9a655f93a17987b696a1c831f26794e2">geo_l2</a>, <a class="code hl_variable" href="structcalibracion__t.html#a53b545071c9aa2ad62e9a7a85673042f">geo_lb</a>, <a class="code hl_variable" href="structcalibracion__t.html#a0962f300f5894684cd7aab40de296b6a">geo_h</a>;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="structcalibracion__t.html#a19b2b79dfc3483e8b9639fccd1c51b60">   57</a></span>    uint32_t <a class="code hl_variable" href="structcalibracion__t.html#a19b2b79dfc3483e8b9639fccd1c51b60">crc</a>;            </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>} <a class="code hl_struct" href="structcalibracion__t.html">calibracion_t</a>;</div>
+</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="keywordtype">void</span>     <a class="code hl_function" href="calibracion_8c.html#aad96bc02c9d50130f4fe29dc65de9669">calibracion_por_defecto</a>(<a class="code hl_struct" href="structcalibracion__t.html">calibracion_t</a> *c);</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="keywordtype">void</span>     <a class="code hl_function" href="calibracion_8c.html#a2dae59f520101db966824f4c0c295c56">calibracion_sellar</a>(<a class="code hl_struct" href="structcalibracion__t.html">calibracion_t</a> *c);</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="keywordtype">bool</span>     <a class="code hl_function" href="calibracion_8c.html#a31ece384c4e58af6ce883fc41362fc9a">calibracion_valida</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structcalibracion__t.html">calibracion_t</a> *c);</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>uint32_t <a class="code hl_function" href="calibracion_8c.html#a1191392f2034b5e2774e8418f076bc59">calibracion_crc32</a>(<span class="keyword">const</span> <span class="keywordtype">void</span> *datos, uint32_t n);</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="preprocessor">#endif </span><span class="comment">/* CALIBRACION_H */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="acalibracion_8c_html_a1191392f2034b5e2774e8418f076bc59"><div class="ttname"><a href="calibracion_8c.html#a1191392f2034b5e2774e8418f076bc59">calibracion_crc32</a></div><div class="ttdeci">uint32_t calibracion_crc32(const void *datos, uint32_t n)</div><div class="ttdoc">CRC-32 (polinomio 0xEDB88320, el de zip/Ethernet), bit a bit: sin tablas.</div><div class="ttdef"><b>Definición</b> <a href="calibracion_8c_source.html#l00052">calibracion.c:52</a></div></div>
+<div class="ttc" id="acalibracion_8c_html_a2dae59f520101db966824f4c0c295c56"><div class="ttname"><a href="calibracion_8c.html#a2dae59f520101db966824f4c0c295c56">calibracion_sellar</a></div><div class="ttdeci">void calibracion_sellar(calibracion_t *c)</div><div class="ttdoc">Completa magia, versión, tamaño y CRC antes de guardar.</div><div class="ttdef"><b>Definición</b> <a href="calibracion_8c_source.html#l00066">calibracion.c:66</a></div></div>
+<div class="ttc" id="acalibracion_8c_html_a31ece384c4e58af6ce883fc41362fc9a"><div class="ttname"><a href="calibracion_8c.html#a31ece384c4e58af6ce883fc41362fc9a">calibracion_valida</a></div><div class="ttdeci">bool calibracion_valida(const calibracion_t *c)</div><div class="ttdoc">Comprueba que un registro leído de la flash sea de esta versión, esté completo y tenga valores con se...</div><div class="ttdef"><b>Definición</b> <a href="calibracion_8c_source.html#l00078">calibracion.c:78</a></div></div>
+<div class="ttc" id="acalibracion_8c_html_aad96bc02c9d50130f4fe29dc65de9669"><div class="ttname"><a href="calibracion_8c.html#aad96bc02c9d50130f4fe29dc65de9669">calibracion_por_defecto</a></div><div class="ttdeci">void calibracion_por_defecto(calibracion_t *c)</div><div class="ttdoc">Llena la estructura con los valores de config_control.h.</div><div class="ttdef"><b>Definición</b> <a href="calibracion_8c_source.html#l00011">calibracion.c:11</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html"><div class="ttname"><a href="structcalibracion__t.html">calibracion_t</a></div><div class="ttdef"><b>Definición</b> <a href="#l00026">calibracion.h:26</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html_a001a92677027ec2e04a4d2e8987c00b0"><div class="ttname"><a href="structcalibracion__t.html#a001a92677027ec2e04a4d2e8987c00b0">calibracion_t::neutro_deg</a></div><div class="ttdeci">float neutro_deg[3]</div><div class="ttdef"><b>Definición</b> <a href="#l00048">calibracion.h:48</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html_a0962f300f5894684cd7aab40de296b6a"><div class="ttname"><a href="structcalibracion__t.html#a0962f300f5894684cd7aab40de296b6a">calibracion_t::geo_h</a></div><div class="ttdeci">float geo_h</div><div class="ttdef"><b>Definición</b> <a href="#l00055">calibracion.h:55</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html_a13add54d09786df510ca9170e319a641"><div class="ttname"><a href="structcalibracion__t.html#a13add54d09786df510ca9170e319a641">calibracion_t::rango_min_deg</a></div><div class="ttdeci">float rango_min_deg[3]</div><div class="ttdef"><b>Definición</b> <a href="#l00051">calibracion.h:51</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html_a15eb0cec1708a7bd99803a8d8aa50bbf"><div class="ttname"><a href="structcalibracion__t.html#a15eb0cec1708a7bd99803a8d8aa50bbf">calibracion_t::geo_lp</a></div><div class="ttdeci">float geo_lp</div><div class="ttdef"><b>Definición</b> <a href="#l00055">calibracion.h:55</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html_a19b2b79dfc3483e8b9639fccd1c51b60"><div class="ttname"><a href="structcalibracion__t.html#a19b2b79dfc3483e8b9639fccd1c51b60">calibracion_t::crc</a></div><div class="ttdeci">uint32_t crc</div><div class="ttdef"><b>Definición</b> <a href="#l00057">calibracion.h:57</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html_a1fca6139d453d3aa44470f977a7e12da"><div class="ttname"><a href="structcalibracion__t.html#a1fca6139d453d3aa44470f977a7e12da">calibracion_t::signo</a></div><div class="ttdeci">float signo[3]</div><div class="ttdef"><b>Definición</b> <a href="#l00049">calibracion.h:49</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html_a2197b1a54ac1e2f21051c7950e9c1bdb"><div class="ttname"><a href="structcalibracion__t.html#a2197b1a54ac1e2f21051c7950e9c1bdb">calibracion_t::y_min</a></div><div class="ttdeci">uint16_t y_min</div><div class="ttdef"><b>Definición</b> <a href="#l00037">calibracion.h:37</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html_a27c152b5ac6250b56220b36bba4cf132"><div class="ttname"><a href="structcalibracion__t.html#a27c152b5ac6250b56220b36bba4cf132">calibracion_t::y_max</a></div><div class="ttdeci">uint16_t y_max</div><div class="ttdef"><b>Definición</b> <a href="#l00037">calibracion.h:37</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html_a34689d16f3eabee6b0d5c86b3015a24e"><div class="ttname"><a href="structcalibracion__t.html#a34689d16f3eabee6b0d5c86b3015a24e">calibracion_t::version</a></div><div class="ttdeci">uint32_t version</div><div class="ttdef"><b>Definición</b> <a href="#l00028">calibracion.h:28</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html_a426820afeb2c0c3e306f3cbe74fe0564"><div class="ttname"><a href="structcalibracion__t.html#a426820afeb2c0c3e306f3cbe74fe0564">calibracion_t::z_umbral</a></div><div class="ttdeci">uint16_t z_umbral</div><div class="ttdef"><b>Definición</b> <a href="#l00038">calibracion.h:38</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html_a49a6feb736a75c306abe748fecb90159"><div class="ttname"><a href="structcalibracion__t.html#a49a6feb736a75c306abe748fecb90159">calibracion_t::x_min</a></div><div class="ttdeci">uint16_t x_min</div><div class="ttdef"><b>Definición</b> <a href="#l00036">calibracion.h:36</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html_a4e412bc426c88c3528734aebad385420"><div class="ttname"><a href="structcalibracion__t.html#a4e412bc426c88c3528734aebad385420">calibracion_t::ki</a></div><div class="ttdeci">float ki</div><div class="ttdef"><b>Definición</b> <a href="#l00032">calibracion.h:32</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html_a53b545071c9aa2ad62e9a7a85673042f"><div class="ttname"><a href="structcalibracion__t.html#a53b545071c9aa2ad62e9a7a85673042f">calibracion_t::geo_lb</a></div><div class="ttdeci">float geo_lb</div><div class="ttdef"><b>Definición</b> <a href="#l00055">calibracion.h:55</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html_a5f4fb1ac2d93151a84e1a10e365e8b8e"><div class="ttname"><a href="structcalibracion__t.html#a5f4fb1ac2d93151a84e1a10e365e8b8e">calibracion_t::kd</a></div><div class="ttdeci">float kd</div><div class="ttdef"><b>Definición</b> <a href="#l00032">calibracion.h:32</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html_a60613523339d740bc60ec0582ab8c769"><div class="ttname"><a href="structcalibracion__t.html#a60613523339d740bc60ec0582ab8c769">calibracion_t::kp</a></div><div class="ttdeci">float kp</div><div class="ttdef"><b>Definición</b> <a href="#l00032">calibracion.h:32</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html_a6610398a8ff0f3ca8fe53f06e6368fce"><div class="ttname"><a href="structcalibracion__t.html#a6610398a8ff0f3ca8fe53f06e6368fce">calibracion_t::rango_max_deg</a></div><div class="ttdeci">float rango_max_deg[3]</div><div class="ttdef"><b>Definición</b> <a href="#l00052">calibracion.h:52</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html_a68a7b851f1e4c4ca8bb8eba4f8692e7f"><div class="ttname"><a href="structcalibracion__t.html#a68a7b851f1e4c4ca8bb8eba4f8692e7f">calibracion_t::alto_mm</a></div><div class="ttdeci">float alto_mm</div><div class="ttdef"><b>Definición</b> <a href="#l00045">calibracion.h:45</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html_a6a9f81aa100530c7c10257b9c0771ae8"><div class="ttname"><a href="structcalibracion__t.html#a6a9f81aa100530c7c10257b9c0771ae8">calibracion_t::intercambiar_xy</a></div><div class="ttdeci">uint8_t intercambiar_xy</div><div class="ttdef"><b>Definición</b> <a href="#l00039">calibracion.h:39</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html_a85ba97b381ac73d09bd4ecffb63c4349"><div class="ttname"><a href="structcalibracion__t.html#a85ba97b381ac73d09bd4ecffb63c4349">calibracion_t::ancho_mm</a></div><div class="ttdeci">float ancho_mm</div><div class="ttdef"><b>Definición</b> <a href="#l00044">calibracion.h:44</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html_a95671691a1e2be7ca8c8ea58065669dd"><div class="ttname"><a href="structcalibracion__t.html#a95671691a1e2be7ca8c8ea58065669dd">calibracion_t::tam</a></div><div class="ttdeci">uint32_t tam</div><div class="ttdef"><b>Definición</b> <a href="#l00029">calibracion.h:29</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html_a9a655f93a17987b696a1c831f26794e2"><div class="ttname"><a href="structcalibracion__t.html#a9a655f93a17987b696a1c831f26794e2">calibracion_t::geo_l2</a></div><div class="ttdeci">float geo_l2</div><div class="ttdef"><b>Definición</b> <a href="#l00055">calibracion.h:55</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html_a9bd8ab7f6bfbe05270c1cae7900c5c66"><div class="ttname"><a href="structcalibracion__t.html#a9bd8ab7f6bfbe05270c1cae7900c5c66">calibracion_t::reservado</a></div><div class="ttdeci">uint8_t reservado[3]</div><div class="ttdef"><b>Definición</b> <a href="#l00042">calibracion.h:42</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html_aa7e01295d7c1a8912fc1a4ede1198319"><div class="ttname"><a href="structcalibracion__t.html#aa7e01295d7c1a8912fc1a4ede1198319">calibracion_t::rotacion_deg</a></div><div class="ttdeci">float rotacion_deg</div><div class="ttdef"><b>Definición</b> <a href="#l00043">calibracion.h:43</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html_ab741a019d956c018fe58f356301e2d61"><div class="ttname"><a href="structcalibracion__t.html#ab741a019d956c018fe58f356301e2d61">calibracion_t::geo_l1</a></div><div class="ttdeci">float geo_l1</div><div class="ttdef"><b>Definición</b> <a href="#l00055">calibracion.h:55</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html_ac68001787707a2da96f27a23a876e9f5"><div class="ttname"><a href="structcalibracion__t.html#ac68001787707a2da96f27a23a876e9f5">calibracion_t::alfa</a></div><div class="ttdeci">float alfa</div><div class="ttdef"><b>Definición</b> <a href="#l00033">calibracion.h:33</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html_acae799a7613d5b8abc9bdc825c73b460"><div class="ttname"><a href="structcalibracion__t.html#acae799a7613d5b8abc9bdc825c73b460">calibracion_t::magia</a></div><div class="ttdeci">uint32_t magia</div><div class="ttdef"><b>Definición</b> <a href="#l00027">calibracion.h:27</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html_ad0f17d97708d06e443d3aed0bd82bcdc"><div class="ttname"><a href="structcalibracion__t.html#ad0f17d97708d06e443d3aed0bd82bcdc">calibracion_t::invertir_x</a></div><div class="ttdeci">uint8_t invertir_x</div><div class="ttdef"><b>Definición</b> <a href="#l00040">calibracion.h:40</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html_ae28fdbe9e03e63916e0ed1be09164a87"><div class="ttname"><a href="structcalibracion__t.html#ae28fdbe9e03e63916e0ed1be09164a87">calibracion_t::x_max</a></div><div class="ttdeci">uint16_t x_max</div><div class="ttdef"><b>Definición</b> <a href="#l00036">calibracion.h:36</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html_af11afbe915e25d11ff4a9b398a92215f"><div class="ttname"><a href="structcalibracion__t.html#af11afbe915e25d11ff4a9b398a92215f">calibracion_t::invertir_y</a></div><div class="ttdeci">uint8_t invertir_y</div><div class="ttdef"><b>Definición</b> <a href="#l00041">calibracion.h:41</a></div></div>
+<div class="ttc" id="astructcalibracion__t_html_af90987d9c4eb780010ddc5f1ea11ddc2"><div class="ttname"><a href="structcalibracion__t.html#af90987d9c4eb780010ddc5f1ea11ddc2">calibracion_t::osc_hz</a></div><div class="ttdeci">float osc_hz</div><div class="ttdef"><b>Definición</b> <a href="#l00050">calibracion.h:50</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_d422163b96683743ed3963d4aac17747.html">app</a></li><li class="navelem"><a href="calibracion_8h.html">calibracion.h</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

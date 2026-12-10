@@ -1,0 +1,26 @@
+var test__lazo_8c =
+[
+    [ "planta_t", "structplanta__t.html", "structplanta__t" ],
+    [ "DESNIVEL_X", "test__lazo_8c.html#ae6ad1bac3d8470901cd47ccd48e49a77", null ],
+    [ "DESNIVEL_Y", "test__lazo_8c.html#a854e7a0aae66d7faace0293994aa85b3", null ],
+    [ "DT_SIM", "test__lazo_8c.html#ab727bc9845af2361f9d3fe51130a9922", null ],
+    [ "G_MM_S2", "test__lazo_8c.html#a33405b706ba5aec0b58599b39d612f43", null ],
+    [ "PASOS_CTRL", "test__lazo_8c.html#a9150ec16487b87e494fda5651c9e7fea", null ],
+    [ "PASOS_PWM", "test__lazo_8c.html#a29ade2fe47628529dc98ac5fa911dfc7", null ],
+    [ "RUIDO_CUENTAS", "test__lazo_8c.html#a8d5e38672b5e2564e3ec2e2bd0805652", null ],
+    [ "TAU_SERVO", "test__lazo_8c.html#ad63f9bf87dfa511a6c5e028a54b40e8d", null ],
+    [ "VEL_INCL_MAX", "test__lazo_8c.html#af37932b706ca957576760b9770b465f8", null ],
+    [ "a_crudo", "test__lazo_8c.html#adf8c97c224b3e0a1e1284f37e96a86fb", null ],
+    [ "asentamiento", "test__lazo_8c.html#a762bf6009e0e3d0aa41844718f190231", null ],
+    [ "avanzar_planta", "test__lazo_8c.html#a93b3006d9cd331c4ff5f7e2932cd7758", null ],
+    [ "error_max", "test__lazo_8c.html#a54285a53e5a1b6ca77fdc2573e37e63a", null ],
+    [ "evento", "test__lazo_8c.html#ac055b15217f7baaf30af5ec6068b7ac4", null ],
+    [ "gauss", "test__lazo_8c.html#ae6fe8f274c0e364b66f4401ee3b80fa5", null ],
+    [ "main", "test__lazo_8c.html#a3c04138a5bfe5d72780bb7e82a18e627", null ],
+    [ "medir", "test__lazo_8c.html#abaf9d78300c93c60b8812d7e9d966b04", null ],
+    [ "radio", "test__lazo_8c.html#a67d7a4396e813f3213e0db87ac9b9a47", null ],
+    [ "simular", "test__lazo_8c.html#aeee53381b754f2084b23755ad35bc8f0", null ],
+    [ "g_csv", "test__lazo_8c.html#abb0d7aab4bad2a127af072bee04d80ce", null ],
+    [ "g_paso", "test__lazo_8c.html#a4f58b124c59b1d23d5a7b69726c0766c", null ],
+    [ "P", "test__lazo_8c.html#a2216353a2791db3765ca814323c04074", null ]
+];

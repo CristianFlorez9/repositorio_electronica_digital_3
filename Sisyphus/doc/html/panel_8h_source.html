@@ -1,0 +1,171 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sisyphus: Archivo de código fuente drivers/panel.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sisyphus<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Balanceador de bola 3-RRS con panel resistivo - RP2040</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('panel_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">panel.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="panel_8h.html">Ir a la documentación de este archivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#ifndef PANEL_H</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#define PANEL_H</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span></div>
+<div class="foldopen" id="foldopen00027" data-start="{" data-end="};">
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="structpanel__muestra__t.html">   27</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="structpanel__muestra__t.html#ae02f9f68485662d62580a7cd25a09417">   28</a></span>    uint16_t <a class="code hl_variable" href="structpanel__muestra__t.html#ae02f9f68485662d62580a7cd25a09417">x</a>;        </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="structpanel__muestra__t.html#a455a174a3e5827c7be7bfafe125ea59b">   29</a></span>    uint16_t <a class="code hl_variable" href="structpanel__muestra__t.html#a455a174a3e5827c7be7bfafe125ea59b">y</a>;        </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="structpanel__muestra__t.html#aaf092f09e04724ea595cd6dc2e00de0a">   30</a></span>    uint16_t <a class="code hl_variable" href="structpanel__muestra__t.html#aaf092f09e04724ea595cd6dc2e00de0a">za</a>;       </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="structpanel__muestra__t.html#a8ee55c38539f5438c98b8f8278573834">   31</a></span>    uint16_t <a class="code hl_variable" href="structpanel__muestra__t.html#a8ee55c38539f5438c98b8f8278573834">zb</a>;       </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="structpanel__muestra__t.html#ae7e238efc0ee745b87cb5cb5e649d097">   32</a></span>    uint16_t <a class="code hl_variable" href="structpanel__muestra__t.html#ae7e238efc0ee745b87cb5cb5e649d097">disp_x</a>;   </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="structpanel__muestra__t.html#a1dc3f9aad641bffb7289cfc23117919d">   33</a></span>    uint16_t <a class="code hl_variable" href="structpanel__muestra__t.html#a1dc3f9aad641bffb7289cfc23117919d">disp_y</a>;   </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="structpanel__muestra__t.html#abe5570c6b218bb68c1d3556c00e7923e">   34</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structpanel__muestra__t.html#abe5570c6b218bb68c1d3556c00e7923e">contacto</a>;     </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>} <a class="code hl_struct" href="structpanel__muestra__t.html">panel_muestra_t</a>;</div>
+</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="panel_8h.html#acee698957b88ef138f2df951a1e9e1d4">   38</a></span><span class="keyword">typedef</span> void (*<a class="code hl_typedef" href="panel_8h.html#acee698957b88ef138f2df951a1e9e1d4">panel_fin_cb_t</a>)(void);</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="keywordtype">void</span> <a class="code hl_function" href="panel_8h.html#ad4bf2b8080a218035ac2e90ab9fc2650">panel_iniciar</a>(<a class="code hl_typedef" href="panel_8h.html#acee698957b88ef138f2df951a1e9e1d4">panel_fin_cb_t</a> al_terminar);</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="keywordtype">void</span> <a class="code hl_function" href="panel_8h.html#a1d8c7bfc0a8570ca112915cf92d66798">panel_iniciar_lectura</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="keywordtype">void</span> <a class="code hl_function" href="panel_8h.html#aff07cf2aff964303033b23fecad23662">panel_ultima_muestra</a>(<a class="code hl_struct" href="structpanel__muestra__t.html">panel_muestra_t</a> *m);</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="keywordtype">void</span> <a class="code hl_function" href="panel_8h.html#a8d8ce24d7d40d3d595d7ca9f773bab38">panel_fijar_umbral</a>(uint16_t umbral);</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>uint32_t <a class="code hl_function" href="panel_8h.html#a1b8cad77223c331c2d64a498ce705166">panel_duracion_us</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>uint32_t <a class="code hl_function" href="panel_8h.html#ae3cfd157af4ced3593e3074910ecb166">panel_errores</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="preprocessor">#endif </span><span class="comment">/* PANEL_H */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="apanel_8h_html_a1b8cad77223c331c2d64a498ce705166"><div class="ttname"><a href="panel_8h.html#a1b8cad77223c331c2d64a498ce705166">panel_duracion_us</a></div><div class="ttdeci">uint32_t panel_duracion_us(void)</div><div class="ttdef"><b>Definición</b> <a href="panel__adc_8c_source.html#l00248">panel_adc.c:248</a></div></div>
+<div class="ttc" id="apanel_8h_html_a1d8c7bfc0a8570ca112915cf92d66798"><div class="ttname"><a href="panel_8h.html#a1d8c7bfc0a8570ca112915cf92d66798">panel_iniciar_lectura</a></div><div class="ttdeci">void panel_iniciar_lectura(void)</div><div class="ttdoc">Empieza una medida (X, Y, Z). Se llama desde la ISR del temporizador, así que la conmutación de pines...</div><div class="ttdef"><b>Definición</b> <a href="panel__adc_8c_source.html#l00224">panel_adc.c:224</a></div></div>
+<div class="ttc" id="apanel_8h_html_a8d8ce24d7d40d3d595d7ca9f773bab38"><div class="ttname"><a href="panel_8h.html#a8d8ce24d7d40d3d595d7ca9f773bab38">panel_fijar_umbral</a></div><div class="ttdeci">void panel_fijar_umbral(uint16_t umbral)</div><div class="ttdoc">Contacto si Zb − Za &lt; umbral (sin contacto vale ≈ 4095).</div><div class="ttdef"><b>Definición</b> <a href="panel__adc_8c_source.html#l00246">panel_adc.c:246</a></div></div>
+<div class="ttc" id="apanel_8h_html_acee698957b88ef138f2df951a1e9e1d4"><div class="ttname"><a href="panel_8h.html#acee698957b88ef138f2df951a1e9e1d4">panel_fin_cb_t</a></div><div class="ttdeci">void(*) panel_fin_cb_t(void)</div><div class="ttdef"><b>Definición</b> <a href="#l00038">panel.h:38</a></div></div>
+<div class="ttc" id="apanel_8h_html_ad4bf2b8080a218035ac2e90ab9fc2650"><div class="ttname"><a href="panel_8h.html#ad4bf2b8080a218035ac2e90ab9fc2650">panel_iniciar</a></div><div class="ttdeci">void panel_iniciar(panel_fin_cb_t al_terminar)</div><div class="ttdoc">Configura pines, ADC, FIFO, DMA e interrupción.</div><div class="ttdef"><b>Definición</b> <a href="panel__adc_8c_source.html#l00180">panel_adc.c:180</a></div></div>
+<div class="ttc" id="apanel_8h_html_ae3cfd157af4ced3593e3074910ecb166"><div class="ttname"><a href="panel_8h.html#ae3cfd157af4ced3593e3074910ecb166">panel_errores</a></div><div class="ttdeci">uint32_t panel_errores(void)</div><div class="ttdef"><b>Definición</b> <a href="panel__adc_8c_source.html#l00249">panel_adc.c:249</a></div></div>
+<div class="ttc" id="apanel_8h_html_aff07cf2aff964303033b23fecad23662"><div class="ttname"><a href="panel_8h.html#aff07cf2aff964303033b23fecad23662">panel_ultima_muestra</a></div><div class="ttdeci">void panel_ultima_muestra(panel_muestra_t *m)</div><div class="ttdoc">Copia la última medida completa (con interrupciones deshabilitadas un instante).</div><div class="ttdef"><b>Definición</b> <a href="panel__adc_8c_source.html#l00238">panel_adc.c:238</a></div></div>
+<div class="ttc" id="astructpanel__muestra__t_html"><div class="ttname"><a href="structpanel__muestra__t.html">panel_muestra_t</a></div><div class="ttdef"><b>Definición</b> <a href="#l00027">panel.h:27</a></div></div>
+<div class="ttc" id="astructpanel__muestra__t_html_a1dc3f9aad641bffb7289cfc23117919d"><div class="ttname"><a href="structpanel__muestra__t.html#a1dc3f9aad641bffb7289cfc23117919d">panel_muestra_t::disp_y</a></div><div class="ttdeci">uint16_t disp_y</div><div class="ttdef"><b>Definición</b> <a href="#l00033">panel.h:33</a></div></div>
+<div class="ttc" id="astructpanel__muestra__t_html_a455a174a3e5827c7be7bfafe125ea59b"><div class="ttname"><a href="structpanel__muestra__t.html#a455a174a3e5827c7be7bfafe125ea59b">panel_muestra_t::y</a></div><div class="ttdeci">uint16_t y</div><div class="ttdef"><b>Definición</b> <a href="#l00029">panel.h:29</a></div></div>
+<div class="ttc" id="astructpanel__muestra__t_html_a8ee55c38539f5438c98b8f8278573834"><div class="ttname"><a href="structpanel__muestra__t.html#a8ee55c38539f5438c98b8f8278573834">panel_muestra_t::zb</a></div><div class="ttdeci">uint16_t zb</div><div class="ttdef"><b>Definición</b> <a href="#l00031">panel.h:31</a></div></div>
+<div class="ttc" id="astructpanel__muestra__t_html_aaf092f09e04724ea595cd6dc2e00de0a"><div class="ttname"><a href="structpanel__muestra__t.html#aaf092f09e04724ea595cd6dc2e00de0a">panel_muestra_t::za</a></div><div class="ttdeci">uint16_t za</div><div class="ttdef"><b>Definición</b> <a href="#l00030">panel.h:30</a></div></div>
+<div class="ttc" id="astructpanel__muestra__t_html_abe5570c6b218bb68c1d3556c00e7923e"><div class="ttname"><a href="structpanel__muestra__t.html#abe5570c6b218bb68c1d3556c00e7923e">panel_muestra_t::contacto</a></div><div class="ttdeci">bool contacto</div><div class="ttdef"><b>Definición</b> <a href="#l00034">panel.h:34</a></div></div>
+<div class="ttc" id="astructpanel__muestra__t_html_ae02f9f68485662d62580a7cd25a09417"><div class="ttname"><a href="structpanel__muestra__t.html#ae02f9f68485662d62580a7cd25a09417">panel_muestra_t::x</a></div><div class="ttdeci">uint16_t x</div><div class="ttdef"><b>Definición</b> <a href="#l00028">panel.h:28</a></div></div>
+<div class="ttc" id="astructpanel__muestra__t_html_ae7e238efc0ee745b87cb5cb5e649d097"><div class="ttname"><a href="structpanel__muestra__t.html#ae7e238efc0ee745b87cb5cb5e649d097">panel_muestra_t::disp_x</a></div><div class="ttdeci">uint16_t disp_x</div><div class="ttdef"><b>Definición</b> <a href="#l00032">panel.h:32</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_14bc92f4b96c8519b376567118ac28b3.html">drivers</a></li><li class="navelem"><a href="panel_8h.html">panel.h</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,512 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sisyphus: Referencia del archivo app/maquina_estados.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sisyphus<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Balanceador de bola 3-RRS con panel resistivo - RP2040</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('maquina__estados_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo maquina_estados.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Implementación de la máquina de estados (ver <a class="el" href="maquina__estados_8h.html" title="Modos de operación del sistema.">maquina_estados.h</a>).  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="maquina__estados_8h_source.html">maquina_estados.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="config__control_8h_source.html">config_control.h</a>&quot;</code><br />
+</div>
+<p><a href="maquina__estados_8c_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+defines</h2></td></tr>
+<tr class="memitem:a9e4d2d2486c8f946446a5259e1885089" id="r_a9e4d2d2486c8f946446a5259e1885089"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a9e4d2d2486c8f946446a5259e1885089">TICKS_SIN_BOLA</a>&#160;&#160;&#160;((<a class="el" href="config__control_8h.html#a64779e350c2fe1afdf53881c0cd2e917">TIEMPO_SIN_BOLA_MS</a> * <a class="el" href="config__control_8h.html#a6c5c5dde4014c9f962bca1c3555b4a3a">CTRL_FRECUENCIA_HZ</a>) / 1000u)</td></tr>
+<tr class="memitem:a62108dbfc0527c5b84ce161c515551ee" id="r_a62108dbfc0527c5b84ce161c515551ee"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a62108dbfc0527c5b84ce161c515551ee">TICKS_BOLA_ESTABLE</a>&#160;&#160;&#160;((<a class="el" href="config__control_8h.html#a81ffd9f61ba5f86a78e5906f597420ec">TIEMPO_BOLA_ESTABLE_MS</a> * <a class="el" href="config__control_8h.html#a6c5c5dde4014c9f962bca1c3555b4a3a">CTRL_FRECUENCIA_HZ</a>) / 1000u)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:acfaa27b337df40aee4fd55074fcbbbf3" id="r_acfaa27b337df40aee4fd55074fcbbbf3"><td class="memItemLeft">static uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#acfaa27b337df40aee4fd55074fcbbbf3">entrar_pausa</a> (<a class="el" href="maquina__estados_8h.html#aa86a01304cf3d7529e7d8d6e4205b990">causa_pausa_t</a> causa)</td></tr>
+<tr class="memitem:adb5e4253556362290cc4055fec2bd765" id="r_adb5e4253556362290cc4055fec2bd765"><td class="memItemLeft">static uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#adb5e4253556362290cc4055fec2bd765">entrar_run</a> (void)</td></tr>
+<tr class="memitem:a049cf3ac87e827b482897a49463ce8d7" id="r_a049cf3ac87e827b482897a49463ce8d7"><td class="memItemLeft">static uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a049cf3ac87e827b482897a49463ce8d7">arrancar</a> (bool hay_bola)</td></tr>
+<tr class="memitem:a80c7d7ffe41139c297022edb3d40cfc9" id="r_a80c7d7ffe41139c297022edb3d40cfc9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a80c7d7ffe41139c297022edb3d40cfc9">estados_iniciar</a> (void)</td></tr>
+<tr class="memitem:a8d75820f3736753768a17aad023f0c49" id="r_a8d75820f3736753768a17aad023f0c49"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a8d75820f3736753768a17aad023f0c49">estados_evento</a> (<a class="el" href="maquina__estados_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914">evento_t</a> ev, bool hay_bola)</td></tr>
+<tr class="memdesc:a8d75820f3736753768a17aad023f0c49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atiende un evento recibido por el puerto serial.  <br /></td></tr>
+<tr class="memitem:aba3e00c2c5f874da69d83b59dfe8adf1" id="r_aba3e00c2c5f874da69d83b59dfe8adf1"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#aba3e00c2c5f874da69d83b59dfe8adf1">estados_tick</a> (bool hay_bola)</td></tr>
+<tr class="memdesc:aba3e00c2c5f874da69d83b59dfe8adf1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Se llama una vez por período de control con la validez de la medida.  <br /></td></tr>
+<tr class="memitem:adc1b8174eb1132c7d8daf6ed0e8425d6" id="r_adc1b8174eb1132c7d8daf6ed0e8425d6"><td class="memItemLeft"><a class="el" href="maquina__estados_8h.html#a1168bdc66168e1a0bd7c8d7c4d7376a4">modo_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#adc1b8174eb1132c7d8daf6ed0e8425d6">estados_modo</a> (void)</td></tr>
+<tr class="memitem:a8420a67e682bf00a2492b44fa0790224" id="r_a8420a67e682bf00a2492b44fa0790224"><td class="memItemLeft"><a class="el" href="maquina__estados_8h.html#aa86a01304cf3d7529e7d8d6e4205b990">causa_pausa_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8420a67e682bf00a2492b44fa0790224">estados_causa</a> (void)</td></tr>
+<tr class="memitem:a87a1bb607a909e12c619f10a71659bd0" id="r_a87a1bb607a909e12c619f10a71659bd0"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a87a1bb607a909e12c619f10a71659bd0">estados_controlar</a> (void)</td></tr>
+<tr class="memdesc:a87a1bb607a909e12c619f10a71659bd0"><td class="mdescLeft">&#160;</td><td class="mdescRight">true si el ciclo debe ejecutar el PID; false si debe mantener la plataforma plana.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:ae45d6424f3e249b1668ff964ec846c3a" id="r_ae45d6424f3e249b1668ff964ec846c3a"><td class="memItemLeft">static <a class="el" href="maquina__estados_8h.html#a1168bdc66168e1a0bd7c8d7c4d7376a4">modo_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ae45d6424f3e249b1668ff964ec846c3a">s_modo</a></td></tr>
+<tr class="memitem:aa2bf89ee376d3072c925ca3e19c066ca" id="r_aa2bf89ee376d3072c925ca3e19c066ca"><td class="memItemLeft">static <a class="el" href="maquina__estados_8h.html#aa86a01304cf3d7529e7d8d6e4205b990">causa_pausa_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa2bf89ee376d3072c925ca3e19c066ca">s_causa</a></td></tr>
+<tr class="memitem:aa31ac554406afd6031b60049b7e9a359" id="r_aa31ac554406afd6031b60049b7e9a359"><td class="memItemLeft">static uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#aa31ac554406afd6031b60049b7e9a359">s_ticks_sin_bola</a></td></tr>
+<tr class="memitem:a02789e88a5b1cef0c3d0c53e7a4b27e5" id="r_a02789e88a5b1cef0c3d0c53e7a4b27e5"><td class="memItemLeft">static uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a02789e88a5b1cef0c3d0c53e7a4b27e5">s_ticks_con_bola</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Implementación de la máquina de estados (ver <a class="el" href="maquina__estados_8h.html" title="Modos de operación del sistema.">maquina_estados.h</a>). </p>
+
+<p class="definition">Definición en el archivo <a class="el" href="maquina__estados_8c_source.html">maquina_estados.c</a>.</p>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Documentación de «define»</h2>
+<a id="a62108dbfc0527c5b84ce161c515551ee" name="a62108dbfc0527c5b84ce161c515551ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a62108dbfc0527c5b84ce161c515551ee">&#9670;&#160;</a></span>TICKS_BOLA_ESTABLE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define TICKS_BOLA_ESTABLE&#160;&#160;&#160;((<a class="el" href="config__control_8h.html#a81ffd9f61ba5f86a78e5906f597420ec">TIEMPO_BOLA_ESTABLE_MS</a> * <a class="el" href="config__control_8h.html#a6c5c5dde4014c9f962bca1c3555b4a3a">CTRL_FRECUENCIA_HZ</a>) / 1000u)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="maquina__estados_8c_source.html#l00009">9</a> del archivo <a class="el" href="maquina__estados_8c_source.html">maquina_estados.c</a>.</p>
+
+</div>
+</div>
+<a id="a9e4d2d2486c8f946446a5259e1885089" name="a9e4d2d2486c8f946446a5259e1885089"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e4d2d2486c8f946446a5259e1885089">&#9670;&#160;</a></span>TICKS_SIN_BOLA</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define TICKS_SIN_BOLA&#160;&#160;&#160;((<a class="el" href="config__control_8h.html#a64779e350c2fe1afdf53881c0cd2e917">TIEMPO_SIN_BOLA_MS</a> * <a class="el" href="config__control_8h.html#a6c5c5dde4014c9f962bca1c3555b4a3a">CTRL_FRECUENCIA_HZ</a>) / 1000u)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="maquina__estados_8c_source.html#l00008">8</a> del archivo <a class="el" href="maquina__estados_8c_source.html">maquina_estados.c</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="a049cf3ac87e827b482897a49463ce8d7" name="a049cf3ac87e827b482897a49463ce8d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a049cf3ac87e827b482897a49463ce8d7">&#9670;&#160;</a></span>arrancar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t arrancar </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>hay_bola</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Arrancar el control si hay bola; si no, esperarla en PAUSE. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="maquina__estados_8c_source.html#l00033">33</a> del archivo <a class="el" href="maquina__estados_8c_source.html">maquina_estados.c</a>.</p>
+
+</div>
+</div>
+<a id="acfaa27b337df40aee4fd55074fcbbbf3" name="acfaa27b337df40aee4fd55074fcbbbf3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acfaa27b337df40aee4fd55074fcbbbf3">&#9670;&#160;</a></span>entrar_pausa()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t entrar_pausa </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="maquina__estados_8h.html#aa86a01304cf3d7529e7d8d6e4205b990">causa_pausa_t</a></td>          <td class="paramname"><span class="paramname"><em>causa</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="maquina__estados_8c_source.html#l00016">16</a> del archivo <a class="el" href="maquina__estados_8c_source.html">maquina_estados.c</a>.</p>
+
+</div>
+</div>
+<a id="adb5e4253556362290cc4055fec2bd765" name="adb5e4253556362290cc4055fec2bd765"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb5e4253556362290cc4055fec2bd765">&#9670;&#160;</a></span>entrar_run()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t entrar_run </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="maquina__estados_8c_source.html#l00024">24</a> del archivo <a class="el" href="maquina__estados_8c_source.html">maquina_estados.c</a>.</p>
+
+</div>
+</div>
+<a id="a8420a67e682bf00a2492b44fa0790224" name="a8420a67e682bf00a2492b44fa0790224"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8420a67e682bf00a2492b44fa0790224">&#9670;&#160;</a></span>estados_causa()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="maquina__estados_8h.html#aa86a01304cf3d7529e7d8d6e4205b990">causa_pausa_t</a> estados_causa </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="maquina__estados_8c_source.html#l00106">106</a> del archivo <a class="el" href="maquina__estados_8c_source.html">maquina_estados.c</a>.</p>
+
+</div>
+</div>
+<a id="a87a1bb607a909e12c619f10a71659bd0" name="a87a1bb607a909e12c619f10a71659bd0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87a1bb607a909e12c619f10a71659bd0">&#9670;&#160;</a></span>estados_controlar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool estados_controlar </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>true si el ciclo debe ejecutar el PID; false si debe mantener la plataforma plana. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="maquina__estados_8c_source.html#l00108">108</a> del archivo <a class="el" href="maquina__estados_8c_source.html">maquina_estados.c</a>.</p>
+
+</div>
+</div>
+<a id="a8d75820f3736753768a17aad023f0c49" name="a8d75820f3736753768a17aad023f0c49"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d75820f3736753768a17aad023f0c49">&#9670;&#160;</a></span>estados_evento()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t estados_evento </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="maquina__estados_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914">evento_t</a></td>          <td class="paramname"><span class="paramname"><em>ev</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>hay_bola</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Atiende un evento recibido por el puerto serial. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>acciones (ACC_*) que debe ejecutar el ciclo de control </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="maquina__estados_8c_source.html#l00050">50</a> del archivo <a class="el" href="maquina__estados_8c_source.html">maquina_estados.c</a>.</p>
+
+</div>
+</div>
+<a id="a80c7d7ffe41139c297022edb3d40cfc9" name="a80c7d7ffe41139c297022edb3d40cfc9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a80c7d7ffe41139c297022edb3d40cfc9">&#9670;&#160;</a></span>estados_iniciar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void estados_iniciar </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="maquina__estados_8c_source.html#l00038">38</a> del archivo <a class="el" href="maquina__estados_8c_source.html">maquina_estados.c</a>.</p>
+
+</div>
+</div>
+<a id="adc1b8174eb1132c7d8daf6ed0e8425d6" name="adc1b8174eb1132c7d8daf6ed0e8425d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc1b8174eb1132c7d8daf6ed0e8425d6">&#9670;&#160;</a></span>estados_modo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="maquina__estados_8h.html#a1168bdc66168e1a0bd7c8d7c4d7376a4">modo_t</a> estados_modo </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="maquina__estados_8c_source.html#l00105">105</a> del archivo <a class="el" href="maquina__estados_8c_source.html">maquina_estados.c</a>.</p>
+
+</div>
+</div>
+<a id="aba3e00c2c5f874da69d83b59dfe8adf1" name="aba3e00c2c5f874da69d83b59dfe8adf1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba3e00c2c5f874da69d83b59dfe8adf1">&#9670;&#160;</a></span>estados_tick()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t estados_tick </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>hay_bola</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Se llama una vez por período de control con la validez de la medida. </p>
+<p>Implementa RF-05 (sin bola &gt; 500 ms -&gt; PAUSE con plataforma plana) y la reanudación automática cuando la bola vuelve y permanece 300 ms. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="maquina__estados_8c_source.html#l00087">87</a> del archivo <a class="el" href="maquina__estados_8c_source.html">maquina_estados.c</a>.</p>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentación de variables</h2>
+<a id="aa2bf89ee376d3072c925ca3e19c066ca" name="aa2bf89ee376d3072c925ca3e19c066ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2bf89ee376d3072c925ca3e19c066ca">&#9670;&#160;</a></span>s_causa</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="maquina__estados_8h.html#aa86a01304cf3d7529e7d8d6e4205b990">causa_pausa_t</a> s_causa</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="maquina__estados_8c_source.html#l00012">12</a> del archivo <a class="el" href="maquina__estados_8c_source.html">maquina_estados.c</a>.</p>
+
+</div>
+</div>
+<a id="ae45d6424f3e249b1668ff964ec846c3a" name="ae45d6424f3e249b1668ff964ec846c3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae45d6424f3e249b1668ff964ec846c3a">&#9670;&#160;</a></span>s_modo</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="maquina__estados_8h.html#a1168bdc66168e1a0bd7c8d7c4d7376a4">modo_t</a> s_modo</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="maquina__estados_8c_source.html#l00011">11</a> del archivo <a class="el" href="maquina__estados_8c_source.html">maquina_estados.c</a>.</p>
+
+</div>
+</div>
+<a id="a02789e88a5b1cef0c3d0c53e7a4b27e5" name="a02789e88a5b1cef0c3d0c53e7a4b27e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a02789e88a5b1cef0c3d0c53e7a4b27e5">&#9670;&#160;</a></span>s_ticks_con_bola</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t s_ticks_con_bola</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="maquina__estados_8c_source.html#l00014">14</a> del archivo <a class="el" href="maquina__estados_8c_source.html">maquina_estados.c</a>.</p>
+
+</div>
+</div>
+<a id="aa31ac554406afd6031b60049b7e9a359" name="aa31ac554406afd6031b60049b7e9a359"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa31ac554406afd6031b60049b7e9a359">&#9670;&#160;</a></span>s_ticks_sin_bola</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t s_ticks_sin_bola</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="maquina__estados_8c_source.html#l00013">13</a> del archivo <a class="el" href="maquina__estados_8c_source.html">maquina_estados.c</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_d422163b96683743ed3963d4aac17747.html">app</a></li><li class="navelem"><a href="maquina__estados_8c.html">maquina_estados.c</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

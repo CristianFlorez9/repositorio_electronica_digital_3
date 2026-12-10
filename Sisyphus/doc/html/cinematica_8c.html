@@ -1,0 +1,534 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sisyphus: Referencia del archivo app/cinematica.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sisyphus<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Balanceador de bola 3-RRS con panel resistivo - RP2040</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('cinematica_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo cinematica.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Implementación de la cinemática inversa 3-RRS (ver <a class="el" href="cinematica_8h.html" title="Cinemática inversa de la plataforma 3-RRS: inclinación deseada -&gt; ángulo de cada brazo.">cinematica.h</a>).  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="cinematica_8h_source.html">cinematica.h</a>&quot;</code><br />
+<code>#include &lt;math.h&gt;</code><br />
+</div>
+<p><a href="cinematica_8c_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+defines</h2></td></tr>
+<tr class="memitem:a6a308ec653a48cc5b39f7756bb274189" id="r_a6a308ec653a48cc5b39f7756bb274189"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a6a308ec653a48cc5b39f7756bb274189">GRAD_A_RAD</a>&#160;&#160;&#160;(3.14159265f / 180.0f)</td></tr>
+<tr class="memitem:abda6f2b4e574e9483c67e44047d31101" id="r_abda6f2b4e574e9483c67e44047d31101"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#abda6f2b4e574e9483c67e44047d31101">RAD_A_GRAD</a>&#160;&#160;&#160;(180.0f / 3.14159265f)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:aedc3bf2c82c3e78372c60f2ff1fa4764" id="r_aedc3bf2c82c3e78372c60f2ff1fa4764"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aedc3bf2c82c3e78372c60f2ff1fa4764">cinematica_brazo</a> (unsigned brazo, float incl_x_deg, float incl_y_deg, float *theta_deg, float rotula[3])</td></tr>
+<tr class="memdesc:aedc3bf2c82c3e78372c60f2ff1fa4764"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ángulo absoluto de un brazo para una inclinación dada.  <br /></td></tr>
+<tr class="memitem:abf583a7e1ad2bd9d8b47190e4a468357" id="r_abf583a7e1ad2bd9d8b47190e4a468357"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#abf583a7e1ad2bd9d8b47190e4a468357">alcanzable</a> (float mag_deg)</td></tr>
+<tr class="memitem:acce91c1e71b37e7c7113a7ffb775e115" id="r_acce91c1e71b37e7c7113a7ffb775e115"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#acce91c1e71b37e7c7113a7ffb775e115">cinematica_iniciar</a> (const <a class="el" href="structcinematica__geom__t.html">cinematica_geom_t</a> *g, float incl_max_pedida_deg)</td></tr>
+<tr class="memdesc:acce91c1e71b37e7c7113a7ffb775e115"><td class="mdescLeft">&#160;</td><td class="mdescRight">Guarda la geometría, calcula los ángulos en plano y la inclinación máxima.  <br /></td></tr>
+<tr class="memitem:a029678b1d1de2ca15c0c15461f25ecb6" id="r_a029678b1d1de2ca15c0c15461f25ecb6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a029678b1d1de2ca15c0c15461f25ecb6">cinematica_limitar</a> (float *incl_x_deg, float *incl_y_deg)</td></tr>
+<tr class="memdesc:a029678b1d1de2ca15c0c15461f25ecb6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Recorta el vector (θx, θy) a la inclinación máxima conservando su dirección.  <br /></td></tr>
+<tr class="memitem:a907c434d0db49eff3421c6d858b5e9c0" id="r_a907c434d0db49eff3421c6d858b5e9c0"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a907c434d0db49eff3421c6d858b5e9c0">cinematica_resolver</a> (float incl_x_deg, float incl_y_deg, float delta_brazo_deg[<a class="el" href="cinematica_8h.html#aa40d7e7e8c117d06429d782c6d42ddad">CINEMATICA_BRAZOS</a>])</td></tr>
+<tr class="memdesc:a907c434d0db49eff3421c6d858b5e9c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inclinación deseada -&gt; ángulo de cada brazo respecto a su posición en plano.  <br /></td></tr>
+<tr class="memitem:a3833f4a43043ae45fff70e5968920fa2" id="r_a3833f4a43043ae45fff70e5968920fa2"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a3833f4a43043ae45fff70e5968920fa2">cinematica_inclinacion_max</a> (void)</td></tr>
+<tr class="memitem:ae171bcc44f23b5a895eb1a7b44964694" id="r_ae171bcc44f23b5a895eb1a7b44964694"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#ae171bcc44f23b5a895eb1a7b44964694">cinematica_angulo_plano</a> (unsigned brazo)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a9ac1dfed960366c0983e38f2548df2d1" id="r_a9ac1dfed960366c0983e38f2548df2d1"><td class="memItemLeft">static <a class="el" href="structcinematica__geom__t.html">cinematica_geom_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a9ac1dfed960366c0983e38f2548df2d1">s_geo</a></td></tr>
+<tr class="memitem:ad775149d4a432079d22cddf5c1b5272c" id="r_ad775149d4a432079d22cddf5c1b5272c"><td class="memItemLeft">static float&#160;</td><td class="memItemRight"><a class="el" href="#ad775149d4a432079d22cddf5c1b5272c">s_theta_plano</a> [<a class="el" href="cinematica_8h.html#aa40d7e7e8c117d06429d782c6d42ddad">CINEMATICA_BRAZOS</a>]</td></tr>
+<tr class="memitem:ad9c6864358ea3f5f40bd17b28e4b9c6d" id="r_ad9c6864358ea3f5f40bd17b28e4b9c6d"><td class="memItemLeft">static float&#160;</td><td class="memItemRight"><a class="el" href="#ad9c6864358ea3f5f40bd17b28e4b9c6d">s_cos_b</a> [<a class="el" href="cinematica_8h.html#aa40d7e7e8c117d06429d782c6d42ddad">CINEMATICA_BRAZOS</a>]</td></tr>
+<tr class="memitem:a9e1eedb1679a206671c0a50f96f24334" id="r_a9e1eedb1679a206671c0a50f96f24334"><td class="memItemLeft">static float&#160;</td><td class="memItemRight"><a class="el" href="#a9e1eedb1679a206671c0a50f96f24334">s_sin_b</a> [<a class="el" href="cinematica_8h.html#aa40d7e7e8c117d06429d782c6d42ddad">CINEMATICA_BRAZOS</a>]</td></tr>
+<tr class="memitem:a9b8f64c28f178298e722dda8ca093ddf" id="r_a9b8f64c28f178298e722dda8ca093ddf"><td class="memItemLeft">static float&#160;</td><td class="memItemRight"><a class="el" href="#a9b8f64c28f178298e722dda8ca093ddf">s_incl_max</a> = 0.0f</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Implementación de la cinemática inversa 3-RRS (ver <a class="el" href="cinematica_8h.html" title="Cinemática inversa de la plataforma 3-RRS: inclinación deseada -&gt; ángulo de cada brazo.">cinematica.h</a>). </p>
+<p>Se usa float de precisión simple: en el RP2040 las funciones sqrtf, atan2f, sinf, cosf y tanf del SDK usan las rutinas optimizadas de la ROM. Un cálculo completo de los tres brazos toma del orden de decenas de microsegundos. </p>
+
+<p class="definition">Definición en el archivo <a class="el" href="cinematica_8c_source.html">cinematica.c</a>.</p>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Documentación de «define»</h2>
+<a id="a6a308ec653a48cc5b39f7756bb274189" name="a6a308ec653a48cc5b39f7756bb274189"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a308ec653a48cc5b39f7756bb274189">&#9670;&#160;</a></span>GRAD_A_RAD</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define GRAD_A_RAD&#160;&#160;&#160;(3.14159265f / 180.0f)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="cinematica_8c_source.html#l00012">12</a> del archivo <a class="el" href="cinematica_8c_source.html">cinematica.c</a>.</p>
+
+</div>
+</div>
+<a id="abda6f2b4e574e9483c67e44047d31101" name="abda6f2b4e574e9483c67e44047d31101"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abda6f2b4e574e9483c67e44047d31101">&#9670;&#160;</a></span>RAD_A_GRAD</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define RAD_A_GRAD&#160;&#160;&#160;(180.0f / 3.14159265f)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="cinematica_8c_source.html#l00013">13</a> del archivo <a class="el" href="cinematica_8c_source.html">cinematica.c</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="abf583a7e1ad2bd9d8b47190e4a468357" name="abf583a7e1ad2bd9d8b47190e4a468357"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf583a7e1ad2bd9d8b47190e4a468357">&#9670;&#160;</a></span>alcanzable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool alcanzable </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>mag_deg</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="cinematica_8c_source.html#l00088">88</a> del archivo <a class="el" href="cinematica_8c_source.html">cinematica.c</a>.</p>
+
+</div>
+</div>
+<a id="ae171bcc44f23b5a895eb1a7b44964694" name="ae171bcc44f23b5a895eb1a7b44964694"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae171bcc44f23b5a895eb1a7b44964694">&#9670;&#160;</a></span>cinematica_angulo_plano()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float cinematica_angulo_plano </td>
+          <td>(</td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>brazo</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="cinematica_8c_source.html#l00172">172</a> del archivo <a class="el" href="cinematica_8c_source.html">cinematica.c</a>.</p>
+
+</div>
+</div>
+<a id="aedc3bf2c82c3e78372c60f2ff1fa4764" name="aedc3bf2c82c3e78372c60f2ff1fa4764"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aedc3bf2c82c3e78372c60f2ff1fa4764">&#9670;&#160;</a></span>cinematica_brazo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cinematica_brazo </td>
+          <td>(</td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>brazo</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>incl_x_deg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>incl_y_deg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *</td>          <td class="paramname"><span class="paramname"><em>theta_deg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>rotula</em></span>[3]&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ángulo absoluto de un brazo para una inclinación dada. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">brazo</td><td>0, 1 o 2 (S1, S2, S3) </td></tr>
+    <tr><td class="paramname">incl_x_deg</td><td>inclinación pedida alrededor de Y (pendiente en X), grados </td></tr>
+    <tr><td class="paramname">incl_y_deg</td><td>inclinación pedida alrededor de X (pendiente en Y), grados </td></tr>
+    <tr><td class="paramname">theta_deg</td><td>salida: ángulo del brazo del servo sobre la horizontal, hacia afuera </td></tr>
+    <tr><td class="paramname">rotula</td><td>salida opcional: posición (x, y, z) de la rótula superior </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>false si la geometría no alcanza esa inclinación </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="cinematica_8c_source.html#l00030">30</a> del archivo <a class="el" href="cinematica_8c_source.html">cinematica.c</a>.</p>
+
+</div>
+</div>
+<a id="a3833f4a43043ae45fff70e5968920fa2" name="a3833f4a43043ae45fff70e5968920fa2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3833f4a43043ae45fff70e5968920fa2">&#9670;&#160;</a></span>cinematica_inclinacion_max()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float cinematica_inclinacion_max </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="cinematica_8c_source.html#l00167">167</a> del archivo <a class="el" href="cinematica_8c_source.html">cinematica.c</a>.</p>
+
+</div>
+</div>
+<a id="acce91c1e71b37e7c7113a7ffb775e115" name="acce91c1e71b37e7c7113a7ffb775e115"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acce91c1e71b37e7c7113a7ffb775e115">&#9670;&#160;</a></span>cinematica_iniciar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cinematica_iniciar </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structcinematica__geom__t.html">cinematica_geom_t</a> *</td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>incl_max_pedida_deg</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Guarda la geometría, calcula los ángulos en plano y la inclinación máxima. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>geometría de la plataforma </td></tr>
+    <tr><td class="paramname">incl_max_pedida_deg</td><td>límite pedido por configuración </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>false si la plataforma no puede quedar plana a la altura h (geometría errónea) </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="cinematica_8c_source.html#l00110">110</a> del archivo <a class="el" href="cinematica_8c_source.html">cinematica.c</a>.</p>
+
+</div>
+</div>
+<a id="a029678b1d1de2ca15c0c15461f25ecb6" name="a029678b1d1de2ca15c0c15461f25ecb6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a029678b1d1de2ca15c0c15461f25ecb6">&#9670;&#160;</a></span>cinematica_limitar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cinematica_limitar </td>
+          <td>(</td>
+          <td class="paramtype">float *</td>          <td class="paramname"><span class="paramname"><em>incl_x_deg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *</td>          <td class="paramname"><span class="paramname"><em>incl_y_deg</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Recorta el vector (θx, θy) a la inclinación máxima conservando su dirección. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="cinematica_8c_source.html#l00137">137</a> del archivo <a class="el" href="cinematica_8c_source.html">cinematica.c</a>.</p>
+
+</div>
+</div>
+<a id="a907c434d0db49eff3421c6d858b5e9c0" name="a907c434d0db49eff3421c6d858b5e9c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a907c434d0db49eff3421c6d858b5e9c0">&#9670;&#160;</a></span>cinematica_resolver()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cinematica_resolver </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>incl_x_deg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>incl_y_deg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>delta_brazo_deg</em></span>[CINEMATICA_BRAZOS]&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inclinación deseada -&gt; ángulo de cada brazo respecto a su posición en plano. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>false si alguna inclinación no tiene solución (no se modifica la salida) </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="cinematica_8c_source.html#l00151">151</a> del archivo <a class="el" href="cinematica_8c_source.html">cinematica.c</a>.</p>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentación de variables</h2>
+<a id="ad9c6864358ea3f5f40bd17b28e4b9c6d" name="ad9c6864358ea3f5f40bd17b28e4b9c6d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9c6864358ea3f5f40bd17b28e4b9c6d">&#9670;&#160;</a></span>s_cos_b</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float s_cos_b[<a class="el" href="cinematica_8h.html#aa40d7e7e8c117d06429d782c6d42ddad">CINEMATICA_BRAZOS</a>]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="cinematica_8c_source.html#l00017">17</a> del archivo <a class="el" href="cinematica_8c_source.html">cinematica.c</a>.</p>
+
+</div>
+</div>
+<a id="a9ac1dfed960366c0983e38f2548df2d1" name="a9ac1dfed960366c0983e38f2548df2d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ac1dfed960366c0983e38f2548df2d1">&#9670;&#160;</a></span>s_geo</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structcinematica__geom__t.html">cinematica_geom_t</a> s_geo</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="cinematica_8c_source.html#l00015">15</a> del archivo <a class="el" href="cinematica_8c_source.html">cinematica.c</a>.</p>
+
+</div>
+</div>
+<a id="a9b8f64c28f178298e722dda8ca093ddf" name="a9b8f64c28f178298e722dda8ca093ddf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b8f64c28f178298e722dda8ca093ddf">&#9670;&#160;</a></span>s_incl_max</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float s_incl_max = 0.0f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="cinematica_8c_source.html#l00019">19</a> del archivo <a class="el" href="cinematica_8c_source.html">cinematica.c</a>.</p>
+
+</div>
+</div>
+<a id="a9e1eedb1679a206671c0a50f96f24334" name="a9e1eedb1679a206671c0a50f96f24334"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e1eedb1679a206671c0a50f96f24334">&#9670;&#160;</a></span>s_sin_b</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float s_sin_b[<a class="el" href="cinematica_8h.html#aa40d7e7e8c117d06429d782c6d42ddad">CINEMATICA_BRAZOS</a>]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="cinematica_8c_source.html#l00018">18</a> del archivo <a class="el" href="cinematica_8c_source.html">cinematica.c</a>.</p>
+
+</div>
+</div>
+<a id="ad775149d4a432079d22cddf5c1b5272c" name="ad775149d4a432079d22cddf5c1b5272c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad775149d4a432079d22cddf5c1b5272c">&#9670;&#160;</a></span>s_theta_plano</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float s_theta_plano[<a class="el" href="cinematica_8h.html#aa40d7e7e8c117d06429d782c6d42ddad">CINEMATICA_BRAZOS</a>]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="cinematica_8c_source.html#l00016">16</a> del archivo <a class="el" href="cinematica_8c_source.html">cinematica.c</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_d422163b96683743ed3963d4aac17747.html">app</a></li><li class="navelem"><a href="cinematica_8c.html">cinematica.c</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

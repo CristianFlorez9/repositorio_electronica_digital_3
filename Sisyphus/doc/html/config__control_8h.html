@@ -1,0 +1,1114 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sisyphus: Referencia del archivo app/config_control.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sisyphus<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Balanceador de bola 3-RRS con panel resistivo - RP2040</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('config__control_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo config_control.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Parámetros de control, seguridad, geometría y calibración, reunidos en un solo archivo.  
+<a href="#details">Más...</a></p>
+
+<p><a href="config__control_8h_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+defines</h2></td></tr>
+<tr class="memitem:a8c8e35ef76d097847f7e6528bf1cbf39" id="r_a8c8e35ef76d097847f7e6528bf1cbf39"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a8c8e35ef76d097847f7e6528bf1cbf39">PLANTA_MM_S2_POR_GRADO</a>&#160;&#160;&#160;122.3f</td></tr>
+<tr id="define-members-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Muestreo (RF-01, RF-02)</div></td></tr>
+<tr class="memitem:a6c5c5dde4014c9f962bca1c3555b4a3a" id="r_a6c5c5dde4014c9f962bca1c3555b4a3a"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a6c5c5dde4014c9f962bca1c3555b4a3a">CTRL_FRECUENCIA_HZ</a>&#160;&#160;&#160;100u</td></tr>
+<tr class="memitem:a27a37cfd06458d25dfebaf7f9b63ecab" id="r_a27a37cfd06458d25dfebaf7f9b63ecab"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a27a37cfd06458d25dfebaf7f9b63ecab">CTRL_PERIODO_US</a>&#160;&#160;&#160;(1000000u / <a class="el" href="#a6c5c5dde4014c9f962bca1c3555b4a3a">CTRL_FRECUENCIA_HZ</a>)</td></tr>
+<tr class="memitem:a44019fe9c0eb1cd5642cba2c9e594ad6" id="r_a44019fe9c0eb1cd5642cba2c9e594ad6"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a44019fe9c0eb1cd5642cba2c9e594ad6">CTRL_TS_S</a>&#160;&#160;&#160;(1.0f / (float)<a class="el" href="#a6c5c5dde4014c9f962bca1c3555b4a3a">CTRL_FRECUENCIA_HZ</a></td></tr>
+<tr id="define-members-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Ganancias iniciales del PID (iguales en X e Y)</div></td></tr>
+<tr><td colspan="2" class="ititle"><div class="groupText"><p>Salida del PID = inclinación de la plataforma en grados; entrada = error en mm. Obtenidas con la simulación de <a class="el" href="test__lazo_8c.html" title="Simulación en lazo cerrado con el núcleo de control real (app/sisyphus.c).">test/test_lazo.c</a> (modelo de bola maciza rodando, a = 5/7·g·sen θ ≈ 122 mm/s² por grado). Se reajustan en vivo por el puerto serial (kp, ki, kd). </p>
+</div></td></tr>
+<tr class="memitem:a6b207f9033329febafe1690def5a0dc9" id="r_a6b207f9033329febafe1690def5a0dc9"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a6b207f9033329febafe1690def5a0dc9">PID_KP</a>&#160;&#160;&#160;0.130f</td></tr>
+<tr class="memitem:a92a0aaeab94f5f64e5ad340e1e9b86dd" id="r_a92a0aaeab94f5f64e5ad340e1e9b86dd"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a92a0aaeab94f5f64e5ad340e1e9b86dd">PID_KI</a>&#160;&#160;&#160;0.080f</td></tr>
+<tr class="memitem:aee243663cc71fd10f4ff8552c3087a26" id="r_aee243663cc71fd10f4ff8552c3087a26"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aee243663cc71fd10f4ff8552c3087a26">PID_KD</a>&#160;&#160;&#160;0.060f</td></tr>
+<tr class="memitem:a5ff8d9af6f77849295208524307e38b2" id="r_a5ff8d9af6f77849295208524307e38b2"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a5ff8d9af6f77849295208524307e38b2">PID_TAU_D_S</a>&#160;&#160;&#160;0.030f</td></tr>
+<tr class="memitem:a2bd5c2c7a5bd6ecd8a05a9208a8246ed" id="r_a2bd5c2c7a5bd6ecd8a05a9208a8246ed"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a2bd5c2c7a5bd6ecd8a05a9208a8246ed">PID_INTEGRAL_MAX_DEG</a>&#160;&#160;&#160;6.0f</td></tr>
+<tr class="memitem:a62e083008b337e0251baa6fff92826fa" id="r_a62e083008b337e0251baa6fff92826fa"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a62e083008b337e0251baa6fff92826fa">PID_BANDA_INTEGRAL_MM</a>&#160;&#160;&#160;25.0f</td></tr>
+<tr id="define-members-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Límites de la plataforma</div></td></tr>
+<tr class="memitem:a0715f73e9cefb302bbea833290075d21" id="r_a0715f73e9cefb302bbea833290075d21"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a0715f73e9cefb302bbea833290075d21">INCLINACION_MAX_DEG</a>&#160;&#160;&#160;12.0f</td></tr>
+<tr class="memitem:aabae8f1d019e479884e1e0fb74dbc07e" id="r_aabae8f1d019e479884e1e0fb74dbc07e"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aabae8f1d019e479884e1e0fb74dbc07e">SERVO_VEL_MAX_DEG_S</a>&#160;&#160;&#160;300.0f</td></tr>
+<tr id="define-members-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Seguridad y modos (RF-04, RF-05)</div></td></tr>
+<tr class="memitem:a64779e350c2fe1afdf53881c0cd2e917" id="r_a64779e350c2fe1afdf53881c0cd2e917"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a64779e350c2fe1afdf53881c0cd2e917">TIEMPO_SIN_BOLA_MS</a>&#160;&#160;&#160;500u</td></tr>
+<tr class="memitem:a81ffd9f61ba5f86a78e5906f597420ec" id="r_a81ffd9f61ba5f86a78e5906f597420ec"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a81ffd9f61ba5f86a78e5906f597420ec">TIEMPO_BOLA_ESTABLE_MS</a>&#160;&#160;&#160;300u</td></tr>
+<tr id="define-members-4" class="groupHeader"><td colspan="2"><div class="groupHeader">Puerto serial (USB de la Pico) y telemetría (RF-06)</div></td></tr>
+<tr class="memitem:ab7dabf9cd57b7d8adb622e4cab18f853" id="r_ab7dabf9cd57b7d8adb622e4cab18f853"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ab7dabf9cd57b7d8adb622e4cab18f853">TELEMETRIA_PERIODO_MS</a>&#160;&#160;&#160;50u</td></tr>
+<tr class="memitem:aa184855b27cb15089a40b9aefe89bf02" id="r_aa184855b27cb15089a40b9aefe89bf02"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aa184855b27cb15089a40b9aefe89bf02">WATCHDOG_MS</a>&#160;&#160;&#160;100u</td></tr>
+<tr id="define-members-5" class="groupHeader"><td colspan="2"><div class="groupHeader">Filtro de posición</div></td></tr>
+<tr class="memitem:ab22fe84f81aa338c538c25195b0b6a3e" id="r_ab22fe84f81aa338c538c25195b0b6a3e"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ab22fe84f81aa338c538c25195b0b6a3e">FILTRO_ALFA</a>&#160;&#160;&#160;0.5f</td></tr>
+<tr class="memitem:a28ae087521fb867e2f1ce1fff34c95ae" id="r_a28ae087521fb867e2f1ce1fff34c95ae"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a28ae087521fb867e2f1ce1fff34c95ae">FILTRO_SALTO_MAX_MM</a>&#160;&#160;&#160;35.0f</td></tr>
+<tr id="define-members-6" class="groupHeader"><td colspan="2"><div class="groupHeader">Panel resistivo de 4 hilos (183 × 141 mm, 8")</div></td></tr>
+<tr><td colspan="2" class="ititle"><div class="groupText"><p>Valores crudos del ADC (0..4095) en los bordes del área activa. Se miden con el comando <span class="tt">lim</span> (ver README) y se copian aquí. </p>
+</div></td></tr>
+<tr class="memitem:a2ab12753659007d2c19065f8111446bd" id="r_a2ab12753659007d2c19065f8111446bd"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a2ab12753659007d2c19065f8111446bd">PANEL_X_CRUDO_MIN</a>&#160;&#160;&#160;350</td></tr>
+<tr class="memitem:a273d466417029c6dd249cd9a0e049ae1" id="r_a273d466417029c6dd249cd9a0e049ae1"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a273d466417029c6dd249cd9a0e049ae1">PANEL_X_CRUDO_MAX</a>&#160;&#160;&#160;3750</td></tr>
+<tr class="memitem:a64287c2dec19046dcdaff611ae7f1182" id="r_a64287c2dec19046dcdaff611ae7f1182"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a64287c2dec19046dcdaff611ae7f1182">PANEL_Y_CRUDO_MIN</a>&#160;&#160;&#160;450</td></tr>
+<tr class="memitem:ab4a805917f729cf3b1478b05b2d2fbdc" id="r_ab4a805917f729cf3b1478b05b2d2fbdc"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ab4a805917f729cf3b1478b05b2d2fbdc">PANEL_Y_CRUDO_MAX</a>&#160;&#160;&#160;3650</td></tr>
+<tr class="memitem:af0b70d4e8534f01ad384296960017a97" id="r_af0b70d4e8534f01ad384296960017a97"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#af0b70d4e8534f01ad384296960017a97">PANEL_ANCHO_MM</a>&#160;&#160;&#160;162.0f</td></tr>
+<tr class="memitem:ac1f80fb6b6e0e7c0a5e384acd66ee75b" id="r_ac1f80fb6b6e0e7c0a5e384acd66ee75b"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ac1f80fb6b6e0e7c0a5e384acd66ee75b">PANEL_ALTO_MM</a>&#160;&#160;&#160;122.0f</td></tr>
+<tr class="memitem:a3ea016357d284d4d117a2201aed3310a" id="r_a3ea016357d284d4d117a2201aed3310a"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a3ea016357d284d4d117a2201aed3310a">PANEL_INTERCAMBIAR_XY</a>&#160;&#160;&#160;0</td></tr>
+<tr class="memitem:a2952f3c7de382da9049f1522831f5b8e" id="r_a2952f3c7de382da9049f1522831f5b8e"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a2952f3c7de382da9049f1522831f5b8e">PANEL_INVERTIR_X</a>&#160;&#160;&#160;0</td></tr>
+<tr class="memitem:aa82cf9820b305014f115c1c707c1173d" id="r_aa82cf9820b305014f115c1c707c1173d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aa82cf9820b305014f115c1c707c1173d">PANEL_INVERTIR_Y</a>&#160;&#160;&#160;0</td></tr>
+<tr class="memitem:ab629cc3ad518b057fbdc62e9ba824516" id="r_ab629cc3ad518b057fbdc62e9ba824516"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ab629cc3ad518b057fbdc62e9ba824516">PANEL_ROTACION_DEG</a>&#160;&#160;&#160;0.0f</td></tr>
+<tr class="memitem:afb8b1a910399c2aebfe466b2004987da" id="r_afb8b1a910399c2aebfe466b2004987da"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#afb8b1a910399c2aebfe466b2004987da">PANEL_Z_UMBRAL</a>&#160;&#160;&#160;3300</td></tr>
+<tr class="memitem:a827236cd343eeebe90ccc5d878c0d8b7" id="r_a827236cd343eeebe90ccc5d878c0d8b7"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a827236cd343eeebe90ccc5d878c0d8b7">PANEL_DISPERSION_MAX</a>&#160;&#160;&#160;120</td></tr>
+<tr id="define-members-7" class="groupHeader"><td colspan="2"><div class="groupHeader">Geometría 3-RRS (mm), tomada del proyecto de referencia (I-M Robotics Lab)</div></td></tr>
+<tr><td colspan="2" class="ititle"><div class="groupText"><p>Medir en el montaje propio y corregir. Brazo i a ángulo 120°·i alrededor de Z: S1 sobre el eje +X, S2 a 120°, S3 a 240° (antihorario visto desde arriba). </p>
+</div></td></tr>
+<tr class="memitem:ab65dab03aea02a6dadd5ec1c1aaa16e5" id="r_ab65dab03aea02a6dadd5ec1c1aaa16e5"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ab65dab03aea02a6dadd5ec1c1aaa16e5">GEO_RADIO_PLATAFORMA_MM</a>&#160;&#160;&#160;71.25f</td></tr>
+<tr class="memitem:afca27eeb80a9139a5253edd7c413b989" id="r_afca27eeb80a9139a5253edd7c413b989"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#afca27eeb80a9139a5253edd7c413b989">GEO_BRAZO_SUPERIOR_MM</a>&#160;&#160;&#160;62.0f</td></tr>
+<tr class="memitem:a7efa03b4d87dc1549761d2ea572788b2" id="r_a7efa03b4d87dc1549761d2ea572788b2"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a7efa03b4d87dc1549761d2ea572788b2">GEO_BRAZO_INFERIOR_MM</a>&#160;&#160;&#160;45.0f</td></tr>
+<tr class="memitem:ab874596e21ed0922e36efd1dc437979d" id="r_ab874596e21ed0922e36efd1dc437979d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ab874596e21ed0922e36efd1dc437979d">GEO_RADIO_BASE_MM</a>&#160;&#160;&#160;40.0f</td></tr>
+<tr class="memitem:a821f8356db83e9d7334ca4bd5c0ef1f6" id="r_a821f8356db83e9d7334ca4bd5c0ef1f6"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a821f8356db83e9d7334ca4bd5c0ef1f6">GEO_ALTURA_MM</a>&#160;&#160;&#160;82.6f</td></tr>
+<tr class="memitem:ae4fc8775231d62840c078aeeb17be124" id="r_ae4fc8775231d62840c078aeeb17be124"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ae4fc8775231d62840c078aeeb17be124">GEO_CODO_AFUERA</a>&#160;&#160;&#160;1</td></tr>
+<tr id="define-members-8" class="groupHeader"><td colspan="2"><div class="groupHeader">Servos MG996R</div></td></tr>
+<tr><td colspan="2" class="ititle"><div class="groupText"><p>MG996R: 0,17 s/60° a 4,8 V y 0,14 s/60° a 6 V sin carga (≈ 350–430 °/s); banda muerta de 5 µs (≈ 0,45° de servo); hasta 2,5 A por servo bloqueado a 6 V. </p>
+</div></td></tr>
+<tr class="memitem:a573f79482f395f83ad05132bd82d7cec" id="r_a573f79482f395f83ad05132bd82d7cec"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a573f79482f395f83ad05132bd82d7cec">SERVO_FRECUENCIA_HZ</a>&#160;&#160;&#160;50u</td></tr>
+<tr class="memitem:a48f33027260d2fa06994a7344c1adbbd" id="r_a48f33027260d2fa06994a7344c1adbbd"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a48f33027260d2fa06994a7344c1adbbd">SERVO_PULSO_0_US</a>&#160;&#160;&#160;500.0f</td></tr>
+<tr class="memitem:ad9130bbc3c1b4328e337f7f94e794ca6" id="r_ad9130bbc3c1b4328e337f7f94e794ca6"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ad9130bbc3c1b4328e337f7f94e794ca6">SERVO_PULSO_180_US</a>&#160;&#160;&#160;2500.0f</td></tr>
+<tr class="memitem:a5b8b150c372711ec0973086180039340" id="r_a5b8b150c372711ec0973086180039340"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a5b8b150c372711ec0973086180039340">SERVO_PULSO_MIN_US</a>&#160;&#160;&#160;1000u</td></tr>
+<tr class="memitem:a5cfa43ff5cdaa8e3325558cff0fd9461" id="r_a5cfa43ff5cdaa8e3325558cff0fd9461"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a5cfa43ff5cdaa8e3325558cff0fd9461">SERVO_PULSO_MAX_US</a>&#160;&#160;&#160;2000u</td></tr>
+<tr class="memitem:a23b88171951bae28708c6593f83894c6" id="r_a23b88171951bae28708c6593f83894c6"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a23b88171951bae28708c6593f83894c6">SERVO_ANG_RF03_MIN_DEG</a></td></tr>
+<tr class="memitem:a306f0c6e57cbfd65a3a6ab8dda56ba00" id="r_a306f0c6e57cbfd65a3a6ab8dda56ba00"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a306f0c6e57cbfd65a3a6ab8dda56ba00">SERVO_ANG_RF03_MAX_DEG</a></td></tr>
+<tr class="memitem:ad579eaf6fd5bf902f1916416f9f28466" id="r_ad579eaf6fd5bf902f1916416f9f28466"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ad579eaf6fd5bf902f1916416f9f28466">SERVO_BARRIDO_DEG_S</a>&#160;&#160;&#160;5.0f</td></tr>
+<tr class="memitem:af91b7d2e16cc7af6171944317de6e32d" id="r_af91b7d2e16cc7af6171944317de6e32d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#af91b7d2e16cc7af6171944317de6e32d">SERVO_RANGO_MARGEN_DEG</a>&#160;&#160;&#160;4.0f</td></tr>
+<tr class="memitem:a5a97adb685e2421ca8b5315f240e384e" id="r_a5a97adb685e2421ca8b5315f240e384e"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a5a97adb685e2421ca8b5315f240e384e">SERVO_RANGO_ANCHO_MIN_DEG</a>&#160;&#160;&#160;10.0f</td></tr>
+<tr class="memitem:a055e2d618f94687aea63d76f0fab92ff" id="r_a055e2d618f94687aea63d76f0fab92ff"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a055e2d618f94687aea63d76f0fab92ff">SERVO_NEUTRO_DEG</a>&#160;&#160;&#160;{ 90.0f, 90.0f, 90.0f }</td></tr>
+<tr class="memitem:a35783e14aef319fd6c5bd219706fb4dd" id="r_a35783e14aef319fd6c5bd219706fb4dd"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a35783e14aef319fd6c5bd219706fb4dd">SERVO_SIGNO</a>&#160;&#160;&#160;{ -1.0f, -1.0f, -1.0f }</td></tr>
+<tr id="define-members-9" class="groupHeader"><td colspan="2"><div class="groupHeader">Driver de servos PCA9685 (I2C)</div></td></tr>
+<tr><td colspan="2" class="ititle"><div class="groupText"><p>Los servos S1, S2 y S3 van en canales consecutivos del PCA9685, a partir de PCA9685_CANAL_S1 (por defecto 0, 1 y 2): así una sola escritura I2C con autoincremento actualiza los tres. </p>
+</div></td></tr>
+<tr class="memitem:a464ab6fe8b9eb5a8703ae0c4f68edc68" id="r_a464ab6fe8b9eb5a8703ae0c4f68edc68"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a464ab6fe8b9eb5a8703ae0c4f68edc68">PCA9685_DIRECCION</a>&#160;&#160;&#160;0x40u</td></tr>
+<tr class="memitem:a299dfdf878f7e8bb9718042a6fa0f60c" id="r_a299dfdf878f7e8bb9718042a6fa0f60c"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a299dfdf878f7e8bb9718042a6fa0f60c">PCA9685_CANAL_S1</a>&#160;&#160;&#160;0u</td></tr>
+<tr class="memitem:acc756b640c95725695314302229700f0" id="r_acc756b640c95725695314302229700f0"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#acc756b640c95725695314302229700f0">PCA9685_I2C_HZ</a>&#160;&#160;&#160;100000u</td></tr>
+<tr class="memitem:a428208cb56874f4ea2f4a4b7443e7e82" id="r_a428208cb56874f4ea2f4a4b7443e7e82"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a428208cb56874f4ea2f4a4b7443e7e82">PCA9685_OSC_HZ</a>&#160;&#160;&#160;25000000.0f</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Parámetros de control, seguridad, geometría y calibración, reunidos en un solo archivo. </p>
+<p>Todo lo que se ajusta en el laboratorio está aquí: frecuencia de muestreo, ganancias PID, límites de inclinación, tiempos de seguridad, geometría de la plataforma 3-RRS y calibración del panel resistivo y de los servos.</p>
+<p>Unidades: posiciones en mm, ángulos en grados, tiempos en ms o µs según el sufijo.</p>
+<p>Este archivo no incluye nada del SDK: lo usan también las pruebas en el computador. </p>
+
+<p class="definition">Definición en el archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Documentación de «define»</h2>
+<a id="a6c5c5dde4014c9f962bca1c3555b4a3a" name="a6c5c5dde4014c9f962bca1c3555b4a3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c5c5dde4014c9f962bca1c3555b4a3a">&#9670;&#160;</a></span>CTRL_FRECUENCIA_HZ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CTRL_FRECUENCIA_HZ&#160;&#160;&#160;100u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Frecuencia del lazo </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00019">19</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a27a37cfd06458d25dfebaf7f9b63ecab" name="a27a37cfd06458d25dfebaf7f9b63ecab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a27a37cfd06458d25dfebaf7f9b63ecab">&#9670;&#160;</a></span>CTRL_PERIODO_US</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CTRL_PERIODO_US&#160;&#160;&#160;(1000000u / <a class="el" href="#a6c5c5dde4014c9f962bca1c3555b4a3a">CTRL_FRECUENCIA_HZ</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>10 000 µs </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00020">20</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a44019fe9c0eb1cd5642cba2c9e594ad6" name="a44019fe9c0eb1cd5642cba2c9e594ad6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44019fe9c0eb1cd5642cba2c9e594ad6">&#9670;&#160;</a></span>CTRL_TS_S</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CTRL_TS_S&#160;&#160;&#160;(1.0f / (float)<a class="el" href="#a6c5c5dde4014c9f962bca1c3555b4a3a">CTRL_FRECUENCIA_HZ</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Ts = 0,01 s </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00021">21</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="ab22fe84f81aa338c538c25195b0b6a3e" name="ab22fe84f81aa338c538c25195b0b6a3e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab22fe84f81aa338c538c25195b0b6a3e">&#9670;&#160;</a></span>FILTRO_ALFA</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define FILTRO_ALFA&#160;&#160;&#160;0.5f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>pasa-bajas de primer orden: y += α·(x − y) </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00069">69</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a28ae087521fb867e2f1ce1fff34c95ae" name="a28ae087521fb867e2f1ce1fff34c95ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a28ae087521fb867e2f1ce1fff34c95ae">&#9670;&#160;</a></span>FILTRO_SALTO_MAX_MM</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define FILTRO_SALTO_MAX_MM&#160;&#160;&#160;35.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>salto mayor en 10 ms = lectura falsa (3,5 m/s) </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00070">70</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a821f8356db83e9d7334ca4bd5c0ef1f6" name="a821f8356db83e9d7334ca4bd5c0ef1f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a821f8356db83e9d7334ca4bd5c0ef1f6">&#9670;&#160;</a></span>GEO_ALTURA_MM</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define GEO_ALTURA_MM&#160;&#160;&#160;82.6f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>h: altura del centro de la plataforma </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00120">120</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a7efa03b4d87dc1549761d2ea572788b2" name="a7efa03b4d87dc1549761d2ea572788b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7efa03b4d87dc1549761d2ea572788b2">&#9670;&#160;</a></span>GEO_BRAZO_INFERIOR_MM</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define GEO_BRAZO_INFERIOR_MM&#160;&#160;&#160;45.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>l2: brazo del servo (eje–codo) </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00118">118</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="afca27eeb80a9139a5253edd7c413b989" name="afca27eeb80a9139a5253edd7c413b989"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afca27eeb80a9139a5253edd7c413b989">&#9670;&#160;</a></span>GEO_BRAZO_SUPERIOR_MM</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define GEO_BRAZO_SUPERIOR_MM&#160;&#160;&#160;62.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>l1: varilla rótula–codo </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00117">117</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="ae4fc8775231d62840c078aeeb17be124" name="ae4fc8775231d62840c078aeeb17be124"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4fc8775231d62840c078aeeb17be124">&#9670;&#160;</a></span>GEO_CODO_AFUERA</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define GEO_CODO_AFUERA&#160;&#160;&#160;1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>1: codo hacia afuera (como el original) </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00121">121</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="ab874596e21ed0922e36efd1dc437979d" name="ab874596e21ed0922e36efd1dc437979d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab874596e21ed0922e36efd1dc437979d">&#9670;&#160;</a></span>GEO_RADIO_BASE_MM</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define GEO_RADIO_BASE_MM&#160;&#160;&#160;40.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>lb: centro de la base a cada eje de servo </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00119">119</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="ab65dab03aea02a6dadd5ec1c1aaa16e5" name="ab65dab03aea02a6dadd5ec1c1aaa16e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab65dab03aea02a6dadd5ec1c1aaa16e5">&#9670;&#160;</a></span>GEO_RADIO_PLATAFORMA_MM</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define GEO_RADIO_PLATAFORMA_MM&#160;&#160;&#160;71.25f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>lp: centro de la plataforma a cada rótula </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00116">116</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a0715f73e9cefb302bbea833290075d21" name="a0715f73e9cefb302bbea833290075d21"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0715f73e9cefb302bbea833290075d21">&#9670;&#160;</a></span>INCLINACION_MAX_DEG</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define INCLINACION_MAX_DEG&#160;&#160;&#160;12.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>inclinación máxima pedida (módulo del vector) </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00048">48</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="ac1f80fb6b6e0e7c0a5e384acd66ee75b" name="ac1f80fb6b6e0e7c0a5e384acd66ee75b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac1f80fb6b6e0e7c0a5e384acd66ee75b">&#9670;&#160;</a></span>PANEL_ALTO_MM</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PANEL_ALTO_MM&#160;&#160;&#160;122.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>alto del área activa (eje Y del panel) </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00085">85</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="af0b70d4e8534f01ad384296960017a97" name="af0b70d4e8534f01ad384296960017a97"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0b70d4e8534f01ad384296960017a97">&#9670;&#160;</a></span>PANEL_ANCHO_MM</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PANEL_ANCHO_MM&#160;&#160;&#160;162.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>ancho del área activa (eje X del panel) </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00084">84</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a827236cd343eeebe90ccc5d878c0d8b7" name="a827236cd343eeebe90ccc5d878c0d8b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a827236cd343eeebe90ccc5d878c0d8b7">&#9670;&#160;</a></span>PANEL_DISPERSION_MAX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PANEL_DISPERSION_MAX&#160;&#160;&#160;120</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Dispersión máxima (máx − mín) de una ráfaga de muestras para aceptarla. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00106">106</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a3ea016357d284d4d117a2201aed3310a" name="a3ea016357d284d4d117a2201aed3310a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ea016357d284d4d117a2201aed3310a">&#9670;&#160;</a></span>PANEL_INTERCAMBIAR_XY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PANEL_INTERCAMBIAR_XY&#160;&#160;&#160;0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>1 si los ejes X e Y del panel están intercambiados respecto a los de la plataforma. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00088">88</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a2952f3c7de382da9049f1522831f5b8e" name="a2952f3c7de382da9049f1522831f5b8e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2952f3c7de382da9049f1522831f5b8e">&#9670;&#160;</a></span>PANEL_INVERTIR_X</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PANEL_INVERTIR_X&#160;&#160;&#160;0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>1 para invertir el eje X (después del intercambio). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00090">90</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="aa82cf9820b305014f115c1c707c1173d" name="aa82cf9820b305014f115c1c707c1173d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa82cf9820b305014f115c1c707c1173d">&#9670;&#160;</a></span>PANEL_INVERTIR_Y</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PANEL_INVERTIR_Y&#160;&#160;&#160;0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>1 para invertir el eje Y (después del intercambio). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00092">92</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="ab629cc3ad518b057fbdc62e9ba824516" name="ab629cc3ad518b057fbdc62e9ba824516"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab629cc3ad518b057fbdc62e9ba824516">&#9670;&#160;</a></span>PANEL_ROTACION_DEG</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PANEL_ROTACION_DEG&#160;&#160;&#160;0.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Giro fino del panel respecto a la plataforma, en grados (antihorario visto desde arriba). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00094">94</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a273d466417029c6dd249cd9a0e049ae1" name="a273d466417029c6dd249cd9a0e049ae1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a273d466417029c6dd249cd9a0e049ae1">&#9670;&#160;</a></span>PANEL_X_CRUDO_MAX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PANEL_X_CRUDO_MAX&#160;&#160;&#160;3750</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>lectura cruda en el borde X+ </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00081">81</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a2ab12753659007d2c19065f8111446bd" name="a2ab12753659007d2c19065f8111446bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ab12753659007d2c19065f8111446bd">&#9670;&#160;</a></span>PANEL_X_CRUDO_MIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PANEL_X_CRUDO_MIN&#160;&#160;&#160;350</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>lectura cruda en el borde X− del área activa </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00080">80</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="ab4a805917f729cf3b1478b05b2d2fbdc" name="ab4a805917f729cf3b1478b05b2d2fbdc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4a805917f729cf3b1478b05b2d2fbdc">&#9670;&#160;</a></span>PANEL_Y_CRUDO_MAX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PANEL_Y_CRUDO_MAX&#160;&#160;&#160;3650</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>lectura cruda en el borde Y+ </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00083">83</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a64287c2dec19046dcdaff611ae7f1182" name="a64287c2dec19046dcdaff611ae7f1182"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64287c2dec19046dcdaff611ae7f1182">&#9670;&#160;</a></span>PANEL_Y_CRUDO_MIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PANEL_Y_CRUDO_MIN&#160;&#160;&#160;450</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>lectura cruda en el borde Y− </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00082">82</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="afb8b1a910399c2aebfe466b2004987da" name="afb8b1a910399c2aebfe466b2004987da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb8b1a910399c2aebfe466b2004987da">&#9670;&#160;</a></span>PANEL_Z_UMBRAL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PANEL_Z_UMBRAL&#160;&#160;&#160;3300</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Umbral de contacto. Panel directo al ADC: hay contacto si Zb − Za &lt; umbral (sin contacto vale ≈ 4095). Con XPT2046: hay contacto si Z1 &gt; umbral (sin contacto Z1 ≈ 0). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00103">103</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a299dfdf878f7e8bb9718042a6fa0f60c" name="a299dfdf878f7e8bb9718042a6fa0f60c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a299dfdf878f7e8bb9718042a6fa0f60c">&#9670;&#160;</a></span>PCA9685_CANAL_S1</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PCA9685_CANAL_S1&#160;&#160;&#160;0u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>canal de S1; S2 y S3 van en los 2 siguientes </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00171">171</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a464ab6fe8b9eb5a8703ae0c4f68edc68" name="a464ab6fe8b9eb5a8703ae0c4f68edc68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a464ab6fe8b9eb5a8703ae0c4f68edc68">&#9670;&#160;</a></span>PCA9685_DIRECCION</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PCA9685_DIRECCION&#160;&#160;&#160;0x40u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>dirección I2C (A0..A5 sin puentear) </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00170">170</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="acc756b640c95725695314302229700f0" name="acc756b640c95725695314302229700f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc756b640c95725695314302229700f0">&#9670;&#160;</a></span>PCA9685_I2C_HZ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PCA9685_I2C_HZ&#160;&#160;&#160;100000u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>I2C en modo estándar: con cables de protoboard y las pull-ups de 10 kΩ del módulo, los flancos son demasiado lentos para 400 kHz (comprobado en el montaje). La trama de 13 bytes tarda ≈ 1,2 ms, muy por debajo de los 10 ms del período. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00175">175</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a428208cb56874f4ea2f4a4b7443e7e82" name="a428208cb56874f4ea2f4a4b7443e7e82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a428208cb56874f4ea2f4a4b7443e7e82">&#9670;&#160;</a></span>PCA9685_OSC_HZ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PCA9685_OSC_HZ&#160;&#160;&#160;25000000.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Frecuencia real del oscilador interno del PCA9685. La nominal es 25 MHz, pero varía de un módulo a otro (en muchos clones está entre 25 y 27 MHz). Ajusta la duración de los pulsos; se calibra con el comando <span class="tt">osc</span> midiendo un pulso con el osciloscopio. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00181">181</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a62e083008b337e0251baa6fff92826fa" name="a62e083008b337e0251baa6fff92826fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a62e083008b337e0251baa6fff92826fa">&#9670;&#160;</a></span>PID_BANDA_INTEGRAL_MM</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PID_BANDA_INTEGRAL_MM&#160;&#160;&#160;25.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>solo se integra con |error| &lt; 25 mm (con 15 mm, un desnivel de 2° dejaba la bola fija a ≈ 15 mm y el integral nunca actuaba) </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00037">37</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a2bd5c2c7a5bd6ecd8a05a9208a8246ed" name="a2bd5c2c7a5bd6ecd8a05a9208a8246ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2bd5c2c7a5bd6ecd8a05a9208a8246ed">&#9670;&#160;</a></span>PID_INTEGRAL_MAX_DEG</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PID_INTEGRAL_MAX_DEG&#160;&#160;&#160;6.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>límite del aporte integral (anti-windup); cubre el desnivel de la plataforma </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00036">36</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="aee243663cc71fd10f4ff8552c3087a26" name="aee243663cc71fd10f4ff8552c3087a26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee243663cc71fd10f4ff8552c3087a26">&#9670;&#160;</a></span>PID_KD</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PID_KD&#160;&#160;&#160;0.060f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>grados por (mm/s) </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00034">34</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a92a0aaeab94f5f64e5ad340e1e9b86dd" name="a92a0aaeab94f5f64e5ad340e1e9b86dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92a0aaeab94f5f64e5ad340e1e9b86dd">&#9670;&#160;</a></span>PID_KI</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PID_KI&#160;&#160;&#160;0.080f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>grados por (mm·s); con 0,04 el desnivel real de la plataforma tardaba en compensarse </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00033">33</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a6b207f9033329febafe1690def5a0dc9" name="a6b207f9033329febafe1690def5a0dc9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b207f9033329febafe1690def5a0dc9">&#9670;&#160;</a></span>PID_KP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PID_KP&#160;&#160;&#160;0.130f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>grados por mm </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00032">32</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a5ff8d9af6f77849295208524307e38b2" name="a5ff8d9af6f77849295208524307e38b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5ff8d9af6f77849295208524307e38b2">&#9670;&#160;</a></span>PID_TAU_D_S</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PID_TAU_D_S&#160;&#160;&#160;0.030f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>constante del filtro de la derivada (s) </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00035">35</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a8c8e35ef76d097847f7e6528bf1cbf39" name="a8c8e35ef76d097847f7e6528bf1cbf39"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c8e35ef76d097847f7e6528bf1cbf39">&#9670;&#160;</a></span>PLANTA_MM_S2_POR_GRADO</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PLANTA_MM_S2_POR_GRADO&#160;&#160;&#160;122.3f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Ganancia de la planta: aceleración de la bola por grado de inclinación, (5/7)·g·π/180 para una esfera maciza que rueda sin deslizar. La usa el prealimentado del seguimiento de trayectorias. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00043">43</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a306f0c6e57cbfd65a3a6ab8dda56ba00" name="a306f0c6e57cbfd65a3a6ab8dda56ba00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a306f0c6e57cbfd65a3a6ab8dda56ba00">&#9670;&#160;</a></span>SERVO_ANG_RF03_MAX_DEG</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SERVO_ANG_RF03_MAX_DEG</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valor:</b><div class="fragment"><div class="line">(((float)<a class="code hl_define" href="#a5cfa43ff5cdaa8e3325558cff0fd9461">SERVO_PULSO_MAX_US</a> - <a class="code hl_define" href="#a48f33027260d2fa06994a7344c1adbbd">SERVO_PULSO_0_US</a>) * 180.0f / \</div>
+<div class="line">(<a class="code hl_define" href="#ad9130bbc3c1b4328e337f7f94e794ca6">SERVO_PULSO_180_US</a> - <a class="code hl_define" href="#a48f33027260d2fa06994a7344c1adbbd">SERVO_PULSO_0_US</a>))</div>
+<div class="ttc" id="aconfig__control_8h_html_a48f33027260d2fa06994a7344c1adbbd"><div class="ttname"><a href="#a48f33027260d2fa06994a7344c1adbbd">SERVO_PULSO_0_US</a></div><div class="ttdeci">#define SERVO_PULSO_0_US</div><div class="ttdef"><b>Definición</b> <a href="config__control_8h_source.html#l00132">config_control.h:132</a></div></div>
+<div class="ttc" id="aconfig__control_8h_html_a5cfa43ff5cdaa8e3325558cff0fd9461"><div class="ttname"><a href="#a5cfa43ff5cdaa8e3325558cff0fd9461">SERVO_PULSO_MAX_US</a></div><div class="ttdeci">#define SERVO_PULSO_MAX_US</div><div class="ttdef"><b>Definición</b> <a href="config__control_8h_source.html#l00135">config_control.h:135</a></div></div>
+<div class="ttc" id="aconfig__control_8h_html_ad9130bbc3c1b4328e337f7f94e794ca6"><div class="ttname"><a href="#ad9130bbc3c1b4328e337f7f94e794ca6">SERVO_PULSO_180_US</a></div><div class="ttdeci">#define SERVO_PULSO_180_US</div><div class="ttdef"><b>Definición</b> <a href="config__control_8h_source.html#l00133">config_control.h:133</a></div></div>
+</div><!-- fragment -->
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00140">140</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a23b88171951bae28708c6593f83894c6" name="a23b88171951bae28708c6593f83894c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23b88171951bae28708c6593f83894c6">&#9670;&#160;</a></span>SERVO_ANG_RF03_MIN_DEG</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SERVO_ANG_RF03_MIN_DEG</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valor:</b><div class="fragment"><div class="line">(((float)<a class="code hl_define" href="#a5b8b150c372711ec0973086180039340">SERVO_PULSO_MIN_US</a> - <a class="code hl_define" href="#a48f33027260d2fa06994a7344c1adbbd">SERVO_PULSO_0_US</a>) * 180.0f / \</div>
+<div class="line">(<a class="code hl_define" href="#ad9130bbc3c1b4328e337f7f94e794ca6">SERVO_PULSO_180_US</a> - <a class="code hl_define" href="#a48f33027260d2fa06994a7344c1adbbd">SERVO_PULSO_0_US</a>))</div>
+<div class="ttc" id="aconfig__control_8h_html_a5b8b150c372711ec0973086180039340"><div class="ttname"><a href="#a5b8b150c372711ec0973086180039340">SERVO_PULSO_MIN_US</a></div><div class="ttdeci">#define SERVO_PULSO_MIN_US</div><div class="ttdef"><b>Definición</b> <a href="config__control_8h_source.html#l00134">config_control.h:134</a></div></div>
+</div><!-- fragment --><p>Ángulos de servo equivalentes a los límites de RF-03 (45° y 135° con 500–2500 µs). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00138">138</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="ad579eaf6fd5bf902f1916416f9f28466" name="ad579eaf6fd5bf902f1916416f9f28466"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad579eaf6fd5bf902f1916416f9f28466">&#9670;&#160;</a></span>SERVO_BARRIDO_DEG_S</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SERVO_BARRIDO_DEG_S&#160;&#160;&#160;5.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Rango seguro de cada servo (comando <span class="tt">rango</span>): ángulos entre los que el brazo no choca. Por defecto es el de RF-03; <span class="tt">rango N +</span> / <span class="tt">rango N -</span> lo mide barriendo el servo despacio hasta que el usuario avisa que el brazo tocó. Todo ángulo enviado a un servo (control, <span class="tt">inc</span>, <span class="tt">servo</span>) se recorta a este rango. velocidad del barrido de <span class="tt">rango</span> </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00149">149</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a573f79482f395f83ad05132bd82d7cec" name="a573f79482f395f83ad05132bd82d7cec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a573f79482f395f83ad05132bd82d7cec">&#9670;&#160;</a></span>SERVO_FRECUENCIA_HZ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SERVO_FRECUENCIA_HZ&#160;&#160;&#160;50u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>RF-03: 50 Hz nominal, período de 20 ms </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00131">131</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a055e2d618f94687aea63d76f0fab92ff" name="a055e2d618f94687aea63d76f0fab92ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a055e2d618f94687aea63d76f0fab92ff">&#9670;&#160;</a></span>SERVO_NEUTRO_DEG</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SERVO_NEUTRO_DEG&#160;&#160;&#160;{ 90.0f, 90.0f, 90.0f }</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Ángulo del servo (0..180°) con el que la plataforma queda plana. Se calibra con <span class="tt">neutro</span>. comando <span class="tt">neutro</span> </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00154">154</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a48f33027260d2fa06994a7344c1adbbd" name="a48f33027260d2fa06994a7344c1adbbd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a48f33027260d2fa06994a7344c1adbbd">&#9670;&#160;</a></span>SERVO_PULSO_0_US</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SERVO_PULSO_0_US&#160;&#160;&#160;500.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>ancho de pulso para 0° </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00132">132</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="ad9130bbc3c1b4328e337f7f94e794ca6" name="ad9130bbc3c1b4328e337f7f94e794ca6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9130bbc3c1b4328e337f7f94e794ca6">&#9670;&#160;</a></span>SERVO_PULSO_180_US</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SERVO_PULSO_180_US&#160;&#160;&#160;2500.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>ancho de pulso para 180° </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00133">133</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a5cfa43ff5cdaa8e3325558cff0fd9461" name="a5cfa43ff5cdaa8e3325558cff0fd9461"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5cfa43ff5cdaa8e3325558cff0fd9461">&#9670;&#160;</a></span>SERVO_PULSO_MAX_US</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SERVO_PULSO_MAX_US&#160;&#160;&#160;2000u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>RF-03: nunca más de 2,0 ms </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00135">135</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a5b8b150c372711ec0973086180039340" name="a5b8b150c372711ec0973086180039340"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b8b150c372711ec0973086180039340">&#9670;&#160;</a></span>SERVO_PULSO_MIN_US</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SERVO_PULSO_MIN_US&#160;&#160;&#160;1000u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>RF-03: nunca menos de 1,0 ms </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00134">134</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a5a97adb685e2421ca8b5315f240e384e" name="a5a97adb685e2421ca8b5315f240e384e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a97adb685e2421ca8b5315f240e384e">&#9670;&#160;</a></span>SERVO_RANGO_ANCHO_MIN_DEG</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SERVO_RANGO_ANCHO_MIN_DEG&#160;&#160;&#160;10.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>rango mínimo aceptado (max − min) </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00151">151</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="af91b7d2e16cc7af6171944317de6e32d" name="af91b7d2e16cc7af6171944317de6e32d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af91b7d2e16cc7af6171944317de6e32d">&#9670;&#160;</a></span>SERVO_RANGO_MARGEN_DEG</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SERVO_RANGO_MARGEN_DEG&#160;&#160;&#160;4.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>el límite queda este margen antes del tope </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00150">150</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a35783e14aef319fd6c5bd219706fb4dd" name="a35783e14aef319fd6c5bd219706fb4dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35783e14aef319fd6c5bd219706fb4dd">&#9670;&#160;</a></span>SERVO_SIGNO</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SERVO_SIGNO&#160;&#160;&#160;{ -1.0f, -1.0f, -1.0f }</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Sentido de giro: ángulo_servo = neutro + signo·(ángulo_brazo − ángulo_brazo_plano). −1 corresponde al montaje del proyecto original (servo y brazo hacia afuera). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00159">159</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="aabae8f1d019e479884e1e0fb74dbc07e" name="aabae8f1d019e479884e1e0fb74dbc07e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aabae8f1d019e479884e1e0fb74dbc07e">&#9670;&#160;</a></span>SERVO_VEL_MAX_DEG_S</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SERVO_VEL_MAX_DEG_S&#160;&#160;&#160;300.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>rampa por debajo de la velocidad del MG996R </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00049">49</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="ab7dabf9cd57b7d8adb622e4cab18f853" name="ab7dabf9cd57b7d8adb622e4cab18f853"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7dabf9cd57b7d8adb622e4cab18f853">&#9670;&#160;</a></span>TELEMETRIA_PERIODO_MS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define TELEMETRIA_PERIODO_MS&#160;&#160;&#160;50u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>una línea cada 50 ms (si está activa) </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00062">62</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a81ffd9f61ba5f86a78e5906f597420ec" name="a81ffd9f61ba5f86a78e5906f597420ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a81ffd9f61ba5f86a78e5906f597420ec">&#9670;&#160;</a></span>TIEMPO_BOLA_ESTABLE_MS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define TIEMPO_BOLA_ESTABLE_MS&#160;&#160;&#160;300u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>contacto continuo para reanudar solo </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00056">56</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="a64779e350c2fe1afdf53881c0cd2e917" name="a64779e350c2fe1afdf53881c0cd2e917"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64779e350c2fe1afdf53881c0cd2e917">&#9670;&#160;</a></span>TIEMPO_SIN_BOLA_MS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define TIEMPO_SIN_BOLA_MS&#160;&#160;&#160;500u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>sin contacto más de esto -&gt; plataforma plana </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00055">55</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+<a id="aa184855b27cb15089a40b9aefe89bf02" name="aa184855b27cb15089a40b9aefe89bf02"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa184855b27cb15089a40b9aefe89bf02">&#9670;&#160;</a></span>WATCHDOG_MS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define WATCHDOG_MS&#160;&#160;&#160;100u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>se reinicia si el control se detiene </p>
+
+<p class="definition">Definición en la línea <a class="el" href="config__control_8h_source.html#l00063">63</a> del archivo <a class="el" href="config__control_8h_source.html">config_control.h</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_d422163b96683743ed3963d4aac17747.html">app</a></li><li class="navelem"><a href="config__control_8h.html">config_control.h</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

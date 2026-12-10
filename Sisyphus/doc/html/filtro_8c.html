@@ -1,0 +1,268 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sisyphus: Referencia del archivo app/filtro.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sisyphus<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Balanceador de bola 3-RRS con panel resistivo - RP2040</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('filtro_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo filtro.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Implementación del filtro de posición (ver <a class="el" href="filtro_8h.html" title="Suavizado de la posición medida antes del PID (el panel resistivo es ruidoso).">filtro.h</a>).  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="filtro_8h_source.html">filtro.h</a>&quot;</code><br />
+</div>
+<p><a href="filtro_8c_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+defines</h2></td></tr>
+<tr class="memitem:a9230124ab56d0de935d6e0f4cb886faa" id="r_a9230124ab56d0de935d6e0f4cb886faa"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a9230124ab56d0de935d6e0f4cb886faa">FILTRO_RECHAZOS_MAX</a>&#160;&#160;&#160;3u</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:a79058ede1236a0bac3b1964ca7a6c612" id="r_a79058ede1236a0bac3b1964ca7a6c612"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a79058ede1236a0bac3b1964ca7a6c612">filtro_iniciar</a> (<a class="el" href="structfiltro__t.html">filtro_t</a> *f, float alfa, float salto_max)</td></tr>
+<tr class="memitem:a0ac9e4f3f041d877974589498884a935" id="r_a0ac9e4f3f041d877974589498884a935"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0ac9e4f3f041d877974589498884a935">filtro_reiniciar</a> (<a class="el" href="structfiltro__t.html">filtro_t</a> *f)</td></tr>
+<tr class="memitem:ad3e1bd95dc718e205409fe997503bd80" id="r_ad3e1bd95dc718e205409fe997503bd80"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad3e1bd95dc718e205409fe997503bd80">filtro_actualizar</a> (<a class="el" href="structfiltro__t.html">filtro_t</a> *f, float x)</td></tr>
+<tr class="memdesc:ad3e1bd95dc718e205409fe997503bd80"><td class="mdescLeft">&#160;</td><td class="mdescRight">Procesa una muestra.  <br /></td></tr>
+<tr class="memitem:abf38ec6839824b0ad2f90f516f2da710" id="r_abf38ec6839824b0ad2f90f516f2da710"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#abf38ec6839824b0ad2f90f516f2da710">filtro_valor</a> (const <a class="el" href="structfiltro__t.html">filtro_t</a> *f)</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Implementación del filtro de posición (ver <a class="el" href="filtro_8h.html" title="Suavizado de la posición medida antes del PID (el panel resistivo es ruidoso).">filtro.h</a>). </p>
+
+<p class="definition">Definición en el archivo <a class="el" href="filtro_8c_source.html">filtro.c</a>.</p>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Documentación de «define»</h2>
+<a id="a9230124ab56d0de935d6e0f4cb886faa" name="a9230124ab56d0de935d6e0f4cb886faa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9230124ab56d0de935d6e0f4cb886faa">&#9670;&#160;</a></span>FILTRO_RECHAZOS_MAX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define FILTRO_RECHAZOS_MAX&#160;&#160;&#160;3u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Rechazos seguidos tras los cuales se acepta la nueva posición (la bola sí se movió: p. ej. alguien la levantó y la puso en otro lugar sin que se perdiera el contacto). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="filtro_8c_source.html#l00009">9</a> del archivo <a class="el" href="filtro_8c_source.html">filtro.c</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="ad3e1bd95dc718e205409fe997503bd80" name="ad3e1bd95dc718e205409fe997503bd80"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3e1bd95dc718e205409fe997503bd80">&#9670;&#160;</a></span>filtro_actualizar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool filtro_actualizar </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structfiltro__t.html">filtro_t</a> *</td>          <td class="paramname"><span class="paramname"><em>f</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>x</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Procesa una muestra. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>true si la muestra se aceptó; false si se descartó por salto. </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="filtro_8c_source.html#l00030">30</a> del archivo <a class="el" href="filtro_8c_source.html">filtro.c</a>.</p>
+
+</div>
+</div>
+<a id="a79058ede1236a0bac3b1964ca7a6c612" name="a79058ede1236a0bac3b1964ca7a6c612"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79058ede1236a0bac3b1964ca7a6c612">&#9670;&#160;</a></span>filtro_iniciar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void filtro_iniciar </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structfiltro__t.html">filtro_t</a> *</td>          <td class="paramname"><span class="paramname"><em>f</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>alfa</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>salto_max</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="filtro_8c_source.html#l00011">11</a> del archivo <a class="el" href="filtro_8c_source.html">filtro.c</a>.</p>
+
+</div>
+</div>
+<a id="a0ac9e4f3f041d877974589498884a935" name="a0ac9e4f3f041d877974589498884a935"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ac9e4f3f041d877974589498884a935">&#9670;&#160;</a></span>filtro_reiniciar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void filtro_reiniciar </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structfiltro__t.html">filtro_t</a> *</td>          <td class="paramname"><span class="paramname"><em>f</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="filtro_8c_source.html#l00018">18</a> del archivo <a class="el" href="filtro_8c_source.html">filtro.c</a>.</p>
+
+</div>
+</div>
+<a id="abf38ec6839824b0ad2f90f516f2da710" name="abf38ec6839824b0ad2f90f516f2da710"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf38ec6839824b0ad2f90f516f2da710">&#9670;&#160;</a></span>filtro_valor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float filtro_valor </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structfiltro__t.html">filtro_t</a> *</td>          <td class="paramname"><span class="paramname"><em>f</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="filtro_8c_source.html#l00059">59</a> del archivo <a class="el" href="filtro_8c_source.html">filtro.c</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_d422163b96683743ed3963d4aac17747.html">app</a></li><li class="navelem"><a href="filtro_8c.html">filtro.c</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

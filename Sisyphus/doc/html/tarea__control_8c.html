@@ -1,0 +1,403 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sisyphus: Referencia del archivo app/tarea_control.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sisyphus<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Balanceador de bola 3-RRS con panel resistivo - RP2040</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('tarea__control_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo tarea_control.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Implementación del encadenamiento en tiempo real (ver <a class="el" href="tarea__control_8h.html" title="Encadenamiento en tiempo real: temporizador -&gt; panel -&gt; ciclo de control -&gt; servos.">tarea_control.h</a>).  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="tarea__control_8h_source.html">tarea_control.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="config__control_8h_source.html">config_control.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="panel_8h_source.html">panel.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="pines_8h_source.html">pines.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="servos__pca9685_8h_source.html">servos_pca9685.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="temporizador_8h_source.html">temporizador.h</a>&quot;</code><br />
+<code>#include &quot;hardware/gpio.h&quot;</code><br />
+<code>#include &quot;hardware/irq.h&quot;</code><br />
+<code>#include &quot;hardware/sync.h&quot;</code><br />
+</div>
+<p><a href="tarea__control_8c_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:a645bef3d14d73544f54f8cf30d18b60f" id="r_a645bef3d14d73544f54f8cf30d18b60f"><td class="memItemLeft">static void __not_in_flash_func&#160;</td><td class="memItemRight"><a class="el" href="#a645bef3d14d73544f54f8cf30d18b60f">inicio_periodo</a> (void)</td></tr>
+<tr class="memitem:a1b057a0abb7375f26991e4c8b845caef" id="r_a1b057a0abb7375f26991e4c8b845caef"><td class="memItemLeft">static void __not_in_flash_func&#160;</td><td class="memItemRight"><a class="el" href="#a1b057a0abb7375f26991e4c8b845caef">fin_adquisicion</a> (void)</td></tr>
+<tr class="memitem:af9ae55d8227fae9a40d384f72a1dc62e" id="r_af9ae55d8227fae9a40d384f72a1dc62e"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#af9ae55d8227fae9a40d384f72a1dc62e">isr_control</a> (void)</td></tr>
+<tr class="memitem:a0de1f63de7b7f42a81efd47f8d21c00b" id="r_a0de1f63de7b7f42a81efd47f8d21c00b"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a0de1f63de7b7f42a81efd47f8d21c00b">tarea_control_iniciar</a> (const <a class="el" href="structcalibracion__t.html">calibracion_t</a> *cal)</td></tr>
+<tr class="memdesc:a0de1f63de7b7f42a81efd47f8d21c00b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicia el núcleo de control, el panel, la IRQ de software y el temporizador.  <br /></td></tr>
+<tr class="memitem:a0951b0e19c645a42c24cbbb257074089" id="r_a0951b0e19c645a42c24cbbb257074089"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a0951b0e19c645a42c24cbbb257074089">tarea_control_ciclos</a> (void)</td></tr>
+<tr class="memdesc:a0951b0e19c645a42c24cbbb257074089"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ciclos de control completados (el lazo principal lo usa como "latido").  <br /></td></tr>
+<tr class="memitem:a6742d47ba0675bb755edb96e705747f1" id="r_a6742d47ba0675bb755edb96e705747f1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6742d47ba0675bb755edb96e705747f1">tarea_control_copiar</a> (<a class="el" href="structsisyphus__estado__t.html">sisyphus_estado_t</a> *e, <a class="el" href="structtel__tiempos__t.html">tel_tiempos_t</a> *t)</td></tr>
+<tr class="memdesc:a6742d47ba0675bb755edb96e705747f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copia consistente del estado para la telemetría y reinicia el máximo de tiempo. Las interrupciones se deshabilitan solo durante la copia (unos µs).  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:ae415c5438b36613274d663fe85b9fe34" id="r_ae415c5438b36613274d663fe85b9fe34"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="#ae415c5438b36613274d663fe85b9fe34">s_irq_control</a> = -1</td></tr>
+<tr class="memitem:a96912a931717fadb3918016acd7fef15" id="r_a96912a931717fadb3918016acd7fef15"><td class="memItemLeft">static volatile uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a96912a931717fadb3918016acd7fef15">s_ciclos</a></td></tr>
+<tr class="memitem:a76e8e7edc8ee53d407306fdef5ce37f7" id="r_a76e8e7edc8ee53d407306fdef5ce37f7"><td class="memItemLeft">static volatile uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a76e8e7edc8ee53d407306fdef5ce37f7">s_t_max_us</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Implementación del encadenamiento en tiempo real (ver <a class="el" href="tarea__control_8h.html" title="Encadenamiento en tiempo real: temporizador -&gt; panel -&gt; ciclo de control -&gt; servos.">tarea_control.h</a>). </p>
+
+<p class="definition">Definición en el archivo <a class="el" href="tarea__control_8c_source.html">tarea_control.c</a>.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="a1b057a0abb7375f26991e4c8b845caef" name="a1b057a0abb7375f26991e4c8b845caef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b057a0abb7375f26991e4c8b845caef">&#9670;&#160;</a></span>fin_adquisicion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void __not_in_flash_func fin_adquisicion </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>DMA_IRQ_0, al completar la medida: dejar pendiente el ciclo de control. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tarea__control_8c_source.html#l00027">27</a> del archivo <a class="el" href="tarea__control_8c_source.html">tarea_control.c</a>.</p>
+
+</div>
+</div>
+<a id="a645bef3d14d73544f54f8cf30d18b60f" name="a645bef3d14d73544f54f8cf30d18b60f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a645bef3d14d73544f54f8cf30d18b60f">&#9670;&#160;</a></span>inicio_periodo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void __not_in_flash_func inicio_periodo </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>TIMER_IRQ_0, cada 10 ms: arrancar la medida del panel. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tarea__control_8c_source.html#l00021">21</a> del archivo <a class="el" href="tarea__control_8c_source.html">tarea_control.c</a>.</p>
+
+</div>
+</div>
+<a id="af9ae55d8227fae9a40d384f72a1dc62e" name="af9ae55d8227fae9a40d384f72a1dc62e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9ae55d8227fae9a40d384f72a1dc62e">&#9670;&#160;</a></span>isr_control()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void isr_control </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>IRQ de usuario (prioridad 0x40): un ciclo de control completo. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tarea__control_8c_source.html#l00033">33</a> del archivo <a class="el" href="tarea__control_8c_source.html">tarea_control.c</a>.</p>
+
+</div>
+</div>
+<a id="a0951b0e19c645a42c24cbbb257074089" name="a0951b0e19c645a42c24cbbb257074089"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0951b0e19c645a42c24cbbb257074089">&#9670;&#160;</a></span>tarea_control_ciclos()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t tarea_control_ciclos </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ciclos de control completados (el lazo principal lo usa como "latido"). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tarea__control_8c_source.html#l00074">74</a> del archivo <a class="el" href="tarea__control_8c_source.html">tarea_control.c</a>.</p>
+
+</div>
+</div>
+<a id="a6742d47ba0675bb755edb96e705747f1" name="a6742d47ba0675bb755edb96e705747f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6742d47ba0675bb755edb96e705747f1">&#9670;&#160;</a></span>tarea_control_copiar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tarea_control_copiar </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structsisyphus__estado__t.html">sisyphus_estado_t</a> *</td>          <td class="paramname"><span class="paramname"><em>e</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structtel__tiempos__t.html">tel_tiempos_t</a> *</td>          <td class="paramname"><span class="paramname"><em>t</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copia consistente del estado para la telemetría y reinicia el máximo de tiempo. Las interrupciones se deshabilitan solo durante la copia (unos µs). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tarea__control_8c_source.html#l00083">83</a> del archivo <a class="el" href="tarea__control_8c_source.html">tarea_control.c</a>.</p>
+
+</div>
+</div>
+<a id="a0de1f63de7b7f42a81efd47f8d21c00b" name="a0de1f63de7b7f42a81efd47f8d21c00b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0de1f63de7b7f42a81efd47f8d21c00b">&#9670;&#160;</a></span>tarea_control_iniciar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tarea_control_iniciar </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structcalibracion__t.html">calibracion_t</a> *</td>          <td class="paramname"><span class="paramname"><em>cal</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicia el núcleo de control, el panel, la IRQ de software y el temporizador. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cal</td><td>calibración inicial (la de la flash o la de <a class="el" href="config__control_8h.html" title="Parámetros de control, seguridad, geometría y calibración, reunidos en un solo archivo.">config_control.h</a>) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>false si la geometría de esa calibración no tiene solución en plano </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="tarea__control_8c_source.html#l00057">57</a> del archivo <a class="el" href="tarea__control_8c_source.html">tarea_control.c</a>.</p>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentación de variables</h2>
+<a id="a96912a931717fadb3918016acd7fef15" name="a96912a931717fadb3918016acd7fef15"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96912a931717fadb3918016acd7fef15">&#9670;&#160;</a></span>s_ciclos</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint32_t s_ciclos</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="tarea__control_8c_source.html#l00017">17</a> del archivo <a class="el" href="tarea__control_8c_source.html">tarea_control.c</a>.</p>
+
+</div>
+</div>
+<a id="ae415c5438b36613274d663fe85b9fe34" name="ae415c5438b36613274d663fe85b9fe34"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae415c5438b36613274d663fe85b9fe34">&#9670;&#160;</a></span>s_irq_control</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int s_irq_control = -1</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="tarea__control_8c_source.html#l00016">16</a> del archivo <a class="el" href="tarea__control_8c_source.html">tarea_control.c</a>.</p>
+
+</div>
+</div>
+<a id="a76e8e7edc8ee53d407306fdef5ce37f7" name="a76e8e7edc8ee53d407306fdef5ce37f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a76e8e7edc8ee53d407306fdef5ce37f7">&#9670;&#160;</a></span>s_t_max_us</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint32_t s_t_max_us</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="tarea__control_8c_source.html#l00018">18</a> del archivo <a class="el" href="tarea__control_8c_source.html">tarea_control.c</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_d422163b96683743ed3963d4aac17747.html">app</a></li><li class="navelem"><a href="tarea__control_8c.html">tarea_control.c</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

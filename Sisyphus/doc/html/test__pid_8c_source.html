@@ -1,0 +1,218 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sisyphus: Archivo de código fuente test/test_pid.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sisyphus<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Balanceador de bola 3-RRS con panel resistivo - RP2040</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('test__pid_8c_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">test_pid.c</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="test__pid_8c.html">Ir a la documentación de este archivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;<a class="code" href="prueba_8h.html">prueba.h</a>&quot;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &quot;<a class="code" href="pid_8h.html">pid.h</a>&quot;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="foldopen" id="foldopen00008" data-start="{" data-end="}">
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno"><a class="line" href="test__pid_8c.html#a840291bc02cba5474a4cb46a9b9566fe">    8</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe">main</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span>{</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>    <a class="code hl_struct" href="structpid__ctrl__t.html">pid_ctrl_t</a> c;</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>    <span class="comment">/* 1. Solo P: salida = kp·e, con e = medida − referencia. */</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>    <a class="code hl_function" href="pid_8c.html#a73972ad560a2880ee236e77dd2caeb9f">pid_iniciar</a>(&amp;c, 0.1f, 0.0f, 0.0f, 0.03f, 0.01f, 12.0f, 4.0f, 1000.0f);</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    <a class="code hl_define" href="prueba_8h.html#aa73daf34bdff64d27668403193226233">VERIFICAR</a>(<a class="code hl_define" href="prueba_8h.html#a932e688a46b7428a6b5045664d737270">CERCA</a>(<a class="code hl_function" href="pid_8c.html#a909d57e803a02f59b74c8e902b87c3b5">pid_actualizar</a>(&amp;c, 0.0f, 0.0f, 20.0f), 2.0f, 1e-6), <span class="stringliteral">&quot;P positivo&quot;</span>);</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    <a class="code hl_define" href="prueba_8h.html#aa73daf34bdff64d27668403193226233">VERIFICAR</a>(<a class="code hl_define" href="prueba_8h.html#a932e688a46b7428a6b5045664d737270">CERCA</a>(<a class="code hl_function" href="pid_8c.html#a909d57e803a02f59b74c8e902b87c3b5">pid_actualizar</a>(&amp;c, 0.0f, 0.0f, -30.0f), -3.0f, 1e-6), <span class="stringliteral">&quot;P negativo&quot;</span>);</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    <span class="comment">/* 2. Saturación simétrica. */</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    <a class="code hl_define" href="prueba_8h.html#aa73daf34bdff64d27668403193226233">VERIFICAR</a>(<a class="code hl_define" href="prueba_8h.html#a932e688a46b7428a6b5045664d737270">CERCA</a>(<a class="code hl_function" href="pid_8c.html#a909d57e803a02f59b74c8e902b87c3b5">pid_actualizar</a>(&amp;c, 0.0f, 0.0f, 500.0f), 12.0f, 1e-6), <span class="stringliteral">&quot;saturación +&quot;</span>);</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <a class="code hl_define" href="prueba_8h.html#aa73daf34bdff64d27668403193226233">VERIFICAR</a>(<a class="code hl_define" href="prueba_8h.html#a932e688a46b7428a6b5045664d737270">CERCA</a>(<a class="code hl_function" href="pid_8c.html#a909d57e803a02f59b74c8e902b87c3b5">pid_actualizar</a>(&amp;c, 0.0f, 0.0f, -500.0f), -12.0f, 1e-6), <span class="stringliteral">&quot;saturación −&quot;</span>);</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="comment">/* 3. Integral: con error constante crece ki·Ts·e por paso. */</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <a class="code hl_function" href="pid_8c.html#a73972ad560a2880ee236e77dd2caeb9f">pid_iniciar</a>(&amp;c, 0.0f, 0.5f, 0.0f, 0.03f, 0.01f, 12.0f, 4.0f, 1000.0f);</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; 100; k++) <a class="code hl_function" href="pid_8c.html#a909d57e803a02f59b74c8e902b87c3b5">pid_actualizar</a>(&amp;c, 0.0f, 0.0f, 2.0f);   <span class="comment">/* 1 s con e = 2 */</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <a class="code hl_define" href="prueba_8h.html#aa73daf34bdff64d27668403193226233">VERIFICAR</a>(<a class="code hl_define" href="prueba_8h.html#a932e688a46b7428a6b5045664d737270">CERCA</a>(c.<a class="code hl_variable" href="structpid__ctrl__t.html#aa3d7c73dbe6937c523d915e016c18fc6">integral</a>, 1.0f, 1e-4), <span class="stringliteral">&quot;integral = ki·e·t = 1.0 (es %f)&quot;</span>, (<span class="keywordtype">double</span>)c.<a class="code hl_variable" href="structpid__ctrl__t.html#aa3d7c73dbe6937c523d915e016c18fc6">integral</a>);</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="comment">/* 4. Límite del integral (anti-windup absoluto). */</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; 10000; k++) <a class="code hl_function" href="pid_8c.html#a909d57e803a02f59b74c8e902b87c3b5">pid_actualizar</a>(&amp;c, 0.0f, 0.0f, 2.0f);</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <a class="code hl_define" href="prueba_8h.html#aa73daf34bdff64d27668403193226233">VERIFICAR</a>(<a class="code hl_define" href="prueba_8h.html#a932e688a46b7428a6b5045664d737270">CERCA</a>(c.<a class="code hl_variable" href="structpid__ctrl__t.html#aa3d7c73dbe6937c523d915e016c18fc6">integral</a>, 4.0f, 1e-4), <span class="stringliteral">&quot;integral limitado a 4 (es %f)&quot;</span>, (<span class="keywordtype">double</span>)c.<a class="code hl_variable" href="structpid__ctrl__t.html#aa3d7c73dbe6937c523d915e016c18fc6">integral</a>);</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="comment">/* 5. Integración condicional: saturado por P, el integral no crece. */</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <a class="code hl_function" href="pid_8c.html#a73972ad560a2880ee236e77dd2caeb9f">pid_iniciar</a>(&amp;c, 1.0f, 0.5f, 0.0f, 0.03f, 0.01f, 12.0f, 4.0f, 1000.0f);</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; 300; k++) <a class="code hl_function" href="pid_8c.html#a909d57e803a02f59b74c8e902b87c3b5">pid_actualizar</a>(&amp;c, 0.0f, 0.0f, 50.0f);</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <a class="code hl_define" href="prueba_8h.html#aa73daf34bdff64d27668403193226233">VERIFICAR</a>(<a class="code hl_define" href="prueba_8h.html#a932e688a46b7428a6b5045664d737270">CERCA</a>(c.<a class="code hl_variable" href="structpid__ctrl__t.html#aa3d7c73dbe6937c523d915e016c18fc6">integral</a>, 0.0f, 1e-6), <span class="stringliteral">&quot;sin windup con salida saturada (es %f)&quot;</span>, (<span class="keywordtype">double</span>)c.<a class="code hl_variable" href="structpid__ctrl__t.html#aa3d7c73dbe6937c523d915e016c18fc6">integral</a>);</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="comment">/* ... y al volver el error se recupera de inmediato (sin arrastre). */</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keywordtype">float</span> u = <a class="code hl_function" href="pid_8c.html#a909d57e803a02f59b74c8e902b87c3b5">pid_actualizar</a>(&amp;c, 0.0f, 0.0f, -1.0f);</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <a class="code hl_define" href="prueba_8h.html#aa73daf34bdff64d27668403193226233">VERIFICAR</a>(u &lt; 0.0f, <span class="stringliteral">&quot;respuesta inmediata al cambiar el signo del error (u = %f)&quot;</span>, (<span class="keywordtype">double</span>)u);</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="comment">/* 6. Derivada sobre la medida: un salto de la referencia no produce golpe. */</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <a class="code hl_function" href="pid_8c.html#a73972ad560a2880ee236e77dd2caeb9f">pid_iniciar</a>(&amp;c, 0.0f, 0.0f, 1.0f, 0.03f, 0.01f, 12.0f, 4.0f, 1000.0f);</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; 10; k++) <a class="code hl_function" href="pid_8c.html#a909d57e803a02f59b74c8e902b87c3b5">pid_actualizar</a>(&amp;c, 0.0f, 0.0f, 5.0f);</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    u = <a class="code hl_function" href="pid_8c.html#a909d57e803a02f59b74c8e902b87c3b5">pid_actualizar</a>(&amp;c, 30.0f, 0.0f, 5.0f);   <span class="comment">/* cambia la referencia, la medida no */</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <a class="code hl_define" href="prueba_8h.html#aa73daf34bdff64d27668403193226233">VERIFICAR</a>(<a class="code hl_define" href="prueba_8h.html#a932e688a46b7428a6b5045664d737270">CERCA</a>(u, 0.0f, 1e-6), <span class="stringliteral">&quot;sin golpe derivativo al cambiar la referencia (u = %f)&quot;</span>, (<span class="keywordtype">double</span>)u);</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="comment">/* 7. Derivada filtrada: rampa de 100 mm/s -&gt; D tiende a kd·100. */</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <a class="code hl_function" href="pid_8c.html#a73972ad560a2880ee236e77dd2caeb9f">pid_iniciar</a>(&amp;c, 0.0f, 0.0f, 0.02f, 0.03f, 0.01f, 12.0f, 4.0f, 1000.0f);</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; 100; k++) u = <a class="code hl_function" href="pid_8c.html#a909d57e803a02f59b74c8e902b87c3b5">pid_actualizar</a>(&amp;c, 0.0f, 0.0f, (<span class="keywordtype">float</span>)k * 1.0f);</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <a class="code hl_define" href="prueba_8h.html#aa73daf34bdff64d27668403193226233">VERIFICAR</a>(<a class="code hl_define" href="prueba_8h.html#a932e688a46b7428a6b5045664d737270">CERCA</a>(u, 2.0f, 1e-3), <span class="stringliteral">&quot;derivada en régimen = kd·v = 2.0 (es %f)&quot;</span>, (<span class="keywordtype">double</span>)u);</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="comment">/* y el filtro amortigua un escalón de medida (ruido de un solo punto). */</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <a class="code hl_function" href="pid_8c.html#a73972ad560a2880ee236e77dd2caeb9f">pid_iniciar</a>(&amp;c, 0.0f, 0.0f, 0.02f, 0.03f, 0.01f, 12.0f, 4.0f, 1000.0f);</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <a class="code hl_function" href="pid_8c.html#a909d57e803a02f59b74c8e902b87c3b5">pid_actualizar</a>(&amp;c, 0.0f, 0.0f, 0.0f);</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    u = <a class="code hl_function" href="pid_8c.html#a909d57e803a02f59b74c8e902b87c3b5">pid_actualizar</a>(&amp;c, 0.0f, 0.0f, 1.0f);        <span class="comment">/* salto de 1 mm: derivada bruta 100 mm/s */</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <a class="code hl_define" href="prueba_8h.html#aa73daf34bdff64d27668403193226233">VERIFICAR</a>(u &lt; 0.6f &amp;&amp; u &gt; 0.4f, <span class="stringliteral">&quot;filtro: β = Ts/(τ+Ts) = 0,25 -&gt; 0,5 (es %f)&quot;</span>, (<span class="keywordtype">double</span>)u);</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="comment">/* 8. Congelar conserva el integral; reiniciar lo borra. */</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <a class="code hl_function" href="pid_8c.html#a73972ad560a2880ee236e77dd2caeb9f">pid_iniciar</a>(&amp;c, 0.0f, 1.0f, 0.0f, 0.03f, 0.01f, 12.0f, 4.0f, 1000.0f);</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; 50; k++) <a class="code hl_function" href="pid_8c.html#a909d57e803a02f59b74c8e902b87c3b5">pid_actualizar</a>(&amp;c, 0.0f, 0.0f, 2.0f);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <a class="code hl_function" href="pid_8c.html#a8db30adbda73789759f9b9a72393e8eb">pid_congelar</a>(&amp;c);</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <a class="code hl_define" href="prueba_8h.html#aa73daf34bdff64d27668403193226233">VERIFICAR</a>(<a class="code hl_define" href="prueba_8h.html#a932e688a46b7428a6b5045664d737270">CERCA</a>(c.<a class="code hl_variable" href="structpid__ctrl__t.html#aa3d7c73dbe6937c523d915e016c18fc6">integral</a>, 1.0f, 1e-4) &amp;&amp; c.<a class="code hl_variable" href="structpid__ctrl__t.html#a6736e14907644d289cac97259f84ccaf">primera</a>, <span class="stringliteral">&quot;congelar conserva el integral&quot;</span>);</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="comment">/* 9. Velocidad de referencia: siguiendo exactamente una rampa, D = 0. */</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <a class="code hl_function" href="pid_8c.html#a73972ad560a2880ee236e77dd2caeb9f">pid_iniciar</a>(&amp;c, 0.0f, 0.0f, 0.05f, 0.03f, 0.01f, 12.0f, 4.0f, 1000.0f);</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; 100; k++) u = <a class="code hl_function" href="pid_8c.html#a909d57e803a02f59b74c8e902b87c3b5">pid_actualizar</a>(&amp;c, (<span class="keywordtype">float</span>)k, 100.0f, (<span class="keywordtype">float</span>)k);</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <a class="code hl_define" href="prueba_8h.html#aa73daf34bdff64d27668403193226233">VERIFICAR</a>(<a class="code hl_define" href="prueba_8h.html#a932e688a46b7428a6b5045664d737270">CERCA</a>(u, 0.0f, 1e-3), <span class="stringliteral">&quot;rampa seguida: sin acción derivativa (u = %f)&quot;</span>, (<span class="keywordtype">double</span>)u);</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="comment">/* 10. Banda de integración: con |e| &gt; banda no se integra. */</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <a class="code hl_function" href="pid_8c.html#a73972ad560a2880ee236e77dd2caeb9f">pid_iniciar</a>(&amp;c, 0.0f, 1.0f, 0.0f, 0.03f, 0.01f, 12.0f, 4.0f, 15.0f);</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; 50; k++) <a class="code hl_function" href="pid_8c.html#a909d57e803a02f59b74c8e902b87c3b5">pid_actualizar</a>(&amp;c, 0.0f, 0.0f, 40.0f);</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <a class="code hl_define" href="prueba_8h.html#aa73daf34bdff64d27668403193226233">VERIFICAR</a>(<a class="code hl_define" href="prueba_8h.html#a932e688a46b7428a6b5045664d737270">CERCA</a>(c.<a class="code hl_variable" href="structpid__ctrl__t.html#aa3d7c73dbe6937c523d915e016c18fc6">integral</a>, 0.0f, 1e-6), <span class="stringliteral">&quot;fuera de la banda no integra&quot;</span>);</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; 50; k++) <a class="code hl_function" href="pid_8c.html#a909d57e803a02f59b74c8e902b87c3b5">pid_actualizar</a>(&amp;c, 0.0f, 0.0f, 10.0f);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="comment">/* 50 pasos · Ts · ki · e = 50·0,01·1·10 = 5 -&gt; limitado a i_max = 4 */</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <a class="code hl_define" href="prueba_8h.html#aa73daf34bdff64d27668403193226233">VERIFICAR</a>(<a class="code hl_define" href="prueba_8h.html#a932e688a46b7428a6b5045664d737270">CERCA</a>(c.<a class="code hl_variable" href="structpid__ctrl__t.html#aa3d7c73dbe6937c523d915e016c18fc6">integral</a>, 4.0f, 1e-4), <span class="stringliteral">&quot;dentro de la banda integra (%f)&quot;</span>, (<span class="keywordtype">double</span>)c.<a class="code hl_variable" href="structpid__ctrl__t.html#aa3d7c73dbe6937c523d915e016c18fc6">integral</a>);</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="comment">/* 11. Reinicio. */</span></div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <a class="code hl_function" href="pid_8c.html#acecd1947725ab0cee53d551b5753a4e5">pid_reiniciar</a>(&amp;c);</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <a class="code hl_define" href="prueba_8h.html#aa73daf34bdff64d27668403193226233">VERIFICAR</a>(c.<a class="code hl_variable" href="structpid__ctrl__t.html#aa3d7c73dbe6937c523d915e016c18fc6">integral</a> == 0.0f &amp;&amp; c.<a class="code hl_variable" href="structpid__ctrl__t.html#a757eac5bb2519fd78a907fb6134b034c">derivada</a> == 0.0f &amp;&amp; c.<a class="code hl_variable" href="structpid__ctrl__t.html#a6736e14907644d289cac97259f84ccaf">primera</a>, <span class="stringliteral">&quot;reinicio&quot;</span>);</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <a class="code hl_define" href="prueba_8h.html#ad84f1b58f823493f59b622609ac8fd25">RESUMEN</a>(<span class="stringliteral">&quot;test_pid&quot;</span>);</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>}</div>
+</div>
+<div class="ttc" id="amain_8c_html_a840291bc02cba5474a4cb46a9b9566fe"><div class="ttname"><a href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe">main</a></div><div class="ttdeci">int main(void)</div><div class="ttdef"><b>Definición</b> <a href="main_8c_source.html#l00076">main.c:76</a></div></div>
+<div class="ttc" id="apid_8c_html_a73972ad560a2880ee236e77dd2caeb9f"><div class="ttname"><a href="pid_8c.html#a73972ad560a2880ee236e77dd2caeb9f">pid_iniciar</a></div><div class="ttdeci">void pid_iniciar(pid_ctrl_t *c, float kp, float ki, float kd, float tau_d, float ts, float u_max, float i_max, float banda_i)</div><div class="ttdef"><b>Definición</b> <a href="pid_8c_source.html#l00023">pid.c:23</a></div></div>
+<div class="ttc" id="apid_8c_html_a8db30adbda73789759f9b9a72393e8eb"><div class="ttname"><a href="pid_8c.html#a8db30adbda73789759f9b9a72393e8eb">pid_congelar</a></div><div class="ttdeci">void pid_congelar(pid_ctrl_t *c)</div><div class="ttdoc">Olvida la derivada y la salida, pero conserva el integral.</div><div class="ttdef"><b>Definición</b> <a href="pid_8c_source.html#l00049">pid.c:49</a></div></div>
+<div class="ttc" id="apid_8c_html_a909d57e803a02f59b74c8e902b87c3b5"><div class="ttname"><a href="pid_8c.html#a909d57e803a02f59b74c8e902b87c3b5">pid_actualizar</a></div><div class="ttdeci">float pid_actualizar(pid_ctrl_t *c, float referencia, float vel_referencia, float medida)</div><div class="ttdef"><b>Definición</b> <a href="pid_8c_source.html#l00058">pid.c:58</a></div></div>
+<div class="ttc" id="apid_8c_html_acecd1947725ab0cee53d551b5753a4e5"><div class="ttname"><a href="pid_8c.html#acecd1947725ab0cee53d551b5753a4e5">pid_reiniciar</a></div><div class="ttdeci">void pid_reiniciar(pid_ctrl_t *c)</div><div class="ttdef"><b>Definición</b> <a href="pid_8c_source.html#l00042">pid.c:42</a></div></div>
+<div class="ttc" id="apid_8h_html"><div class="ttname"><a href="pid_8h.html">pid.h</a></div><div class="ttdoc">Controlador PID discreto genérico, usado una vez por eje (X e Y).</div></div>
+<div class="ttc" id="aprueba_8h_html"><div class="ttname"><a href="prueba_8h.html">prueba.h</a></div><div class="ttdoc">Macros mínimas para las pruebas en el computador (sin dependencias).</div></div>
+<div class="ttc" id="aprueba_8h_html_a932e688a46b7428a6b5045664d737270"><div class="ttname"><a href="prueba_8h.html#a932e688a46b7428a6b5045664d737270">CERCA</a></div><div class="ttdeci">#define CERCA(a, b, tol)</div><div class="ttdef"><b>Definición</b> <a href="prueba_8h_source.html#l00024">prueba.h:24</a></div></div>
+<div class="ttc" id="aprueba_8h_html_aa73daf34bdff64d27668403193226233"><div class="ttname"><a href="prueba_8h.html#aa73daf34bdff64d27668403193226233">VERIFICAR</a></div><div class="ttdeci">#define VERIFICAR(cond,...)</div><div class="ttdef"><b>Definición</b> <a href="prueba_8h_source.html#l00014">prueba.h:14</a></div></div>
+<div class="ttc" id="aprueba_8h_html_ad84f1b58f823493f59b622609ac8fd25"><div class="ttname"><a href="prueba_8h.html#ad84f1b58f823493f59b622609ac8fd25">RESUMEN</a></div><div class="ttdeci">#define RESUMEN(nombre)</div><div class="ttdef"><b>Definición</b> <a href="prueba_8h_source.html#l00026">prueba.h:26</a></div></div>
+<div class="ttc" id="astructpid__ctrl__t_html"><div class="ttname"><a href="structpid__ctrl__t.html">pid_ctrl_t</a></div><div class="ttdef"><b>Definición</b> <a href="pid_8h_source.html#l00030">pid.h:30</a></div></div>
+<div class="ttc" id="astructpid__ctrl__t_html_a6736e14907644d289cac97259f84ccaf"><div class="ttname"><a href="structpid__ctrl__t.html#a6736e14907644d289cac97259f84ccaf">pid_ctrl_t::primera</a></div><div class="ttdeci">bool primera</div><div class="ttdef"><b>Definición</b> <a href="pid_8h_source.html#l00043">pid.h:43</a></div></div>
+<div class="ttc" id="astructpid__ctrl__t_html_a757eac5bb2519fd78a907fb6134b034c"><div class="ttname"><a href="structpid__ctrl__t.html#a757eac5bb2519fd78a907fb6134b034c">pid_ctrl_t::derivada</a></div><div class="ttdeci">float derivada</div><div class="ttdef"><b>Definición</b> <a href="pid_8h_source.html#l00041">pid.h:41</a></div></div>
+<div class="ttc" id="astructpid__ctrl__t_html_aa3d7c73dbe6937c523d915e016c18fc6"><div class="ttname"><a href="structpid__ctrl__t.html#aa3d7c73dbe6937c523d915e016c18fc6">pid_ctrl_t::integral</a></div><div class="ttdeci">float integral</div><div class="ttdef"><b>Definición</b> <a href="pid_8h_source.html#l00040">pid.h:40</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_13e138d54eb8818da29c3992edef070a.html">test</a></li><li class="navelem"><a href="test__pid_8c.html">test_pid.c</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

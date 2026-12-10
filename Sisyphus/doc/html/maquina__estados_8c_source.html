@@ -1,0 +1,269 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sisyphus: Archivo de código fuente app/maquina_estados.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sisyphus<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Balanceador de bola 3-RRS con panel resistivo - RP2040</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('maquina__estados_8c_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">maquina_estados.c</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="maquina__estados_8c.html">Ir a la documentación de este archivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;<a class="code" href="maquina__estados_8h.html">maquina_estados.h</a>&quot;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &quot;<a class="code" href="config__control_8h.html">config_control.h</a>&quot;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno"><a class="line" href="maquina__estados_8c.html#a9e4d2d2486c8f946446a5259e1885089">    8</a></span><span class="preprocessor">#define TICKS_SIN_BOLA     ((TIEMPO_SIN_BOLA_MS * CTRL_FRECUENCIA_HZ) / 1000u)</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno"><a class="line" href="maquina__estados_8c.html#a62108dbfc0527c5b84ce161c515551ee">    9</a></span><span class="preprocessor">#define TICKS_BOLA_ESTABLE ((TIEMPO_BOLA_ESTABLE_MS * CTRL_FRECUENCIA_HZ) / 1000u)</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="maquina__estados_8c.html#ae45d6424f3e249b1668ff964ec846c3a">   11</a></span><span class="keyword">static</span> <a class="code hl_enumeration" href="maquina__estados_8h.html#a1168bdc66168e1a0bd7c8d7c4d7376a4">modo_t</a>        <a class="code hl_variable" href="maquina__estados_8c.html#ae45d6424f3e249b1668ff964ec846c3a">s_modo</a>;</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="maquina__estados_8c.html#aa2bf89ee376d3072c925ca3e19c066ca">   12</a></span><span class="keyword">static</span> <a class="code hl_enumeration" href="maquina__estados_8h.html#aa86a01304cf3d7529e7d8d6e4205b990">causa_pausa_t</a> <a class="code hl_variable" href="maquina__estados_8c.html#aa2bf89ee376d3072c925ca3e19c066ca">s_causa</a>;</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno"><a class="line" href="maquina__estados_8c.html#aa31ac554406afd6031b60049b7e9a359">   13</a></span><span class="keyword">static</span> uint32_t      <a class="code hl_variable" href="maquina__estados_8c.html#aa31ac554406afd6031b60049b7e9a359">s_ticks_sin_bola</a>;</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="maquina__estados_8c.html#a02789e88a5b1cef0c3d0c53e7a4b27e5">   14</a></span><span class="keyword">static</span> uint32_t      <a class="code hl_variable" href="maquina__estados_8c.html#a02789e88a5b1cef0c3d0c53e7a4b27e5">s_ticks_con_bola</a>;</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="foldopen" id="foldopen00016" data-start="{" data-end="}">
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="maquina__estados_8c.html#acfaa27b337df40aee4fd55074fcbbbf3">   16</a></span><span class="keyword">static</span> uint32_t <a class="code hl_function" href="maquina__estados_8c.html#acfaa27b337df40aee4fd55074fcbbbf3">entrar_pausa</a>(<a class="code hl_enumeration" href="maquina__estados_8h.html#aa86a01304cf3d7529e7d8d6e4205b990">causa_pausa_t</a> causa)</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>{</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    <a class="code hl_variable" href="maquina__estados_8c.html#ae45d6424f3e249b1668ff964ec846c3a">s_modo</a>  = <a class="code hl_enumvalue" href="maquina__estados_8h.html#a1168bdc66168e1a0bd7c8d7c4d7376a4a177ca3bd30f075f680ef23c7d778d5ab">MODO_PAUSE</a>;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <a class="code hl_variable" href="maquina__estados_8c.html#aa2bf89ee376d3072c925ca3e19c066ca">s_causa</a> = causa;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <a class="code hl_variable" href="maquina__estados_8c.html#a02789e88a5b1cef0c3d0c53e7a4b27e5">s_ticks_con_bola</a> = 0u;</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="maquina__estados_8h.html#a39fa4bcd1161ae7866d0048de39d611ca28aa262e73cd4f68652c1c7559cb5352">ACC_CONGELAR_PID</a>;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>}</div>
+</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="foldopen" id="foldopen00024" data-start="{" data-end="}">
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="maquina__estados_8c.html#adb5e4253556362290cc4055fec2bd765">   24</a></span><span class="keyword">static</span> uint32_t <a class="code hl_function" href="maquina__estados_8c.html#adb5e4253556362290cc4055fec2bd765">entrar_run</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>{</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <a class="code hl_variable" href="maquina__estados_8c.html#ae45d6424f3e249b1668ff964ec846c3a">s_modo</a>  = <a class="code hl_enumvalue" href="maquina__estados_8h.html#a1168bdc66168e1a0bd7c8d7c4d7376a4a0400be3dffdc31a9fc21ec727d982417">MODO_RUN</a>;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <a class="code hl_variable" href="maquina__estados_8c.html#aa2bf89ee376d3072c925ca3e19c066ca">s_causa</a> = <a class="code hl_enumvalue" href="maquina__estados_8h.html#aa86a01304cf3d7529e7d8d6e4205b990a89eddf4f6d3156fb1c4b5684f4e74212">PAUSA_NINGUNA</a>;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <a class="code hl_variable" href="maquina__estados_8c.html#aa31ac554406afd6031b60049b7e9a359">s_ticks_sin_bola</a> = 0u;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="maquina__estados_8h.html#a39fa4bcd1161ae7866d0048de39d611ca28aa262e73cd4f68652c1c7559cb5352">ACC_CONGELAR_PID</a>;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>}</div>
+</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span></div>
+<div class="foldopen" id="foldopen00033" data-start="{" data-end="}">
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="maquina__estados_8c.html#a049cf3ac87e827b482897a49463ce8d7">   33</a></span><span class="keyword">static</span> uint32_t <a class="code hl_function" href="maquina__estados_8c.html#a049cf3ac87e827b482897a49463ce8d7">arrancar</a>(<span class="keywordtype">bool</span> hay_bola)</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>{</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keywordflow">return</span> hay_bola ? <a class="code hl_function" href="maquina__estados_8c.html#adb5e4253556362290cc4055fec2bd765">entrar_run</a>() : <a class="code hl_function" href="maquina__estados_8c.html#acfaa27b337df40aee4fd55074fcbbbf3">entrar_pausa</a>(<a class="code hl_enumvalue" href="maquina__estados_8h.html#aa86a01304cf3d7529e7d8d6e4205b990ac2f89a77ebae0d86f2089eaa9299ef07">PAUSA_SIN_BOLA</a>);</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>}</div>
+</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="foldopen" id="foldopen00038" data-start="{" data-end="}">
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="maquina__estados_8c.html#a80c7d7ffe41139c297022edb3d40cfc9">   38</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="maquina__estados_8c.html#a80c7d7ffe41139c297022edb3d40cfc9">estados_iniciar</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>{</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <a class="code hl_variable" href="maquina__estados_8c.html#ae45d6424f3e249b1668ff964ec846c3a">s_modo</a>  = <a class="code hl_enumvalue" href="maquina__estados_8h.html#a1168bdc66168e1a0bd7c8d7c4d7376a4a23f442553619b81943503b8ecde3b63c">MODO_INIT</a>;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <a class="code hl_variable" href="maquina__estados_8c.html#aa2bf89ee376d3072c925ca3e19c066ca">s_causa</a> = <a class="code hl_enumvalue" href="maquina__estados_8h.html#aa86a01304cf3d7529e7d8d6e4205b990a89eddf4f6d3156fb1c4b5684f4e74212">PAUSA_NINGUNA</a>;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <a class="code hl_variable" href="maquina__estados_8c.html#aa31ac554406afd6031b60049b7e9a359">s_ticks_sin_bola</a> = 0u;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <a class="code hl_variable" href="maquina__estados_8c.html#a02789e88a5b1cef0c3d0c53e7a4b27e5">s_ticks_con_bola</a> = 0u;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>}</div>
+</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span></div>
+<div class="foldopen" id="foldopen00050" data-start="{" data-end="}">
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="maquina__estados_8c.html#a8d75820f3736753768a17aad023f0c49">   50</a></span>uint32_t <a class="code hl_function" href="maquina__estados_8c.html#a8d75820f3736753768a17aad023f0c49">estados_evento</a>(<a class="code hl_enumeration" href="maquina__estados_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914">evento_t</a> ev, <span class="keywordtype">bool</span> hay_bola)</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>{</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keywordflow">switch</span> (ev) {</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="maquina__estados_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914ade6ef9bf237623cb46fc1f3784a23ba6">EV_CMD_CAL</a>:</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="maquina__estados_8c.html#ae45d6424f3e249b1668ff964ec846c3a">s_modo</a> == <a class="code hl_enumvalue" href="maquina__estados_8h.html#a1168bdc66168e1a0bd7c8d7c4d7376a4a23f442553619b81943503b8ecde3b63c">MODO_INIT</a>) {</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>            <span class="keywordflow">if</span> (hay_bola) <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="maquina__estados_8h.html#a39fa4bcd1161ae7866d0048de39d611cac23bd21dc3b7fd78f5d819346ea66dfb">ACC_RECALIBRAR</a> | <a class="code hl_function" href="maquina__estados_8c.html#a049cf3ac87e827b482897a49463ce8d7">arrancar</a>(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>            <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="maquina__estados_8h.html#a39fa4bcd1161ae7866d0048de39d611cae906af9ff89875ced32be7583dd2f4b1">ACC_ORIGEN_CENTRO</a> | <a class="code hl_function" href="maquina__estados_8c.html#a049cf3ac87e827b482897a49463ce8d7">arrancar</a>(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        }</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        <span class="comment">/* RF-04: en cualquier otro modo, redefinir el origen donde está la bola. */</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        <span class="keywordflow">return</span> hay_bola ? (<a class="code hl_enumvalue" href="maquina__estados_8h.html#a39fa4bcd1161ae7866d0048de39d611cac23bd21dc3b7fd78f5d819346ea66dfb">ACC_RECALIBRAR</a> | <a class="code hl_enumvalue" href="maquina__estados_8h.html#a39fa4bcd1161ae7866d0048de39d611ca28aa262e73cd4f68652c1c7559cb5352">ACC_CONGELAR_PID</a>) : <a class="code hl_enumvalue" href="maquina__estados_8h.html#a39fa4bcd1161ae7866d0048de39d611ca0e0d244bed5db86c95b4760378b5d2b3">ACC_NINGUNA</a>;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="maquina__estados_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914aef7af4ada84376bf6c05e5d7647fd2f3">EV_CMD_RUN</a>:</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="maquina__estados_8c.html#a049cf3ac87e827b482897a49463ce8d7">arrancar</a>(hay_bola);</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="maquina__estados_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914aa30e7d602835bea3f00f77da17d14c05">EV_CMD_PAUSA</a>:</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="maquina__estados_8c.html#acfaa27b337df40aee4fd55074fcbbbf3">entrar_pausa</a>(<a class="code hl_enumvalue" href="maquina__estados_8h.html#aa86a01304cf3d7529e7d8d6e4205b990a702016a7cb6d28f97dd74e3bc80965d0">PAUSA_MANUAL</a>);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="maquina__estados_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914afa728e6f35317117688f93b2f45d7d97">EV_CMD_INIT</a>:</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        <a class="code hl_function" href="maquina__estados_8c.html#a80c7d7ffe41139c297022edb3d40cfc9">estados_iniciar</a>();</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="maquina__estados_8h.html#a39fa4bcd1161ae7866d0048de39d611caa754b559a5162768eb35e5cfdb1f9b62">ACC_REINICIAR_PID</a>;</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="maquina__estados_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914ada726a583a9bcd3097f3688a5fa21d73">EV_CMD_MANUAL</a>:</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        <a class="code hl_variable" href="maquina__estados_8c.html#ae45d6424f3e249b1668ff964ec846c3a">s_modo</a>  = <a class="code hl_enumvalue" href="maquina__estados_8h.html#a1168bdc66168e1a0bd7c8d7c4d7376a4ab8984f67fb0c567a52566c0d5bc3ab2c">MODO_MANUAL</a>;</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        <a class="code hl_variable" href="maquina__estados_8c.html#aa2bf89ee376d3072c925ca3e19c066ca">s_causa</a> = <a class="code hl_enumvalue" href="maquina__estados_8h.html#aa86a01304cf3d7529e7d8d6e4205b990a89eddf4f6d3156fb1c4b5684f4e74212">PAUSA_NINGUNA</a>;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="maquina__estados_8h.html#a39fa4bcd1161ae7866d0048de39d611caa754b559a5162768eb35e5cfdb1f9b62">ACC_REINICIAR_PID</a>;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="keywordflow">default</span>:</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="maquina__estados_8h.html#a39fa4bcd1161ae7866d0048de39d611ca0e0d244bed5db86c95b4760378b5d2b3">ACC_NINGUNA</a>;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    }</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>}</div>
+</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span></div>
+<div class="foldopen" id="foldopen00087" data-start="{" data-end="}">
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="maquina__estados_8c.html#aba3e00c2c5f874da69d83b59dfe8adf1">   87</a></span>uint32_t <a class="code hl_function" href="maquina__estados_8c.html#aba3e00c2c5f874da69d83b59dfe8adf1">estados_tick</a>(<span class="keywordtype">bool</span> hay_bola)</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>{</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="maquina__estados_8c.html#ae45d6424f3e249b1668ff964ec846c3a">s_modo</a> == <a class="code hl_enumvalue" href="maquina__estados_8h.html#a1168bdc66168e1a0bd7c8d7c4d7376a4a0400be3dffdc31a9fc21ec727d982417">MODO_RUN</a>) {</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        <span class="keywordflow">if</span> (hay_bola) {</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>            <a class="code hl_variable" href="maquina__estados_8c.html#aa31ac554406afd6031b60049b7e9a359">s_ticks_sin_bola</a> = 0u;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (++<a class="code hl_variable" href="maquina__estados_8c.html#aa31ac554406afd6031b60049b7e9a359">s_ticks_sin_bola</a> &gt;= <a class="code hl_define" href="maquina__estados_8c.html#a9e4d2d2486c8f946446a5259e1885089">TICKS_SIN_BOLA</a>) {</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>            <span class="keywordflow">return</span> <a class="code hl_function" href="maquina__estados_8c.html#acfaa27b337df40aee4fd55074fcbbbf3">entrar_pausa</a>(<a class="code hl_enumvalue" href="maquina__estados_8h.html#aa86a01304cf3d7529e7d8d6e4205b990ac2f89a77ebae0d86f2089eaa9299ef07">PAUSA_SIN_BOLA</a>);</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        }</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (<a class="code hl_variable" href="maquina__estados_8c.html#ae45d6424f3e249b1668ff964ec846c3a">s_modo</a> == <a class="code hl_enumvalue" href="maquina__estados_8h.html#a1168bdc66168e1a0bd7c8d7c4d7376a4a177ca3bd30f075f680ef23c7d778d5ab">MODO_PAUSE</a> &amp;&amp; <a class="code hl_variable" href="maquina__estados_8c.html#aa2bf89ee376d3072c925ca3e19c066ca">s_causa</a> == <a class="code hl_enumvalue" href="maquina__estados_8h.html#aa86a01304cf3d7529e7d8d6e4205b990ac2f89a77ebae0d86f2089eaa9299ef07">PAUSA_SIN_BOLA</a>) {</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        <span class="keywordflow">if</span> (!hay_bola) {</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>            <a class="code hl_variable" href="maquina__estados_8c.html#a02789e88a5b1cef0c3d0c53e7a4b27e5">s_ticks_con_bola</a> = 0u;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (++<a class="code hl_variable" href="maquina__estados_8c.html#a02789e88a5b1cef0c3d0c53e7a4b27e5">s_ticks_con_bola</a> &gt;= <a class="code hl_define" href="maquina__estados_8c.html#a62108dbfc0527c5b84ce161c515551ee">TICKS_BOLA_ESTABLE</a>) {</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>            <span class="keywordflow">return</span> <a class="code hl_function" href="maquina__estados_8c.html#adb5e4253556362290cc4055fec2bd765">entrar_run</a>();</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>        }</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    }</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="maquina__estados_8h.html#a39fa4bcd1161ae7866d0048de39d611ca0e0d244bed5db86c95b4760378b5d2b3">ACC_NINGUNA</a>;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>}</div>
+</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span> </div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno"><a class="line" href="maquina__estados_8c.html#adc1b8174eb1132c7d8daf6ed0e8425d6">  105</a></span><a class="code hl_enumeration" href="maquina__estados_8h.html#a1168bdc66168e1a0bd7c8d7c4d7376a4">modo_t</a>        <a class="code hl_function" href="maquina__estados_8c.html#adc1b8174eb1132c7d8daf6ed0e8425d6">estados_modo</a>(<span class="keywordtype">void</span>)      { <span class="keywordflow">return</span> <a class="code hl_variable" href="maquina__estados_8c.html#ae45d6424f3e249b1668ff964ec846c3a">s_modo</a>; }</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno"><a class="line" href="maquina__estados_8c.html#a8420a67e682bf00a2492b44fa0790224">  106</a></span><a class="code hl_enumeration" href="maquina__estados_8h.html#aa86a01304cf3d7529e7d8d6e4205b990">causa_pausa_t</a> <a class="code hl_function" href="maquina__estados_8c.html#a8420a67e682bf00a2492b44fa0790224">estados_causa</a>(<span class="keywordtype">void</span>)     { <span class="keywordflow">return</span> <a class="code hl_variable" href="maquina__estados_8c.html#aa2bf89ee376d3072c925ca3e19c066ca">s_causa</a>; }</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno"><a class="line" href="maquina__estados_8c.html#a87a1bb607a909e12c619f10a71659bd0">  108</a></span><span class="keywordtype">bool</span>          <a class="code hl_function" href="maquina__estados_8c.html#a87a1bb607a909e12c619f10a71659bd0">estados_controlar</a>(<span class="keywordtype">void</span>) { <span class="keywordflow">return</span> <a class="code hl_variable" href="maquina__estados_8c.html#ae45d6424f3e249b1668ff964ec846c3a">s_modo</a> == <a class="code hl_enumvalue" href="maquina__estados_8h.html#a1168bdc66168e1a0bd7c8d7c4d7376a4a0400be3dffdc31a9fc21ec727d982417">MODO_RUN</a>; }</div>
+<div class="ttc" id="aconfig__control_8h_html"><div class="ttname"><a href="config__control_8h.html">config_control.h</a></div><div class="ttdoc">Parámetros de control, seguridad, geometría y calibración, reunidos en un solo archivo.</div></div>
+<div class="ttc" id="amaquina__estados_8c_html_a02789e88a5b1cef0c3d0c53e7a4b27e5"><div class="ttname"><a href="maquina__estados_8c.html#a02789e88a5b1cef0c3d0c53e7a4b27e5">s_ticks_con_bola</a></div><div class="ttdeci">static uint32_t s_ticks_con_bola</div><div class="ttdef"><b>Definición</b> <a href="#l00014">maquina_estados.c:14</a></div></div>
+<div class="ttc" id="amaquina__estados_8c_html_a049cf3ac87e827b482897a49463ce8d7"><div class="ttname"><a href="maquina__estados_8c.html#a049cf3ac87e827b482897a49463ce8d7">arrancar</a></div><div class="ttdeci">static uint32_t arrancar(bool hay_bola)</div><div class="ttdef"><b>Definición</b> <a href="#l00033">maquina_estados.c:33</a></div></div>
+<div class="ttc" id="amaquina__estados_8c_html_a62108dbfc0527c5b84ce161c515551ee"><div class="ttname"><a href="maquina__estados_8c.html#a62108dbfc0527c5b84ce161c515551ee">TICKS_BOLA_ESTABLE</a></div><div class="ttdeci">#define TICKS_BOLA_ESTABLE</div><div class="ttdef"><b>Definición</b> <a href="#l00009">maquina_estados.c:9</a></div></div>
+<div class="ttc" id="amaquina__estados_8c_html_a80c7d7ffe41139c297022edb3d40cfc9"><div class="ttname"><a href="maquina__estados_8c.html#a80c7d7ffe41139c297022edb3d40cfc9">estados_iniciar</a></div><div class="ttdeci">void estados_iniciar(void)</div><div class="ttdef"><b>Definición</b> <a href="#l00038">maquina_estados.c:38</a></div></div>
+<div class="ttc" id="amaquina__estados_8c_html_a8420a67e682bf00a2492b44fa0790224"><div class="ttname"><a href="maquina__estados_8c.html#a8420a67e682bf00a2492b44fa0790224">estados_causa</a></div><div class="ttdeci">causa_pausa_t estados_causa(void)</div><div class="ttdef"><b>Definición</b> <a href="#l00106">maquina_estados.c:106</a></div></div>
+<div class="ttc" id="amaquina__estados_8c_html_a87a1bb607a909e12c619f10a71659bd0"><div class="ttname"><a href="maquina__estados_8c.html#a87a1bb607a909e12c619f10a71659bd0">estados_controlar</a></div><div class="ttdeci">bool estados_controlar(void)</div><div class="ttdoc">true si el ciclo debe ejecutar el PID; false si debe mantener la plataforma plana.</div><div class="ttdef"><b>Definición</b> <a href="#l00108">maquina_estados.c:108</a></div></div>
+<div class="ttc" id="amaquina__estados_8c_html_a8d75820f3736753768a17aad023f0c49"><div class="ttname"><a href="maquina__estados_8c.html#a8d75820f3736753768a17aad023f0c49">estados_evento</a></div><div class="ttdeci">uint32_t estados_evento(evento_t ev, bool hay_bola)</div><div class="ttdoc">Atiende un evento recibido por el puerto serial.</div><div class="ttdef"><b>Definición</b> <a href="#l00050">maquina_estados.c:50</a></div></div>
+<div class="ttc" id="amaquina__estados_8c_html_a9e4d2d2486c8f946446a5259e1885089"><div class="ttname"><a href="maquina__estados_8c.html#a9e4d2d2486c8f946446a5259e1885089">TICKS_SIN_BOLA</a></div><div class="ttdeci">#define TICKS_SIN_BOLA</div><div class="ttdef"><b>Definición</b> <a href="#l00008">maquina_estados.c:8</a></div></div>
+<div class="ttc" id="amaquina__estados_8c_html_aa2bf89ee376d3072c925ca3e19c066ca"><div class="ttname"><a href="maquina__estados_8c.html#aa2bf89ee376d3072c925ca3e19c066ca">s_causa</a></div><div class="ttdeci">static causa_pausa_t s_causa</div><div class="ttdef"><b>Definición</b> <a href="#l00012">maquina_estados.c:12</a></div></div>
+<div class="ttc" id="amaquina__estados_8c_html_aa31ac554406afd6031b60049b7e9a359"><div class="ttname"><a href="maquina__estados_8c.html#aa31ac554406afd6031b60049b7e9a359">s_ticks_sin_bola</a></div><div class="ttdeci">static uint32_t s_ticks_sin_bola</div><div class="ttdef"><b>Definición</b> <a href="#l00013">maquina_estados.c:13</a></div></div>
+<div class="ttc" id="amaquina__estados_8c_html_aba3e00c2c5f874da69d83b59dfe8adf1"><div class="ttname"><a href="maquina__estados_8c.html#aba3e00c2c5f874da69d83b59dfe8adf1">estados_tick</a></div><div class="ttdeci">uint32_t estados_tick(bool hay_bola)</div><div class="ttdoc">Se llama una vez por período de control con la validez de la medida.</div><div class="ttdef"><b>Definición</b> <a href="#l00087">maquina_estados.c:87</a></div></div>
+<div class="ttc" id="amaquina__estados_8c_html_acfaa27b337df40aee4fd55074fcbbbf3"><div class="ttname"><a href="maquina__estados_8c.html#acfaa27b337df40aee4fd55074fcbbbf3">entrar_pausa</a></div><div class="ttdeci">static uint32_t entrar_pausa(causa_pausa_t causa)</div><div class="ttdef"><b>Definición</b> <a href="#l00016">maquina_estados.c:16</a></div></div>
+<div class="ttc" id="amaquina__estados_8c_html_adb5e4253556362290cc4055fec2bd765"><div class="ttname"><a href="maquina__estados_8c.html#adb5e4253556362290cc4055fec2bd765">entrar_run</a></div><div class="ttdeci">static uint32_t entrar_run(void)</div><div class="ttdef"><b>Definición</b> <a href="#l00024">maquina_estados.c:24</a></div></div>
+<div class="ttc" id="amaquina__estados_8c_html_adc1b8174eb1132c7d8daf6ed0e8425d6"><div class="ttname"><a href="maquina__estados_8c.html#adc1b8174eb1132c7d8daf6ed0e8425d6">estados_modo</a></div><div class="ttdeci">modo_t estados_modo(void)</div><div class="ttdef"><b>Definición</b> <a href="#l00105">maquina_estados.c:105</a></div></div>
+<div class="ttc" id="amaquina__estados_8c_html_ae45d6424f3e249b1668ff964ec846c3a"><div class="ttname"><a href="maquina__estados_8c.html#ae45d6424f3e249b1668ff964ec846c3a">s_modo</a></div><div class="ttdeci">static modo_t s_modo</div><div class="ttdef"><b>Definición</b> <a href="#l00011">maquina_estados.c:11</a></div></div>
+<div class="ttc" id="amaquina__estados_8h_html"><div class="ttname"><a href="maquina__estados_8h.html">maquina_estados.h</a></div><div class="ttdoc">Modos de operación del sistema.</div></div>
+<div class="ttc" id="amaquina__estados_8h_html_a1168bdc66168e1a0bd7c8d7c4d7376a4"><div class="ttname"><a href="maquina__estados_8h.html#a1168bdc66168e1a0bd7c8d7c4d7376a4">modo_t</a></div><div class="ttdeci">modo_t</div><div class="ttdef"><b>Definición</b> <a href="maquina__estados_8h_source.html#l00030">maquina_estados.h:30</a></div></div>
+<div class="ttc" id="amaquina__estados_8h_html_a1168bdc66168e1a0bd7c8d7c4d7376a4a0400be3dffdc31a9fc21ec727d982417"><div class="ttname"><a href="maquina__estados_8h.html#a1168bdc66168e1a0bd7c8d7c4d7376a4a0400be3dffdc31a9fc21ec727d982417">MODO_RUN</a></div><div class="ttdeci">@ MODO_RUN</div><div class="ttdef"><b>Definición</b> <a href="maquina__estados_8h_source.html#l00032">maquina_estados.h:32</a></div></div>
+<div class="ttc" id="amaquina__estados_8h_html_a1168bdc66168e1a0bd7c8d7c4d7376a4a177ca3bd30f075f680ef23c7d778d5ab"><div class="ttname"><a href="maquina__estados_8h.html#a1168bdc66168e1a0bd7c8d7c4d7376a4a177ca3bd30f075f680ef23c7d778d5ab">MODO_PAUSE</a></div><div class="ttdeci">@ MODO_PAUSE</div><div class="ttdef"><b>Definición</b> <a href="maquina__estados_8h_source.html#l00033">maquina_estados.h:33</a></div></div>
+<div class="ttc" id="amaquina__estados_8h_html_a1168bdc66168e1a0bd7c8d7c4d7376a4a23f442553619b81943503b8ecde3b63c"><div class="ttname"><a href="maquina__estados_8h.html#a1168bdc66168e1a0bd7c8d7c4d7376a4a23f442553619b81943503b8ecde3b63c">MODO_INIT</a></div><div class="ttdeci">@ MODO_INIT</div><div class="ttdef"><b>Definición</b> <a href="maquina__estados_8h_source.html#l00031">maquina_estados.h:31</a></div></div>
+<div class="ttc" id="amaquina__estados_8h_html_a1168bdc66168e1a0bd7c8d7c4d7376a4ab8984f67fb0c567a52566c0d5bc3ab2c"><div class="ttname"><a href="maquina__estados_8h.html#a1168bdc66168e1a0bd7c8d7c4d7376a4ab8984f67fb0c567a52566c0d5bc3ab2c">MODO_MANUAL</a></div><div class="ttdeci">@ MODO_MANUAL</div><div class="ttdef"><b>Definición</b> <a href="maquina__estados_8h_source.html#l00034">maquina_estados.h:34</a></div></div>
+<div class="ttc" id="amaquina__estados_8h_html_a1f1fde62c955c2fe4b5ea8e0dda57914"><div class="ttname"><a href="maquina__estados_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914">evento_t</a></div><div class="ttdeci">evento_t</div><div class="ttdef"><b>Definición</b> <a href="maquina__estados_8h_source.html#l00045">maquina_estados.h:45</a></div></div>
+<div class="ttc" id="amaquina__estados_8h_html_a1f1fde62c955c2fe4b5ea8e0dda57914aa30e7d602835bea3f00f77da17d14c05"><div class="ttname"><a href="maquina__estados_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914aa30e7d602835bea3f00f77da17d14c05">EV_CMD_PAUSA</a></div><div class="ttdeci">@ EV_CMD_PAUSA</div><div class="ttdef"><b>Definición</b> <a href="maquina__estados_8h_source.html#l00048">maquina_estados.h:48</a></div></div>
+<div class="ttc" id="amaquina__estados_8h_html_a1f1fde62c955c2fe4b5ea8e0dda57914ada726a583a9bcd3097f3688a5fa21d73"><div class="ttname"><a href="maquina__estados_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914ada726a583a9bcd3097f3688a5fa21d73">EV_CMD_MANUAL</a></div><div class="ttdeci">@ EV_CMD_MANUAL</div><div class="ttdef"><b>Definición</b> <a href="maquina__estados_8h_source.html#l00050">maquina_estados.h:50</a></div></div>
+<div class="ttc" id="amaquina__estados_8h_html_a1f1fde62c955c2fe4b5ea8e0dda57914ade6ef9bf237623cb46fc1f3784a23ba6"><div class="ttname"><a href="maquina__estados_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914ade6ef9bf237623cb46fc1f3784a23ba6">EV_CMD_CAL</a></div><div class="ttdeci">@ EV_CMD_CAL</div><div class="ttdef"><b>Definición</b> <a href="maquina__estados_8h_source.html#l00046">maquina_estados.h:46</a></div></div>
+<div class="ttc" id="amaquina__estados_8h_html_a1f1fde62c955c2fe4b5ea8e0dda57914aef7af4ada84376bf6c05e5d7647fd2f3"><div class="ttname"><a href="maquina__estados_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914aef7af4ada84376bf6c05e5d7647fd2f3">EV_CMD_RUN</a></div><div class="ttdeci">@ EV_CMD_RUN</div><div class="ttdef"><b>Definición</b> <a href="maquina__estados_8h_source.html#l00047">maquina_estados.h:47</a></div></div>
+<div class="ttc" id="amaquina__estados_8h_html_a1f1fde62c955c2fe4b5ea8e0dda57914afa728e6f35317117688f93b2f45d7d97"><div class="ttname"><a href="maquina__estados_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914afa728e6f35317117688f93b2f45d7d97">EV_CMD_INIT</a></div><div class="ttdeci">@ EV_CMD_INIT</div><div class="ttdef"><b>Definición</b> <a href="maquina__estados_8h_source.html#l00049">maquina_estados.h:49</a></div></div>
+<div class="ttc" id="amaquina__estados_8h_html_a39fa4bcd1161ae7866d0048de39d611ca0e0d244bed5db86c95b4760378b5d2b3"><div class="ttname"><a href="maquina__estados_8h.html#a39fa4bcd1161ae7866d0048de39d611ca0e0d244bed5db86c95b4760378b5d2b3">ACC_NINGUNA</a></div><div class="ttdeci">@ ACC_NINGUNA</div><div class="ttdef"><b>Definición</b> <a href="maquina__estados_8h_source.html#l00055">maquina_estados.h:55</a></div></div>
+<div class="ttc" id="amaquina__estados_8h_html_a39fa4bcd1161ae7866d0048de39d611ca28aa262e73cd4f68652c1c7559cb5352"><div class="ttname"><a href="maquina__estados_8h.html#a39fa4bcd1161ae7866d0048de39d611ca28aa262e73cd4f68652c1c7559cb5352">ACC_CONGELAR_PID</a></div><div class="ttdeci">@ ACC_CONGELAR_PID</div><div class="ttdef"><b>Definición</b> <a href="maquina__estados_8h_source.html#l00059">maquina_estados.h:59</a></div></div>
+<div class="ttc" id="amaquina__estados_8h_html_a39fa4bcd1161ae7866d0048de39d611caa754b559a5162768eb35e5cfdb1f9b62"><div class="ttname"><a href="maquina__estados_8h.html#a39fa4bcd1161ae7866d0048de39d611caa754b559a5162768eb35e5cfdb1f9b62">ACC_REINICIAR_PID</a></div><div class="ttdeci">@ ACC_REINICIAR_PID</div><div class="ttdef"><b>Definición</b> <a href="maquina__estados_8h_source.html#l00058">maquina_estados.h:58</a></div></div>
+<div class="ttc" id="amaquina__estados_8h_html_a39fa4bcd1161ae7866d0048de39d611cac23bd21dc3b7fd78f5d819346ea66dfb"><div class="ttname"><a href="maquina__estados_8h.html#a39fa4bcd1161ae7866d0048de39d611cac23bd21dc3b7fd78f5d819346ea66dfb">ACC_RECALIBRAR</a></div><div class="ttdeci">@ ACC_RECALIBRAR</div><div class="ttdef"><b>Definición</b> <a href="maquina__estados_8h_source.html#l00056">maquina_estados.h:56</a></div></div>
+<div class="ttc" id="amaquina__estados_8h_html_a39fa4bcd1161ae7866d0048de39d611cae906af9ff89875ced32be7583dd2f4b1"><div class="ttname"><a href="maquina__estados_8h.html#a39fa4bcd1161ae7866d0048de39d611cae906af9ff89875ced32be7583dd2f4b1">ACC_ORIGEN_CENTRO</a></div><div class="ttdeci">@ ACC_ORIGEN_CENTRO</div><div class="ttdef"><b>Definición</b> <a href="maquina__estados_8h_source.html#l00057">maquina_estados.h:57</a></div></div>
+<div class="ttc" id="amaquina__estados_8h_html_aa86a01304cf3d7529e7d8d6e4205b990"><div class="ttname"><a href="maquina__estados_8h.html#aa86a01304cf3d7529e7d8d6e4205b990">causa_pausa_t</a></div><div class="ttdeci">causa_pausa_t</div><div class="ttdef"><b>Definición</b> <a href="maquina__estados_8h_source.html#l00038">maquina_estados.h:38</a></div></div>
+<div class="ttc" id="amaquina__estados_8h_html_aa86a01304cf3d7529e7d8d6e4205b990a702016a7cb6d28f97dd74e3bc80965d0"><div class="ttname"><a href="maquina__estados_8h.html#aa86a01304cf3d7529e7d8d6e4205b990a702016a7cb6d28f97dd74e3bc80965d0">PAUSA_MANUAL</a></div><div class="ttdeci">@ PAUSA_MANUAL</div><div class="ttdef"><b>Definición</b> <a href="maquina__estados_8h_source.html#l00041">maquina_estados.h:41</a></div></div>
+<div class="ttc" id="amaquina__estados_8h_html_aa86a01304cf3d7529e7d8d6e4205b990a89eddf4f6d3156fb1c4b5684f4e74212"><div class="ttname"><a href="maquina__estados_8h.html#aa86a01304cf3d7529e7d8d6e4205b990a89eddf4f6d3156fb1c4b5684f4e74212">PAUSA_NINGUNA</a></div><div class="ttdeci">@ PAUSA_NINGUNA</div><div class="ttdef"><b>Definición</b> <a href="maquina__estados_8h_source.html#l00039">maquina_estados.h:39</a></div></div>
+<div class="ttc" id="amaquina__estados_8h_html_aa86a01304cf3d7529e7d8d6e4205b990ac2f89a77ebae0d86f2089eaa9299ef07"><div class="ttname"><a href="maquina__estados_8h.html#aa86a01304cf3d7529e7d8d6e4205b990ac2f89a77ebae0d86f2089eaa9299ef07">PAUSA_SIN_BOLA</a></div><div class="ttdeci">@ PAUSA_SIN_BOLA</div><div class="ttdef"><b>Definición</b> <a href="maquina__estados_8h_source.html#l00040">maquina_estados.h:40</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_d422163b96683743ed3963d4aac17747.html">app</a></li><li class="navelem"><a href="maquina__estados_8c.html">maquina_estados.c</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
