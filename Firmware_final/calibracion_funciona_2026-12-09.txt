@@ -1,0 +1,53 @@
+SISYPHUS - Equipo Lobos - Calibracion que funciona (9 de diciembre de 2026, 20:12) - VERSION FINAL
+=================================================================================
+
+Esta calibracion esta guardada en la flash de la Pico y se carga sola al encender.
+Si se pierde (Pico nueva, 'fabrica', o un firmware con otra version de calibracion),
+se recupera escribiendo estos comandos en el monitor serial, en este orden:
+
+  pausa
+  pid 0.13 0.08 0.04
+  alfa 0.5
+  neutro 1 91.1
+  neutro 2 97.8
+  neutro 3 96
+  signo -1
+  osc 25000000
+  rango 1 57.6 135
+  rango 2 55.7 135
+  rango 3 51.2 135
+  umbral 3850
+  ejes 1 1 1
+  rot 0
+  area 160 120
+  geo 71.25 62 45 40 82.6
+  guardar
+
+Limites del panel (no tienen comando directo: se capturan con 'lim', recorriendo el
+borde con la bola, y 'lim fin'). Valores que funcionan:
+  x_min 339   x_max 3734   y_min 577   y_max 3625
+
+Salida de 'estado' al guardar:
+  #pid kp 0.130 ki 0.080 kd 0.040 alfa 0.50
+  #panel x_min 339 x_max 3734 y_min 577 y_max 3625 umbral 3850
+  #ejes intercambiar 1 invertir_x 1 invertir_y 1 rot 0.0 area 160.0 x 120.0
+  #servos neutro 91.1 97.8 96.0 signo -1 -1 -1 osc_khz 25000.0
+  #rango min 57.6 55.7 51.2 max 135.0 135.0 135.0
+  #geo lp 71.25 l1 62.00 l2 45.00 lb 40.00 h 82.60 incl_max 12.0
+
+Cambios respecto a la primera version que funciono:
+  - Brazo del servo 1 reacomodado un diente mas abajo (quedo alineado con el 2 y el 3).
+  - Neutros nivelados con la bola: el integral queda en ~0,1 grados (antes 2,3).
+  - Derivativo bajado de 0,06 a 0,04: la plataforma ya no vibra con la bola en el centro.
+
+Resultado: con la bola soltada en el centro tras 'cal', error < 3 mm en ambos ejes,
+sin vibracion.
+
+Arranque normal:
+  1. Conectar la Pico (USB) y encender la fuente de 6 V de los servos.
+  2. Abrir el monitor serial (cualquier velocidad, fin de linea "New Line").
+  3. Sostener la plataforma y escribir:  motores on
+  4. Poner la bola en el centro, escribir:  cal   y soltarla.
+
+Para recuperar este programa exacto: mantener BOOTSEL al conectar el USB y arrastrar
+Sisyphus_funciona_2026-12-09.uf2 a la unidad RPI-RP2 (la calibracion de la flash se conserva).

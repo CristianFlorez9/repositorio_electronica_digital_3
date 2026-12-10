@@ -1,2 +1,5 @@
 build
+build-test
+doc
+lazo.csv
 !.vscode/*

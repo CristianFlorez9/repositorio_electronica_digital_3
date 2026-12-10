@@ -1,0 +1,491 @@
+\documentclass[conference]{IEEEtran}
+
+% --------------------------------------------------
+% PAQUETES
+% --------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,}, group-minimum-digits=5, group-separator={\,}}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\arraystretch}{1.12}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\cmd}[1]{\texttt{\small #1}}
+
+\begin{document}
+
+\title{Sisyphus: plataforma de balanceo activo de una esfera con panel resistivo y control PID sobre Raspberry Pi Pico\\
+\large Informe final del proyecto -- Electrónica Digital III}
+
+\author{
+\IEEEauthorblockN{Victor Manuel Ledezma Meneses}
+\IEEEauthorblockA{\textit{Universidad de Antioquia}\\
+\textit{Ingeniería Electrónica}\\
+Medellín, Colombia\\
+victor.ledezma@udea.edu.co}
+\and
+\IEEEauthorblockN{Holman Londoño Restrepo}
+\IEEEauthorblockA{\textit{Universidad de Antioquia}\\
+\textit{Ingeniería Electrónica}\\
+Medellín, Colombia\\
+holman.londono@udea.edu.co}
+\and
+\IEEEauthorblockN{Cristian Florez Grisales}
+\IEEEauthorblockA{\textit{Universidad de Antioquia}\\
+\textit{Ingeniería Electrónica}\\
+Medellín, Colombia\\
+cristian.florezg@udea.edu.co}
+}
+
+\maketitle
+
+\begin{abstract}
+Este informe documenta el desarrollo completo de \textbf{Sisyphus}, un sistema \textit{ball and plate} que mantiene una esfera sobre una plataforma inclinada por un mecanismo paralelo 3-RRS de tres servomotores. La posición de la esfera se mide con un panel táctil resistivo de cuatro hilos leído directamente por el ADC del RP2040, y la inclinación se ejecuta con tres servomotores MG996R a través de un controlador PCA9685. El firmware, escrito en C sobre el Pico SDK, ejecuta un lazo de control de \SI{100}{Hz} disparado por una alarma del temporizador, encadena la adquisición del panel, un PID bi-axial y la cinemática inversa en interrupciones con prioridades asignadas, y mueve los datos del ADC y del bus I2C por DMA. El trabajo sigue la metodología del laboratorio: se delimitó el problema, se especificaron requisitos verificables, se planificaron las pruebas antes de implementar, se seleccionaron alternativas con criterios explícitos, se integró de forma incremental y se validó sobre la plataforma real. En la validación, la esfera desplazada \SI{40}{mm} vuelve al origen en \SI{0.55}{s} y \SI{1.65}{s}, el error en reposo queda por debajo de \SI{7.6}{mm}, el ciclo de control dura como máximo \SI{0.42}{ms} y la plataforma se aplana a los \SI{500}{ms} de retirar la esfera. Se registran además las pruebas que quedaron sin medir y las limitaciones observadas.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Ball and plate, control PID, RP2040, panel resistivo, PCA9685, DMA, interrupciones, trazabilidad, validación.
+\end{IEEEkeywords}
+
+% ==================================================
+\section{Introducción}
+
+Un sistema \textit{ball and plate} es inestable en lazo abierto: cualquier inclinación de la plataforma acelera la esfera, y solo un lazo de control rápido y con tiempos predecibles puede mantenerla en un punto \cite{awtar}. Por eso es un buen caso para aplicar los temas de Electrónica Digital III: interrupciones y sus prioridades, temporizadores por hardware, ADC, DMA, buses seriales y comunicación con un computador.
+
+El proyecto se desarrolló siguiendo la guía metodológica del laboratorio \cite{guia}, cuya idea central es la cadena de trazabilidad \textit{necesidad $\rightarrow$ requisito $\rightarrow$ prueba $\rightarrow$ decisión de diseño $\rightarrow$ implementación $\rightarrow$ evidencia}. El informe se organiza según sus seis fases: interpretación y delimitación (Sección~\ref{sec:f1}), especificación de requisitos (Sección~\ref{sec:f2}), planificación de la verificación (Sección~\ref{sec:f3}), diseño y selección de alternativas (Sección~\ref{sec:f4}), implementación e integración incremental (Sección~\ref{sec:f5}) y validación y cierre (Sección~\ref{sec:f6}).
+
+El código fuente, las pruebas automáticas, los registros de telemetría y las gráficas de este informe están en el repositorio del equipo \cite{repo}.
+
+% ==================================================
+\section{Fase 1: Interpretación y delimitación}
+\label{sec:f1}
+
+\subsection{Descripción operativa}
+El sistema mide de forma continua la posición $(x,y)$ de una esfera sobre un panel resistivo montado en la plataforma, calcula el error respecto a un punto de referencia, obtiene con dos lazos PID la inclinación necesaria en cada eje y la convierte, mediante la cinemática inversa del mecanismo, en el ángulo de cada uno de los tres servomotores. Todo el ciclo se repite cada \SI{10}{ms}. El usuario opera el sistema con comandos de texto por el puerto USB de la Raspberry Pi Pico, por el mismo medio por el que recibe la telemetría.
+
+\subsection{Alcance}
+\textbf{Incluye:} el mecanismo 3-RRS con servomotores a \SI{120}{\degree}; la lectura directa del panel con el ADC; el lazo PID bi-axial a \SI{100}{Hz} en interrupciones; la cinemática inversa; la máquina de estados de operación y seguridad; la calibración por comandos guardada en la memoria flash; la telemetría por USB; y las pruebas automáticas en el computador y de aceptación en la plataforma.
+
+\textbf{No incluye:} visión artificial, funcionamiento con baterías, una PCB propia (el montaje se hizo con módulos y protoboard) ni seguimiento de trayectorias complejas como requisito (el seguimiento de un círculo quedó como función adicional).
+
+\subsection{Restricciones y supuestos}
+\begin{itemize}
+\item Microcontrolador RP2040 (Raspberry Pi Pico) programado en C con el Pico SDK, para aprovechar los periféricos y las interrupciones a bajo nivel.
+\item Presupuesto máximo de \$80.000 COP por integrante, definido en la fase de propuesta.
+\item Geometría mecánica del proyecto de referencia: se conservó el diseño 3D del mecanismo y se cambiaron el sensor y los servomotores.
+\item La esfera debe ser lo bastante pesada para activar el panel resistivo.
+\end{itemize}
+
+\subsection{Riesgos identificados}
+Ruido y pérdidas de contacto en la lectura del panel; corriente de bloqueo de los servomotores (hasta unos \SI{2.5}{A} cada uno) frente a la capacidad de la fuente; latencia del bus I2C dentro del período de control; y holguras mecánicas de los servomotores y las rótulas. Las Secciones~\ref{sec:f5} y~\ref{sec:f6} muestran cómo se materializó cada uno.
+
+% ==================================================
+\section{Fase 2: Especificación de requisitos}
+\label{sec:f2}
+
+Las Tablas~\ref{tab:rf} y~\ref{tab:rnf} presentan los requisitos. Se redactaron como declaraciones únicas y verificables \cite{iso29148}, y los criterios de desempeño dinámico siguen la teoría clásica de control \cite{franklin,ogata}.
+
+Durante la Fase~4 cuatro requisitos funcionales se \textbf{revisaron formalmente}, porque cambiaron las decisiones de diseño que los fijaban: la cámara se reemplazó por el panel resistivo (RF-01), el PWM pasó a generarlo el PCA9685 (RF-03), el pulsador de recalibración se reemplazó por un comando (RF-04) y la telemetría pasó del conversor USB-UART al USB nativo de la Pico (RF-06). La Tabla~\ref{tab:rf} muestra la versión vigente y, entre paréntesis, la original. En ningún caso se cambió el criterio de aprobación para que una prueba pasara: la guía lo prohíbe expresamente \cite{guia}.
+
+\begin{table*}[t]
+\caption{Requisitos funcionales (versión vigente; la original entre paréntesis cuando se revisó)}
+\label{tab:rf}
+\centering
+\begin{tabularx}{\textwidth}{l Y l Y}
+\toprule
+\textbf{ID} & \textbf{Declaración} & \textbf{Fuente} & \textbf{Criterio de verificación} \\
+\midrule
+RF-01 & El sistema deberá adquirir las coordenadas $(x,y)$ de la esfera con un panel resistivo de 4 hilos leído por el ADC, con una actualización constante de \SI{100}{Hz}. (Original: cámara CMOS con región de interés.) & Necesidad de control \cite{awtar} & Frecuencia de adquisición medida en un GPIO de prueba o en la telemetría. \\
+RF-02 & El sistema deberá ejecutar un PID independiente por eje ($X$, $Y$) en cada período de muestreo de \SI{10}{ms}. & Algoritmo de control \cite{astrom} & Inspección del código y tiempo del ciclo $<$ \SI{2}{ms}. \\
+RF-03 & El sistema deberá generar 3 señales PWM a \SI{50}{Hz} con ancho entre \SI{1.0}{ms} y \SI{2.0}{ms}, por medio del PCA9685. (Original: PWM por hardware del RP2040.) & Hoja de datos de los servos \cite{mg996r} & Medición con osciloscopio en los canales del PCA9685. \\
+RF-04 & El sistema deberá permitir redefinir el punto de referencia con el comando \cmd{cal} por el puerto serial. (Original: pulsador por interrupción externa.) & Usabilidad & Cambio de la referencia $(x_0,y_0)$ a la posición de la esfera. \\
+RF-05 & El sistema deberá llevar la plataforma a posición plana si no detecta la esfera durante más de \SI{500}{ms}. & Seguridad & Retiro manual de la esfera y medición del tiempo hasta la posición neutra. \\
+RF-06 & El sistema deberá enviar telemetría (posición, error, salida del PID) por el USB de la Pico cada \SI{50}{ms}. (Original: conversor USB-UART a 115\,200 baudios.) & Monitoreo & Captura e inspección de los datos en una terminal serial. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Requisitos no funcionales, ambientales y normativos}
+\label{tab:rnf}
+\centering
+\begin{tabularx}{\textwidth}{l Y l Y}
+\toprule
+\textbf{ID} & \textbf{Declaración} & \textbf{Fuente} & \textbf{Criterio de verificación} \\
+\midrule
+RNF-01 & El error de posición en estado estacionario no deberá superar $\pm$\SI{10}{mm} respecto al punto de referencia. & Desempeño \cite{franklin} & Medición tras 10 s de estabilización. \\
+RNF-02 & El tiempo de asentamiento ante una perturbación escalón de \SI{5}{cm} deberá ser menor que \SI{3.0}{s}. & Dinámica \cite{ogata} & Gráfica de la telemetría. \\
+RNF-03 & La rutina de control no deberá ocupar más del 20\,\% del período ($<$ \SI{2.0}{ms}). & Eficiencia embebida & Pulso en un GPIO o medición interna del tiempo de ejecución. \\
+RNF-04 & El lazo deberá mantenerse estable, sin oscilaciones divergentes, durante al menos 5 minutos continuos. & Confiabilidad \cite{astrom} & Registro continuo de 5 minutos. \\
+RAMB-01 & El sistema deberá operar en laboratorio entre \SI{15}{\celsius} y \SI{35}{\celsius} sin fallas térmicas. & Entorno de uso & Operación continua en condiciones de laboratorio. \\
+RNORM-01 & La alimentación de los servos deberá incorporar desacople con capacitores de \SI{100}{\micro\farad} y \SI{0.1}{\micro\farad}. & Buenas prácticas EMC \cite{ott} & Inspección del montaje. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+% ==================================================
+\section{Fase 3: Planificación de la verificación}
+\label{sec:f3}
+
+Las pruebas se definieron antes de implementar, en dos niveles. El primero son \textbf{pruebas automáticas en el computador}: los módulos de control (PID, filtro, cinemática, calibración y lazo completo) se compilan para el PC junto con un modelo físico de la esfera, de modo que su lógica se verifica sin la plataforma y antes de arriesgar el hardware. El segundo son las \textbf{pruebas de aceptación} (PA) sobre la plataforma real, que verifican los requisitos (Tabla~\ref{tab:pa}). Para las PA con telemetría, el instrumento es la propia Pico, que reporta una fila cada \SI{50}{ms}; la resolución temporal es por tanto de $\pm$\SI{50}{ms}.
+
+\begin{table*}[t]
+\caption{Pruebas de aceptación planificadas}
+\label{tab:pa}
+\centering
+\begin{tabularx}{\textwidth}{l l Y Y}
+\toprule
+\textbf{PA} & \textbf{Requisitos} & \textbf{Procedimiento} & \textbf{Criterio de aprobación} \\
+\midrule
+PA-01 & RF-01, RNF-03 & Conmutar GP16 al entrar y salir del ciclo de control; medir con osciloscopio. Alternativa: tiempo interno \cmd{t\_ctrl\_us}. & $100 \pm 1$ Hz; tiempo en alto $<$ \SI{2}{ms}. \\
+PA-02 & RF-03 & Medir los canales 0 a 2 del PCA9685 con osciloscopio, llevando los servos a sus extremos. & Período de \SI{20}{ms}; ancho entre 1,0 y \SI{2.0}{ms}. \\
+PA-03 & RF-02, RNF-01 & Esfera en reposo tras \cmd{cal}; registrar \cmd{tel csv}. & Error $<$ \SI{10}{mm} tras 10 s. \\
+PA-04 & RNF-02 & Desplazar la referencia con \cmd{ref} y devolverla al origen; registrar la respuesta. & Asentamiento a $\pm$\SI{5}{mm} en menos de \SI{3}{s}. \\
+PA-05 & RF-04, RF-05 & (a) \cmd{cal} con la esfera fuera del centro; (b) retirar la esfera y devolverla, con telemetría. & (a) el origen pasa a la esfera; (b) PAUSE y plataforma plana a los \SI{500}{ms}. \\
+PA-06 & RNF-04 & Balancear 5 minutos continuos con telemetría. & Sin oscilaciones divergentes ni pérdida de la esfera. \\
+PA-07 & RAMB-01, RNORM-01 & Bitácora de operación e inspección del montaje. & Sin fallas térmicas; capacitores presentes. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+% ==================================================
+\section{Fase 4: Diseño y selección de alternativas}
+\label{sec:f4}
+
+Siguiendo la guía \cite{guia}, una alternativa que incumple una restricción obligatoria se excluye antes de comparar, en lugar de asignarle una puntuación baja. La Tabla~\ref{tab:alt} resume las decisiones (DD).
+
+\begin{table*}[t]
+\caption{Alternativas evaluadas y decisiones de diseño}
+\label{tab:alt}
+\centering
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{3.0cm} Y Y}
+\toprule
+\textbf{Decisión} & \textbf{Elegida} & \textbf{Descartadas y motivo} & \textbf{Justificación} \\
+\midrule
+DD-01 Sensor de posición & Panel resistivo de 4 hilos por ADC & Cámara CMOS ($\approx$30 cuadros/s): \textit{excluida}, no alcanza los \SI{100}{Hz} de RF-01. Cámara con procesamiento propio: el procesamiento no ocurre en el RP2040. Panel con XPT2046: viable, se dejó como variante compilable. & Cientos de lecturas por segundo, independiente de la iluminación y lectura con periféricos propios del RP2040 (SIO, ADC, DMA). \\
+DD-02 Actuadores & 3 $\times$ MG996R & MG90S: par insuficiente para la plataforma con panel. DS3218: mayor costo. & Par de unos 9 a 11~kg$\cdot$cm, piñonería metálica y disponibilidad local \cite{mg996r}. \\
+DD-03 Generación del PWM & PCA9685 por I2C & PWM del RP2040: viable, pero el equipo ya tenía el módulo y este separa la potencia de los servos. & PWM de 12 bits ($\approx$\SI{4.9}{\micro s} por paso a \SI{50}{Hz}), libera GPIO; la latencia del I2C se resuelve enviando la trama por DMA \cite{pca9685}. \\
+DD-04 Alimentación de los servos & Conversor DC/DC SZBK07 a \SI{6}{V} con límite de corriente & Fuente de \SI{5}{V}/\SI{3}{A}: \textit{excluida}, tres servos en bloqueo piden hasta $\approx$\SI{7.5}{A}. & Corriente suficiente, tensión ajustable y límite de corriente como protección; fusible de \SI{5}{A} a la entrada. \\
+DD-05 Interfaz de usuario y telemetría & USB nativo (clase CDC) con comandos de texto & Conversor CP2102 y pulsadores: más conexiones y menos funciones. & Un solo cable para alimentación, comandos, telemetría y recarga del programa (comando \cmd{bootsel}). \\
+DD-06 Temporización del lazo & Alarma del temporizador en tiempo absoluto + IRQ de software & Bucle con \cmd{sleep}: acumula deriva y depende del resto del programa. & Período fijo de \SI{10}{ms} sin deriva; el control no depende del lazo principal. \\
+DD-07 Persistencia de la calibración & Último sector de la flash con CRC-32 & Valores fijos en el código: obligan a recompilar para calibrar. & Calibración por comandos que sobrevive al apagado y se valida al cargarla. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+% ==================================================
+\section{Fase 5: Implementación e integración incremental}
+\label{sec:f5}
+
+\subsection{Hardware}
+La Fig.~\ref{fig:conexiones} muestra las conexiones. El panel usa GP26 y GP27 como entradas del ADC (X+, Y+) y GP21 y GP22 como GPIO (X$-$, Y$-$). El PCA9685 se conecta por I2C0 (GP4, GP5) y se alimenta a \SI{3.3}{V} desde la Pico; los servos se alimentan a \SI{6}{V} desde el DC/DC, con tierra común. GP16 y GP17 quedan como salidas de prueba para el osciloscopio.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{esquema_conexiones.png}
+\caption{Esquema de conexiones del sistema.}
+\label{fig:conexiones}
+\end{figure}
+
+\subsection{Arquitectura del firmware en tiempo real}
+El firmware, escrito en C sobre el Pico SDK \cite{rp2040,picosdk}, se organiza en controladores de periféricos (\texttt{drivers/}) y lógica de aplicación (\texttt{app/}), separados para que la lógica se pueda compilar y probar en el PC. La Fig.~\ref{fig:ciclo} muestra el encadenamiento de un período y la Tabla~\ref{tab:prio}, las prioridades asignadas en el NVIC.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  b/.style={draw, rounded corners=2pt, align=center, minimum height=7mm, text width=27mm, fill=#1},
+  b/.default=gray!8,
+  ar/.style={-{Stealth[length=2mm]}, thick}]
+\node[b=red!10] (t) {TIMER\_IRQ\_0 (cada 10 ms)\\fase X del panel};
+\node[b=orange!12, below=4mm of t] (a) {ALARM1 +100\,µs\\ADC + DMA, 16 muestras};
+\node[b=orange!12, below=4mm of a] (d) {DMA\_IRQ\_0\\fases Y y Z (presión)};
+\node[b=green!12, right=7mm of d] (c) {IRQ de software\\filtro, estados, PID,\\cinemática};
+\node[b=blue!10, above=4mm of c] (i) {DMA $\rightarrow$ I2C\\trama de 13 bytes};
+\node[b=blue!10, above=4mm of i] (p) {PCA9685\\3 pulsos a 50 Hz};
+\node[b, below=6mm of $(d)!0.5!(c)$, text width=62mm] (m) {Lazo principal (WFI): comandos USB, telemetría cada 5 ciclos, watchdog};
+\draw[ar] (t) -- (a); \draw[ar] (a) -- (d); \draw[ar] (d) -- node[above]{\scriptsize pendiente} (c);
+\draw[ar] (c) -- (i); \draw[ar] (i) -- (p);
+\draw[ar, dashed] (c) -- (m);
+\end{tikzpicture}
+\caption{Encadenamiento de interrupciones en cada período de 10 ms.}
+\label{fig:ciclo}
+\end{figure}
+
+\begin{table}[t]
+\caption{Prioridades del NVIC (menor valor, mayor prioridad)}
+\label{tab:prio}
+\centering
+\begin{tabularx}{\columnwidth}{l c Y}
+\toprule
+\textbf{Interrupción} & \textbf{Nivel} & \textbf{Función} \\
+\midrule
+TIMER\_IRQ\_0 y \_1 & 0x00 & inicio del período y fin del asentamiento del panel \\
+DMA\_IRQ\_0 & 0x40 & fin de cada ráfaga del ADC \\
+IRQ de software & 0x40 & ciclo de control \\
+USB (SDK) & 0x80 & puerto serial \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los aspectos principales de la implementación son los siguientes:
+\begin{itemize}
+\item \textbf{Temporizador:} la alarma 0 se reprograma sumando \SI{10000}{\micro s} al objetivo anterior, no al instante actual, de modo que el período no acumula deriva; la alarma 1 marca el asentamiento del panel tras cada conmutación.
+\item \textbf{Panel y ADC:} en cada fase se conmutan los pines con registros SIO atómicos, se espera \SI{100}{\micro s}, y la DMA lleva 16 muestras de la FIFO del ADC a memoria. Para medir la presión se usan las dos entradas en modo \textit{round-robin}. La adquisición completa toma unos \SI{0.41}{ms}.
+\item \textbf{Ciclo de control en IRQ de software:} al terminar la medida, la ISR de la DMA deja pendiente una de las IRQ 26 a 31 del RP2040, que no tienen periférico asociado. Así las ISR de hardware siguen siendo cortas y el control corre exactamente una vez por período.
+\item \textbf{I2C por DMA:} en operación, los 13 bytes que fijan los tres canales del PCA9685 se escriben en \texttt{IC\_DATA\_CMD} por DMA, con el bit de STOP en el último. El control no espera al bus, y un NACK se detecta por \texttt{TX\_ABRT}.
+\item \textbf{Lazo principal y seguridad:} duerme con WFI y atiende los comandos y la telemetría. El watchdog, de \SI{100}{ms}, solo se alimenta si el ciclo de control avanza.
+\item \textbf{Concurrencia:} los comandos llegan al control por una cola sin bloqueo productor/consumidor, y el estado se copia con las interrupciones deshabilitadas.
+\end{itemize}
+
+\subsection{Procesamiento y control}
+La posición se valida (contacto, dispersión de las muestras y rango), se convierte a milímetros y se filtra con un pasa-bajas de primer orden $\hat{x}_k = \hat{x}_{k-1} + \alpha\,(x_k - \hat{x}_{k-1})$ con $\alpha = 0{,}5$. Se descarta un salto mayor que \SI{35}{mm} en un período, salvo que persista.
+
+Cada eje tiene un PID discreto con $T_s = \SI{10}{ms}$:
+\begin{equation}
+u_k = K_p e_k + I_k - K_d\,\dot{\hat{x}}_k^{(f)} + K_d\,\dot{r}_k,
+\end{equation}
+donde la derivada se calcula sobre la medida (no sobre el error, para no dar un golpe ante un cambio de referencia) y se filtra con $\tau = \SI{30}{ms}$. El integral $I_k = I_{k-1} + K_i e_k T_s$ solo acumula si $|e_k| < \SI{25}{mm}$ y la salida no está saturada; se limita a $\pm 6^\circ$ y se congela en pausa. La inclinación total se limita a $12^\circ$. Las ganancias finales son $K_p = 0{,}13$\,°/mm, $K_i = 0{,}08$\,°/(mm$\cdot$s) y $K_d = 0{,}04$\,°/(mm/s).
+
+La cinemática inversa del mecanismo 3-RRS calcula, para la normal $\mathbf{n}$ de la plataforma, la posición de cada rótula superior $\mathbf{P}_i$ a la altura nominal $h$ y resuelve el ángulo $\theta_i$ del brazo $l_2$ tal que la biela $l_1$ cierre el lazo, $\|\mathbf{P}_i - \mathbf{E}_i(\theta_i)\| = l_1$, lo que conduce a una ecuación $A\cos\theta_i + B\sin\theta_i = C$ con solución cerrada. La geometría es la del diseño de referencia: radio de la plataforma \SI{71.25}{mm}, biela \SI{62}{mm}, brazo \SI{45}{mm}, radio de la base \SI{40}{mm} y altura \SI{82.6}{mm} \cite{merlet}. El ángulo de cada servo es $s_i = n_i + \sigma_i(\theta_i - \theta_i^0)$, con su neutro $n_i$ y su sentido $\sigma_i$, y se recorta a su rango seguro, contenido en $[45^\circ, 135^\circ]$ (\SIrange{1.0}{2.0}{ms}, RF-03).
+
+\subsection{Máquina de estados y calibración}
+La Fig.~\ref{fig:estados} muestra los modos. RUN controla; PAUSE aplana la plataforma y congela el integral; MANUAL permite fijar inclinaciones o ángulos de servo para calibrar. La pérdida de la esfera durante \SI{500}{ms} lleva a PAUSE (RF-05), y su regreso estable durante \SI{300}{ms} reanuda el control.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=10mm and 14mm,
+  s/.style={draw, circle, minimum size=11mm, fill=gray!8},
+  ar/.style={-{Stealth[length=2mm]}, thick}]
+\node[s] (i) {INIT};
+\node[s, right=of i] (r) {RUN};
+\node[s, right=of r] (p) {PAUSE};
+\node[s, below=of r] (m) {MANUAL};
+\draw[ar] (i) -- node[above]{\cmd{cal}} (r);
+\draw[ar] (r) to[bend left=20] node[above, align=center]{sin esfera\\500 ms} (p);
+\draw[ar] (p) to[bend left=20] node[below, align=center]{esfera\\300 ms} (r);
+\draw[ar] (r) -- node[right]{\cmd{inc}/\cmd{servo}} (m);
+\draw[ar] (m) -| node[pos=0.25, below]{\cmd{init}} (i);
+\end{tikzpicture}
+\caption{Modos de operación.}
+\label{fig:estados}
+\end{figure}
+
+La calibración se hace por comandos (\cmd{neutro}, \cmd{signo}, \cmd{rango}, \cmd{lim}, \cmd{umbral}, \cmd{ejes}, \cmd{area}, \cmd{geo}, ganancias) y se guarda con \cmd{guardar} en el último sector de la flash, con versión y CRC-32; al encender se carga si es válida. El comando \cmd{rango} mide el rango seguro de cada servo: lo mueve a \SI{5}{\degree\per\second} hasta que el usuario avisa que el brazo tocó, y guarda el límite con \SI{4}{\degree} de margen.
+
+\subsection{Pruebas en el computador}
+La Tabla~\ref{tab:pc} resume las pruebas automáticas, que se ejecutan con CTest. La simulación en lazo cerrado (Fig.~\ref{fig:sim}) incluye un desnivel de la plataforma de \SI{2}{\degree}, ruido de medida y la dinámica de los servos. En ella, un escalón de \SI{50}{mm} se asienta en \SI{0.81}{s} con un error en régimen de \SI{0.28}{mm}, la pausa ocurre a los \SI{500}{ms} y la reanudación a los \SI{300}{ms}. La simulación usa $K_d = 0{,}06$; el valor final de $K_d = 0{,}04$ se ajustó en la plataforma.
+
+\begin{table}[t]
+\caption{Pruebas automáticas en el computador}
+\label{tab:pc}
+\centering
+\begin{tabularx}{\columnwidth}{l Y r}
+\toprule
+\textbf{Prueba} & \textbf{Qué verifica} & \textbf{Result.} \\
+\midrule
+\texttt{test\_pid} & P, saturación, integral, banda, anti-windup, derivada sin golpe & 16/16 \\
+\texttt{test\_filtro} & convergencia, rechazo de saltos, reducción de ruido & 9/9 \\
+\texttt{test\_cinematica} & cierre geométrico en 373 inclinaciones ($<10^{-5}$ mm) & 386/386 \\
+\texttt{test\_calibracion} & registro en flash y efecto de cada comando, rango y barrido & 45/45 \\
+\texttt{test\_lazo} & lazo completo: RNF-01, RNF-02, RF-04, RF-05 & 18/18 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{simulacion_lazo.png}
+\caption{Simulación en lazo cerrado: escalones, retiro de la esfera, círculo y recalibración.}
+\label{fig:sim}
+\end{figure}
+
+\subsection{Integración incremental e incidencias}
+La integración en la plataforma se hizo por etapas, cada una con una prueba propia antes de pasar a la siguiente:
+(1) bus I2C y respuesta del PCA9685 (comando \cmd{i2c});
+(2) servos a baja velocidad (\cmd{vel 10}, pasos de \SI{5}{\degree});
+(3) rango seguro de cada servo;
+(4) lectura del panel con y sin esfera, umbral de contacto y bordes;
+(5) orientación del panel respecto a los servos y sentido de giro;
+(6) primer lazo cerrado y ajuste.
+Las incidencias se registraron y resolvieron como se resume en la Tabla~\ref{tab:inc}.
+
+\begin{table*}[t]
+\caption{Incidencias de la integración}
+\label{tab:inc}
+\centering
+\begin{tabularx}{\textwidth}{l Y Y Y}
+\toprule
+\textbf{ID} & \textbf{Síntoma} & \textbf{Causa encontrada} & \textbf{Solución} \\
+\midrule
+I-01 & El PCA9685 nunca respondía; el contador de errores I2C crecía en cada ciclo. & El periférico I2C se habilitaba con SDA y SCL todavía en 0 (subida de $\approx$\SI{2.5}{\micro s} con este cableado) y quedaba creyendo el bus ocupado: los datos se quedaban en su FIFO sin generar START. Se diagnosticó con un sondeo por software (que sí encontraba el chip), la lectura del nivel de las líneas y los registros del controlador. & Subir las líneas como GPIO, liberar el bus y solo entonces habilitar el I2C; vigilancia que lo reinicia si las tramas se atascan; bus a \SI{100}{kHz}. \\
+I-02 & Corto en la primera Pico al apoyarla sobre una superficie metálica. & Montaje. & Cambio de la tarjeta; se verificó que el resto de componentes seguía funcionando. \\
+I-03 & Sin salida en el monitor serial de Arduino IDE. & El monitor no activa DTR y la pila USB no enviaba datos sin DTR. & Compilar con conexión sin DTR. \\
+I-04 & La Pico volvía al modo de carga al abrir el monitor. & El IDE recordaba 1200 baudios, que el SDK interpreta como orden de reinicio. & Desactivar ese reinicio; comando \cmd{bootsel} para recargar el programa. \\
+I-05 & La captura de los bordes del panel no se aplicaba. & Con el dedo, la presión no alcanzaba el umbral en las orillas. & Captura con la esfera y con un criterio de presión propio; umbral final de 3850. \\
+I-06 & La esfera siempre se iba hacia los servos 2 y 3. & El brazo del servo 1 estaba encajado un diente ($\approx$\SI{14}{\degree}) más arriba; \cmd{rango} lo confirmó (tope a \SI{67.9}{\degree} frente a 51,7 y \SI{47.2}{\degree}). & Reacomodar el brazo; el nuevo tope quedó en \SI{53.6}{\degree}. \\
+I-07 & La esfera se quedaba a $\approx$\SI{15}{mm} del centro. & Con la banda del integral de \SI{15}{mm}, el desnivel dejaba la esfera en el borde de la banda y el integral no actuaba. & Banda de \SI{25}{mm}, $K_i = 0{,}08$, límite de \SI{6}{\degree}; validado en simulación. \\
+I-08 & Tras sostener la esfera, se caía al soltarla. & \cmd{cal} con el control en marcha conservaba el integral acumulado (\SI{6}{\degree}). & Procedimiento: \cmd{init} y luego \cmd{cal}. \\
+I-09 & Vibración con la esfera en el centro. & La derivada amplificaba el ruido del panel ($\pm$\SI{1}{\degree} frente a \SI{0.1}{\degree} de P e I). & $K_d$ de 0,06 a 0,04. \\
+I-10 & El integral compensaba un desnivel de \SI{2.3}{\degree}. & Neutros iguales (\SI{95}{\degree}) en los tres servos. & Neutros nivelados con la esfera (91,1; 97,8; 96,0°): el integral quedó en $\approx$\SI{0.1}{\degree}. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+% ==================================================
+\section{Fase 6: Validación y cierre}
+\label{sec:f6}
+
+\subsection{Condiciones}
+Las pruebas se hicieron el 9 de diciembre de 2026 con el firmware y la calibración finales, guardados en la flash: panel con área activa de $160\times120$ mm, umbral de contacto de 3850 y las ganancias de la Sección~\ref{sec:f5}. La Pico se alimentó por USB y los servos a \SI{6}{V}. El instrumento fue la telemetría \cmd{tel csv}. No se dispuso de osciloscopio.
+
+\subsection{Resultados}
+La Tabla~\ref{tab:res} resume los resultados. Las Figs.~\ref{fig:escalon}, \ref{fig:retiro} y~\ref{fig:tciclo} muestran los registros.
+
+\begin{table*}[t]
+\caption{Resultados de la validación en la plataforma real}
+\label{tab:res}
+\centering
+\begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}p{1.8cm} Y Y >{\raggedright\arraybackslash}p{2.2cm}}
+\toprule
+\textbf{PA} & \textbf{Req.} & \textbf{Medición} & \textbf{Resultado} & \textbf{Veredicto} \\
+\midrule
+PA-01 & RNF-03 & Tiempo del ciclo de control (\cmd{t\_ctrl\_us}, máximo por ventana de 50 ms) & Máximo \SI{0.42}{ms} en 2142 ventanas; 0 desbordes & Cumple \\
+PA-01 & RF-01 & Frecuencia del lazo en GP16 & Sin osciloscopio. Indicio: la telemetría reporta exactamente cada 5 ciclos (50 ms) & Sin medir \\
+PA-02 & RF-03 & Ancho y período de los pulsos & Sin osciloscopio. El firmware recorta a 1,0--\SI{2.0}{ms} y el prescaler fija \SI{50}{Hz} & Sin medir \\
+PA-03 & RNF-01, RF-02 & Error en reposo, últimos 2 s de cada tramo & Medio de 0,5 a \SI{2.4}{mm}; máximo \SI{7.6}{mm} & Cumple \\
+PA-04 & RNF-02 & Esfera a \SI{40}{mm} que vuelve al origen & \SI{0.55}{s} (eje Y) y \SI{1.65}{s} (eje X), a $\pm$\SI{5}{mm} & Cumple con 40 mm \\
+PA-05a & RF-04 & \cmd{cal} con la esfera fuera del centro & Origen de (0,2; $-$14,4) a (0,8; $-$53,7) mm; la esfera se mantiene ahí & Cumple \\
+PA-05b & RF-05 & Retiro y regreso de la esfera & PAUSE a los \SI{500}{ms}, servos en sus neutros; reanuda a los \SI{300}{ms} & Cumple \\
+-- & RF-06 & Telemetría por USB & Una fila cada \SI{50}{ms} con posición, error, salida y ángulos & Cumple \\
+PA-06 & RNF-04 & 5 minutos continuos & No se registró & Pendiente \\
+PA-07 & RAMB-01 & Operación en laboratorio & Varias horas de pruebas sin fallas térmicas; sin bitácora formal & Parcial \\
+PA-07 & RNORM-01 & Capacitores de desacople & No se inspeccionó formalmente & Pendiente \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_escalon.png}
+\caption{PA-04: escalones de referencia de 40 mm en X y en Y. Los puntos grises son muestras sin contacto, en las que el control retiene la última posición válida.}
+\label{fig:escalon}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_retiro.png}
+\caption{PA-05b: retiro y regreso de la esfera.}
+\label{fig:retiro}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\columnwidth]{fig_ciclo.png}
+\caption{PA-01: distribución del tiempo del ciclo de control.}
+\label{fig:tciclo}
+\end{figure}
+
+\subsection{Observaciones y limitaciones}
+\begin{enumerate}
+\item \textbf{RNF-02 se probó con \SI{40}{mm}}, no con los \SI{5}{cm} del requisito, que se eligió para no acercar la esfera al borde del panel en su eje corto ($\pm$\SI{60}{mm}). El resultado cumple con margen, pero la prueba con \SI{5}{cm} queda pendiente y por eso el veredicto no se extiende a ese valor.
+\item \textbf{Escalones hacia afuera.} Cuando la referencia se aleja \SI{40}{mm} del centro (seguimiento, no perturbación), la esfera tarda \SI{5.6}{s} (X) y \SI{4.7}{s} (Y) en entrar a $\pm$\SI{5}{mm} y se pasa hasta \SI{31.7}{mm} (Fig.~\ref{fig:escalon}). No es el caso que pide RNF-02, pero se registra.
+\item \textbf{Pérdidas de contacto.} Con la esfera rodando, entre el 30 y el 45\,\% de las muestras son inválidas. El registro crudo muestra que la esfera pierde contacto eléctrico con el panel por instantes, y que algunas lecturas de transición caen cerca del centro con presión intermedia. Con la esfera quieta, todas las muestras son válidas. Es la causa más probable de la observación anterior. La mejora propuesta es bajar el umbral de salto del filtro a unos \SI{12}{mm}, ya que la esfera no supera $\approx$\SI{0.5}{m/s}; no se aplicó para no alterar la versión validada.
+\item \textbf{Independencia del instrumento.} RNF-01 y RNF-02 se midieron con el mismo panel que usa el control, y no con una cuadrícula o video independientes como se planificó. Un error sistemático del panel no se detectaría así.
+\end{enumerate}
+
+\subsection{Matriz de trazabilidad final}
+La Tabla~\ref{tab:traz} cierra la cadena entre requisitos, decisiones, pruebas y evidencia.
+
+\begin{table*}[t]
+\caption{Matriz de trazabilidad final}
+\label{tab:traz}
+\centering
+\begin{tabularx}{\textwidth}{l l l Y l}
+\toprule
+\textbf{Req.} & \textbf{Decisión} & \textbf{Prueba} & \textbf{Evidencia} & \textbf{Estado} \\
+\midrule
+RF-01 & DD-01, DD-06 & PA-01 & Lectura del panel en cada ciclo; telemetría cada 5 ciclos & Sin medir (osc.) \\
+RF-02 & DD-06 & PA-03, \texttt{test\_pid} & Código; PA-03; 16/16 pruebas & Cumple \\
+RF-03 & DD-03 & PA-02 & Configuración del PCA9685 y recorte en firmware & Sin medir (osc.) \\
+RF-04 & DD-05 & PA-05a, \texttt{test\_lazo} & Cambio del origen registrado por \cmd{estado} & Cumple \\
+RF-05 & -- & PA-05b, \texttt{test\_lazo} & Fig.~\ref{fig:retiro}; \texttt{prueba3\_retiro.csv} & Cumple \\
+RF-06 & DD-05 & todas & Archivos CSV de las pruebas & Cumple \\
+RNF-01 & DD-01 & PA-03 & Fig.~\ref{fig:escalon}; \texttt{prueba1\_escalon.csv} & Cumple \\
+RNF-02 & -- & PA-04 & Fig.~\ref{fig:escalon} (40 mm) & Cumple con 40 mm \\
+RNF-03 & DD-06 & PA-01 & Fig.~\ref{fig:tciclo} & Cumple \\
+RNF-04 & -- & PA-06 & -- & Pendiente \\
+RAMB-01 & DD-04 & PA-07 & Operación durante las pruebas & Parcial \\
+RNORM-01 & DD-04 & PA-07 & -- & Pendiente \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Trabajo pendiente}
+Medir PA-01 y PA-02 con osciloscopio; repetir PA-04 con \SI{5}{cm}; registrar los 5 minutos de PA-06; inspeccionar el desacople de los servos (RNORM-01) y llevar una bitácora para RAMB-01; y evaluar el ajuste del filtro de saltos propuesto en la Observación~3.
+
+% ==================================================
+\section{Conclusiones}
+
+El sistema balancea la esfera en la plataforma real y cumple todos los requisitos que se pudieron medir: error en reposo, asentamiento con \SI{40}{mm}, tiempo del ciclo, recalibración, retiro de la esfera y telemetría. El ciclo de control usa solo el 4\,\% del período, lo que confirma que encadenar el trabajo en interrupciones y delegar el movimiento de datos a la DMA deja un margen amplio en el RP2040, incluso sin unidad de punto flotante.
+
+La metodología se reflejó en hechos concretos. Probar primero en el computador permitió llegar a la plataforma con la lógica verificada, de modo que los problemas que aparecieron en el montaje fueron de hardware y de calibración, no de algoritmo. Registrar las incidencias obligó a buscar la causa de cada falla en lugar de compensarla: el caso más claro es el I2C (I-01), donde se descartaron uno a uno el cableado, el chip y la velocidad hasta encontrar el estado del controlador. Y declarar como pendientes las pruebas sin osciloscopio, o el escalón de \SI{40}{mm} frente a los \SI{5}{cm} pedidos, deja claro qué está demostrado y qué no.
+
+La principal limitación es la lectura del panel con la esfera en movimiento, cuyas pérdidas de contacto explican la respuesta más lenta lejos del centro. Es también la mejora más directa para una siguiente versión.
+
+% ==================================================
+\begin{thebibliography}{00}
+
+\bibitem{guia}
+Universidad de Antioquia, ``Guía metodológica para el desarrollo de prácticas: de la interpretación del problema a la validación basada en evidencia,'' Laboratorio de Electrónica Digital III, 2026.
+
+\bibitem{repo}
+C. Florez, H. Londoño y V. Ledezma, ``repositorio\_electronica\_digital\_3,'' GitHub. [En línea]. Disponible: \url{https://github.com/CristianFlorez9/repositorio_electronica_digital_3}
+
+\bibitem{awtar}
+S. Awtar, C. Bernard, N. Boklund, A. Master, D. Ueda y K. Craig, ``Mechatronic design of a ball-on-plate balancing system,'' \textit{Mechatronics}, vol. 12, no. 2, pp. 217--228, 2002.
+
+\bibitem{rp2040}
+Raspberry Pi Ltd., \textit{RP2040 Datasheet: A microcontroller by Raspberry Pi}, 2024.
+
+\bibitem{picosdk}
+Raspberry Pi Ltd., \textit{Raspberry Pi Pico-series C/C++ SDK}, 2025.
+
+\bibitem{pca9685}
+NXP Semiconductors, \textit{PCA9685: 16-channel, 12-bit PWM Fm+ I$^2$C-bus LED controller}, hoja de datos, rev. 4, 2015.
+
+\bibitem{mg996r}
+TowerPro, \textit{MG996R High Torque Metal Gear Dual Ball Bearing Servo}, hoja de datos.
+
+\bibitem{astrom}
+K. J. Åström y T. Hägglund, \textit{Advanced PID Control}. Research Triangle Park, NC, EE.\,UU.: ISA, 2006.
+
+\bibitem{franklin}
+G. F. Franklin, J. D. Powell y A. Emami-Naeini, \textit{Feedback Control of Dynamic Systems}, 8.ª ed. Pearson, 2019.
+
+\bibitem{ogata}
+K. Ogata, \textit{Ingeniería de control moderna}, 5.ª ed. Madrid: Pearson, 2010.
+
+\bibitem{merlet}
+J.-P. Merlet, \textit{Parallel Robots}, 2.ª ed. Dordrecht: Springer, 2006.
+
+\bibitem{iso29148}
+\textit{Systems and software engineering -- Life cycle processes -- Requirements engineering}, ISO/IEC/IEEE 29148:2018.
+
+\bibitem{ott}
+H. W. Ott, \textit{Electromagnetic Compatibility Engineering}. Hoboken, NJ, EE.\,UU.: Wiley, 2009.
+
+\end{thebibliography}
+
+\end{document}
